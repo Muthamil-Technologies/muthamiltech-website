@@ -18,7 +18,7 @@ const { SCHOLARSHIPS, COUNTRIES, LEVELS, PAMPHLET } = await ts("data/scholarship
 const json = (p) => JSON.parse(readFileSync(join(src, p), "utf8"));
 
 const content = {
-  generated: new Date().toISOString().slice(0, 10),
+  generated: new Date().toISOString(),
   jlptDate: JLPT_DATE.toISOString(),
   sections: SECTIONS,
   tools: TOOLS,

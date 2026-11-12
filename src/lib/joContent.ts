@@ -14,6 +14,17 @@ export type KanjiDay = { date: string; level: string; words: KanjiWord[] };
 
 const KANJI = kanjiJson as KanjiDay[];
 
+/** Swap in content published after this build (see lib/remoteContent.ts). Arrays are replaced
+ *  in place so every importer sees the new content; call before the first render. */
+export function applyPublishedContent(body: { guides?: unknown; dailyKanji?: unknown }) {
+  const guides = body.guides as Guide[] | undefined;
+  if (Array.isArray(guides) && guides.length && guides.every((g) => g?.id && g.section && g.title && Array.isArray(g.slides) && g.slides.length))
+    GUIDES.splice(0, GUIDES.length, ...guides);
+  const kanji = body.dailyKanji as KanjiDay[] | undefined;
+  if (Array.isArray(kanji) && kanji.length && kanji.every((d) => d?.date && Array.isArray(d.words) && d.words.length))
+    KANJI.splice(0, KANJI.length, ...kanji);
+}
+
 /** Today's set in Japan time (the same five words as that day's 17:30 video). Outside the
  *  scheduled range it cycles through the sets so the quiz never runs dry. */
 export function kanjiForToday(now = new Date()): KanjiDay {

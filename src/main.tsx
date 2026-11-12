@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.tsx'
 import { AuthProvider } from './lib/auth'
 import { isJapanOne } from './lib/brand'
+import { loadPublishedContent } from './lib/remoteContent'
 
 if (isJapanOne) {
   // The page's own title comes from the server (netlify/edge-functions/japanone-meta.ts).
@@ -14,6 +15,8 @@ if (isJapanOne) {
   apple.rel = 'apple-touch-icon'
   apple.href = '/japanone_logo_180.png'
   document.head.appendChild(apple)
+  // Guides and the daily kanji published after this build (never blocks for long).
+  await loadPublishedContent()
 }
 
 createRoot(document.getElementById('root')!).render(
