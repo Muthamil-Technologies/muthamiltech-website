@@ -72,7 +72,7 @@ export function LearnHome() {
           </span>
         </a>
         <p className="m-0 mt-3 text-center text-jo-muted">
-          On Android? <a href={ANDROID_BETA_URL} target="_blank" rel="noopener" className="font-bold text-jo-navy">Join the beta →</a>
+          On Android? <a href={ANDROID_BETA_URL} className="font-bold text-jo-navy">Join the beta →</a>
         </p>
         <ul className="m-0 mt-3 grid list-none gap-3 p-0 sm:grid-cols-2" data-reveal>
           {LEARN_BLOCKS.map((b) => (

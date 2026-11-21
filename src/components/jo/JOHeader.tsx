@@ -94,7 +94,7 @@ function GetTheApp() {
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
             <span className="flex flex-col leading-tight"><span className="font-bold">iPhone</span><span className="t-small text-jo-muted">Download on the App Store</span></span>
           </a>
-          <a role="menuitem" href={ANDROID_BETA_URL} target="_blank" rel="noopener" className={item} onClick={() => setOpen(false)}>
+          <a role="menuitem" href={ANDROID_BETA_URL} className={item} onClick={() => setOpen(false)}>
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#3ddc84"><path d="M17.6 9.5l1.8-3.1c.1-.2 0-.4-.1-.5-.2-.1-.4 0-.5.1l-1.8 3.2C15.6 8.5 13.9 8.1 12 8.1s-3.6.4-5 1.1L5.2 6c-.1-.2-.3-.2-.5-.1-.2.1-.2.3-.1.5l1.8 3.1C3.3 11.2 1.3 14.2 1 17.7h22c-.3-3.5-2.3-6.5-5.4-8.2zM7 15c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm10 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg>
             <span className="flex flex-col leading-tight"><span className="font-bold">Android</span><span className="t-small text-jo-muted">Join the beta before launch</span></span>
           </a>

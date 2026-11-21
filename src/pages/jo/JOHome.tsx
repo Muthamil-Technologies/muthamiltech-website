@@ -66,7 +66,7 @@ export function JOHome() {
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={APP_STORE_URL} className="rounded-full bg-jo-navy px-6 py-3.5 font-bold text-white no-underline">Download on the App Store</a>
-              <a href={ANDROID_BETA_URL} target="_blank" rel="noopener" className="rounded-full border-2 border-jo-navy px-6 py-3 font-bold text-jo-navy no-underline">Join the Android beta</a>
+              <a href={ANDROID_BETA_URL} className="rounded-full border-2 border-jo-navy px-6 py-3 font-bold text-jo-navy no-underline">Join the Android beta</a>
             </div>
           </div>
         </section>
