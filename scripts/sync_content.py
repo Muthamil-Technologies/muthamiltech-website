@@ -14,7 +14,9 @@ MT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parents[1] / "src" / "data"
 
 posts = json.loads((MT / "japanone-poster/content/info/study_work.json").read_text())
-guides = [{k: v for k, v in p.items() if k != "captions"} for p in posts]
+# Not site guides: way-01 is the dropped carousel sample of Nov 23 (the series became videos).
+SKIP = {"way-01"}
+guides = [{k: v for k, v in p.items() if k != "captions"} for p in posts if p["id"] not in SKIP]
 (OUT / "guides.json").write_text(json.dumps(guides, ensure_ascii=False, indent=1) + "\n")
 
 days = json.loads((MT / "japtutor-mobile/marketing/jlpt_countdown/manifest5.json").read_text())

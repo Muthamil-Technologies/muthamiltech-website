@@ -1639,5 +1639,271 @@
     "note": "Checked Nov 12, 2026. General information, not legal advice. Check the official site."
    }
   ]
+ },
+ {
+  "id": "job-find-employer",
+  "section": "work",
+  "title": "Step 5 to a job in Japan: Find a real employer",
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Hello Work (Ministry of Health, Labour and Welfare)",
+    "url": "https://www.hellowork.mhlw.go.jp/"
+   },
+   {
+    "name": "Immigration Services Agency (moj.go.jp/isa)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   },
+   {
+    "name": "www.mhlw.go.jp",
+    "url": "https://www.mhlw.go.jp/www2/topics/seido/anteikyoku/gairou/980908gai08.htm"
+   }
+  ],
+  "slides": [
+   {
+    "kind": "cover",
+    "tag": "WORK IN JAPAN · STEP 5/10",
+    "title": "Find a real employer",
+    "body": "Fake job offers are real. Protect yourself."
+   },
+   {
+    "kind": "fact",
+    "n": "1",
+    "title": "Look on Hello Work",
+    "body": "Japan's public employment service lists jobs from real employers."
+   },
+   {
+    "kind": "fact",
+    "n": "2",
+    "title": "Big fees = red flag",
+    "body": "Never pay big fees to anyone who promises you a job."
+   },
+   {
+    "kind": "fact",
+    "n": "3",
+    "title": "Get it in writing",
+    "body": "Before you start, ask for your pay, hours and holidays in writing (労働条件通知書)."
+   },
+   {
+    "kind": "fact",
+    "n": "4",
+    "title": "Keep a copy",
+    "body": "Keep the paper or a photo. If your pay is different, it's your proof."
+   },
+   {
+    "kind": "source",
+    "title": "Source",
+    "body": "Hello Work, Immigration Services Agency, Ministry of Health, Labour and Welfare",
+    "note": "Checked Nov 23, 2026. General information, not legal or visa advice. Check the official site."
+   }
+  ]
+ },
+ {
+  "id": "job-interview",
+  "section": "work",
+  "title": "Step 6 to a job in Japan: Your first interview",
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "JapanOne",
+    "url": "https://japanone.app/"
+   }
+  ],
+  "slides": [
+   {
+    "kind": "cover",
+    "tag": "WORK IN JAPAN · STEP 6/10",
+    "title": "Your first interview",
+    "body": "Your first Japanese interview: 4 tips."
+   },
+   {
+    "kind": "fact",
+    "n": "1",
+    "title": "Start politely",
+    "body": "Say はじめまして and your name, then よろしくお願いします."
+   },
+   {
+    "kind": "fact",
+    "n": "2",
+    "title": "Use です/ます",
+    "body": "Polite forms are always safe in an interview."
+   },
+   {
+    "kind": "fact",
+    "n": "3",
+    "title": "Know your why",
+    "body": "Be ready to say why you want this job and this company."
+   },
+   {
+    "kind": "fact",
+    "n": "4",
+    "title": "Ask one question",
+    "body": "Asking about the work shows real interest."
+   },
+   {
+    "kind": "source",
+    "title": "Source",
+    "body": "JapanOne",
+    "note": "Checked Nov 23, 2026. General information, not legal or visa advice. Check the official site."
+   }
+  ]
+ },
+ {
+  "id": "job-coe",
+  "section": "work",
+  "title": "Step 7 to a job in Japan: Certificate of Eligibility",
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Embassy of Japan in Sweden: COE and visa",
+    "url": "https://www.se.emb-japan.go.jp/visa_coe.html"
+   },
+   {
+    "name": "Ministry of Foreign Affairs of Japan",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa4.html"
+   }
+  ],
+  "slides": [
+   {
+    "kind": "cover",
+    "tag": "WORK IN JAPAN · STEP 7/10",
+    "title": "Certificate of Eligibility",
+    "body": "Got the job? Next comes the COE."
+   },
+   {
+    "kind": "fact",
+    "n": "1",
+    "title": "Who applies",
+    "body": "Your sponsor in Japan, usually your employer or school, applies to immigration."
+   },
+   {
+    "kind": "fact",
+    "n": "2",
+    "title": "How long",
+    "body": "It often takes about 1 to 3 months to be issued."
+   },
+   {
+    "kind": "fact",
+    "n": "3",
+    "title": "Valid for 3 months",
+    "body": "Get your visa and enter Japan within 3 months of the issue date."
+   },
+   {
+    "kind": "fact",
+    "n": "4",
+    "title": "Not a visa yet",
+    "body": "The COE is what you use to apply for your visa."
+   },
+   {
+    "kind": "source",
+    "title": "Source",
+    "body": "Ministry of Foreign Affairs of Japan and Japanese embassies",
+    "note": "Checked Nov 23, 2026. General information, not legal or visa advice. Check the official site."
+   }
+  ]
+ },
+ {
+  "id": "job-visa",
+  "section": "work",
+  "title": "Step 8 to a job in Japan: Apply for your visa",
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Ministry of Foreign Affairs of Japan",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa13.html"
+   },
+   {
+    "name": "Embassy of Japan in Jamaica: COE",
+    "url": "https://www.jamaica.emb-japan.go.jp/itpr_en/coe1.html"
+   }
+  ],
+  "slides": [
+   {
+    "kind": "cover",
+    "tag": "WORK IN JAPAN · STEP 8/10",
+    "title": "Apply for your visa",
+    "body": "COE in hand? Now apply for your visa."
+   },
+   {
+    "kind": "fact",
+    "n": "1",
+    "title": "Where",
+    "body": "At the Japanese embassy or consulate for where you live."
+   },
+   {
+    "kind": "fact",
+    "n": "2",
+    "title": "Usually bring",
+    "body": "Your passport, the application form, a photo and your COE."
+   },
+   {
+    "kind": "fact",
+    "n": "3",
+    "title": "How long",
+    "body": "Often about 5 working days, but each embassy is different."
+   },
+   {
+    "kind": "fact",
+    "n": "4",
+    "title": "Check your embassy",
+    "body": "Check your embassy's website for its own list and dates."
+   },
+   {
+    "kind": "source",
+    "title": "Source",
+    "body": "Ministry of Foreign Affairs of Japan and Japanese embassies",
+    "note": "Checked Nov 23, 2026. General information, not legal or visa advice. Check the official site."
+   }
+  ]
+ },
+ {
+  "id": "job-landing",
+  "section": "work",
+  "title": "Step 9 to a job in Japan: Landing in Japan",
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Immigration Services Agency (moj.go.jp/isa)",
+    "url": "https://www.moj.go.jp:443/isa/content/001392665.pdf"
+   }
+  ],
+  "slides": [
+   {
+    "kind": "cover",
+    "tag": "WORK IN JAPAN · STEP 9/10",
+    "title": "Landing in Japan",
+    "body": "You land in Japan. What happens next?"
+   },
+   {
+    "kind": "fact",
+    "n": "1",
+    "title": "Residence card",
+    "body": "At 7 airports you get your residence card on arrival."
+   },
+   {
+    "kind": "fact",
+    "n": "2",
+    "title": "Which airports",
+    "body": "Narita, Haneda, Chubu, Kansai, New Chitose, Hiroshima and Fukuoka."
+   },
+   {
+    "kind": "fact",
+    "n": "3",
+    "title": "Other airports",
+    "body": "Your passport is stamped, and the card is mailed to you after you register your address."
+   },
+   {
+    "kind": "fact",
+    "n": "4",
+    "title": "Keep it with you",
+    "body": "Your residence card is your ID in Japan."
+   },
+   {
+    "kind": "source",
+    "title": "Source",
+    "body": "Immigration Services Agency of Japan",
+    "note": "Checked Nov 23, 2026. General information, not legal or visa advice. Check the official site."
+   }
+  ]
  }
 ]
