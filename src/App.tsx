@@ -30,6 +30,7 @@ import { JOAccount } from "./pages/jo/JOAccount";
 import { JOTerms } from "./pages/jo/JOTerms";
 import { JOContact } from "./pages/jo/JOContact";
 import { JOAndroid } from "./pages/jo/JOAndroid";
+import { JOBeta } from "./pages/jo/JOBeta";
 import { JOListing } from "./pages/jo/JOListing";
 import { JOSection } from "./pages/jo/JOSection";
 import { LiveAddressCheck } from "./pages/jo/LiveAddressCheck";
@@ -110,6 +111,7 @@ function JapanOneApp() {
       <Route path="/terms" element={page(<JOTerms />)} />
       <Route path="/contact" element={page(<JOContact />)} />
       <Route path="/android" element={page(<JOAndroid />)} />
+      <Route path="/beta" element={page(<JOBeta />)} />
       {SHOW_PARTNERS && <Route path="/listings/:id" element={page(<JOListing />)} />}
       {SHOW_PARTNERS && <Route path="/partners" element={page(<PartnersHome />)} />}
       {SHOW_PARTNERS && PROGRAMS.map((p) => (
