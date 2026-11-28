@@ -28,7 +28,7 @@ function Sheet({ lesson }: { lesson: Lesson }) {
   return (
     <section className="rounded-[22px] bg-white p-6 sm:p-7">
       <strong className="text-xl font-extrabold">Printable sheet (PDF)</strong>
-      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">All the words, kanji and grammar from this lesson on one page, to print or keep on your phone.</p>
+      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">All the words, kanji, grammar, the conversation and the quiz from this lesson in one PDF, to print or keep on your phone.</p>
       {!enabled ? (
         <p className="m-0 text-jo-muted">PDF sheets come with a JapanOne account, opening soon.</p>
       ) : session ? (
