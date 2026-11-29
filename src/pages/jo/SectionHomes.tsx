@@ -71,6 +71,14 @@ export function LearnHome() {
             <span className="mt-2 self-start rounded-full bg-jo-yellow px-5 py-2.5 font-bold text-jo-navy">Play in the app</span>
           </span>
         </a>
+        <Link to="/learn/lessons" className="lift mt-3 flex items-center justify-between gap-6 rounded-[28px] bg-white p-7 text-jo-navy no-underline sm:p-9">
+          <span className="flex flex-col gap-2">
+            <span className="t-small font-extrabold text-jo-muted">155 lessons · one a day from Jan 4</span>
+            <span className="text-[32px] font-black leading-tight">JLPT lessons, N5 to N3</span>
+            <span className="text-jo-muted">Words, kanji, grammar, a conversation and a quiz in every lesson. Sign in to get every lesson now.</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl font-black">→</span>
+        </Link>
         <p className="m-0 mt-3 text-center text-jo-muted">
           On Android? <a href={ANDROID_BETA_URL} className="font-bold text-jo-navy">Join the beta →</a>
         </p>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&display=swap');
 @import "tailwindcss";
 
 /* Base (light) tone tokens. Sections opt into `.theme-dark` explicitly —
@@ -117,9 +117,11 @@ body {
 .animate-node-particle { animation: node-particle linear infinite; offset-rotate: 0deg; }
 
 /* ---------- JapanOne (japanone.app) ---------- */
-/* Brand: navy, yellow, cream; Montserrat with Noto Sans JP for Japanese. */
+/* Brand: navy, yellow, cream. Reading fonts, same as the app (2026-11-29): Atkinson Hyperlegible for Latin text,
+   BIZ UDPGothic for Japanese (both SIL OFL). Both have 400 and 700 only, so bolder classes render at 700. */
 @theme {
-  --font-jo: "Montserrat", "Noto Sans JP", system-ui, sans-serif;
+  --font-jo: "Atkinson Hyperlegible", "BIZ UDPGothic", system-ui, sans-serif;
+  --font-jp: "BIZ UDPGothic", "Atkinson Hyperlegible", sans-serif;
   --color-jo-navy: #12263f;
   --color-jo-navy-deep: #0c1a2c;
   --color-jo-yellow: #f2c94c;
