@@ -2,9 +2,9 @@
 export type SeoPage = { title: string; description: string; h1: string; text: string[]; links?: [string, string][]; checked?: string; sources?: { name: string; url: string }[] };
 export const PAGES: Record<string, SeoPage> = {
  "/": {
-  "title": "JapanOne | Learn Japanese, plan your trip, work in Japan",
+  "title": "JapanOne | Your professional guide to Japan",
   "description": "Practise Japanese, prepare for the JLPT, and find checked guides for studying, working, travelling and living in Japan.",
-  "h1": "Your gateway to Japan",
+  "h1": "Your professional guide to Japan",
   "text": [
    "Practise Japanese, prepare for the JLPT, and find checked guides for studying, working, travelling and living in Japan."
   ]
@@ -274,6 +274,10 @@ export const PAGES: Record<string, SeoPage> = {
     "Get your working conditions in writing"
    ],
    [
+    "/guides/work-ssw",
+    "Specified Skilled Worker (SSW): the basics"
+   ],
+   [
     "/guides/learn-jlpt-levels",
     "JLPT levels and pass marks"
    ],
@@ -307,7 +311,79 @@ export const PAGES: Record<string, SeoPage> = {
    ],
    [
     "/guides/live-help-fresc",
-    "Free help with immigration questions"
+    "Help with immigration questions in your language"
+   ],
+   [
+    "/guides/visa-01",
+    "Japan visas explained 1/10: Student visa"
+   ],
+   [
+    "/guides/visa-02",
+    "Japan visas explained 2/10: Engineer / IT visa"
+   ],
+   [
+    "/guides/visa-03",
+    "Japan visas explained 3/10: Specified Skilled Worker (i)"
+   ],
+   [
+    "/guides/visa-04",
+    "Japan visas explained 4/10: Specified Skilled Worker (ii)"
+   ],
+   [
+    "/guides/visa-05",
+    "Japan visas explained 5/10: Highly Skilled Professional"
+   ],
+   [
+    "/guides/visa-06",
+    "Japan visas explained 6/10: Intra-company Transferee"
+   ],
+   [
+    "/guides/visa-07",
+    "Japan visas explained 7/10: Cook visa"
+   ],
+   [
+    "/guides/visa-08",
+    "Japan visas explained 8/10: Nursing care visa"
+   ],
+   [
+    "/guides/visa-09",
+    "Japan visas explained 9/10: New in 2027: Skill Development"
+   ],
+   [
+    "/guides/visa-10",
+    "Japan visas explained 10/10: 2 routes that got harder"
+   ],
+   [
+    "/guides/live-bicycle-rules",
+    "Bicycle rules and fines in Japan"
+   ],
+   [
+    "/guides/live-resident-tax",
+    "Resident tax: why it starts in year two"
+   ],
+   [
+    "/guides/live-orientation-videos",
+    "Life in Japan: official videos in 19 languages"
+   ],
+   [
+    "/guides/job-find-employer",
+    "Step 5 to a job in Japan: Find a real employer"
+   ],
+   [
+    "/guides/job-interview",
+    "Step 6 to a job in Japan: Your first interview"
+   ],
+   [
+    "/guides/job-coe",
+    "Step 7 to a job in Japan: Certificate of Eligibility"
+   ],
+   [
+    "/guides/job-visa",
+    "Step 8 to a job in Japan: Apply for your visa"
+   ],
+   [
+    "/guides/job-landing",
+    "Step 9 to a job in Japan: Landing in Japan"
    ]
   ]
  },
@@ -354,7 +430,7 @@ export const PAGES: Record<string, SeoPage> = {
   "description": "Study in Japan: Tuition, airfare and a monthly allowance.",
   "h1": "MEXT scholarship: who can apply and how",
   "text": [
-   "Free tuition in Japan: the MEXT scholarship",
+   "Tuition covered in Japan: the MEXT scholarship",
    "Tuition, airfare and a monthly allowance.",
    "What you get",
    "Tuition is exempted, your round-trip airfare is paid, and you get a monthly allowance.",
@@ -487,6 +563,36 @@ export const PAGES: Record<string, SeoPage> = {
    }
   ]
  },
+ "/guides/work-ssw": {
+  "title": "Specified Skilled Worker (SSW): the basics | JapanOne",
+  "description": "Work in Japan: 特定技能 (Tokutei Ginou) in 4 facts.",
+  "h1": "Specified Skilled Worker (SSW): the basics",
+  "text": [
+   "Specified Skilled Worker: the basics",
+   "特定技能 (Tokutei Ginou) in 4 facts.",
+   "19 fields",
+   "SSW is for work in specified fields, such as nursing care, construction, food service and agriculture.",
+   "SSW (i)",
+   "Pass a skills test for your field and show Japanese at A2.2 level or higher. Stay up to 5 years in total (6 in some cases).",
+   "Technical intern?",
+   "If you completed Technical Intern Training (ii), you don't need the skills and Japanese tests for SSW (i).",
+   "SSW (ii)",
+   "For proficient skills in 11 fields. No limit on renewals, and your spouse and children can join you.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-07",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Specified Skilled Worker system explained (English, revised Oct 23, 2026)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   },
+   {
+    "name": "Immigration Services Agency: when the B1 Japanese requirement starts",
+    "url": "https://www.moj.go.jp/isa/03_00198.html"
+   }
+  ]
+ },
  "/guides/learn-jlpt-levels": {
   "title": "JLPT levels and pass marks | JapanOne",
   "description": "Learn Japanese: What N5 to N1 mean, and the scores you need.",
@@ -589,7 +695,7 @@ export const PAGES: Record<string, SeoPage> = {
    "Source",
    "Japan Foundation (jpf.go.jp)"
   ],
-  "checked": "2026-11-03",
+  "checked": "2026-11-07",
   "sources": [
    {
     "name": "Japan Foundation: about the JFT-Basic",
@@ -645,11 +751,11 @@ export const PAGES: Record<string, SeoPage> = {
    "No tipping",
    "Tipping is not expected, for example at western-style hotels.",
    "Slurping is fine",
-   "With noodles, slurping is normal. You can eat sushi with your hands, and ask for other cutlery if chopsticks are hard.",
+   "With noodles, slurping is normal. You can eat sushi with your hands. If chopsticks are hard, ask the staff.",
    "Source",
    "Japan National Tourism Organization (japan.travel)"
   ],
-  "checked": "2026-11-03",
+  "checked": "2026-11-07",
   "sources": [
    {
     "name": "JNTO: customs and manners",
@@ -716,14 +822,14 @@ export const PAGES: Record<string, SeoPage> = {
   ]
  },
  "/guides/live-help-fresc": {
-  "title": "Free help with immigration questions | JapanOne",
+  "title": "Help with immigration questions in your language | JapanOne",
   "description": "Live in Japan: The Foreign Residents Support Center (FRESC).",
-  "h1": "Free help with immigration questions",
+  "h1": "Help with immigration questions in your language",
   "text": [
-   "Free help with immigration questions",
+   "Help with immigration questions in your language",
    "The Foreign Residents Support Center (FRESC).",
    "What it is",
-   "A free consultation desk of the Immigration Services Agency in Shinjuku, Tokyo, for questions about residence status and immigration procedures.",
+   "A consultation desk of the Immigration Services Agency, at no cost, in Shinjuku, Tokyo, for questions about residence status and immigration procedures.",
    "In your language",
    "Easy Japanese, English, Vietnamese, Nepali, Indonesian, Filipino, Chinese, Korean, Thai, Spanish, Portuguese and more.",
    "How to reach it",
@@ -736,6 +842,532 @@ export const PAGES: Record<string, SeoPage> = {
    {
     "name": "Immigration Services Agency: Foreign Residents Support Center (FRESC)",
     "url": "https://www.moj.go.jp/isa/support/fresc/fresc_2.1.html"
+   }
+  ]
+ },
+ "/guides/visa-01": {
+  "title": "Japan visas explained 1/10: Student visa | JapanOne",
+  "description": "Study in Japan: 留学 (Ryūgaku): how it works.",
+  "h1": "Japan visas explained 1/10: Student visa",
+  "text": [
+   "Student visa",
+   "留学 (Ryūgaku): how it works.",
+   "Who it's for",
+   "Studying at a Japanese language school, vocational school or university in Japan.",
+   "Apply early",
+   "For a Japanese language school, start about 5 to 7 months before you begin.",
+   "Part-time work",
+   "Up to 28 hours a week during term, only after you get permission (資格外活動許可).",
+   "Never",
+   "No work at nightlife or adult entertainment businesses, in any role.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa) and JASSO"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: permission for students (留学) to work",
+    "url": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html"
+   },
+   {
+    "name": "JASSO: Study in Japan, schedule",
+    "url": "https://www.studyinjapan.go.jp/en/planning/"
+   }
+  ]
+ },
+ "/guides/visa-02": {
+  "title": "Japan visas explained 2/10: Engineer / IT visa | JapanOne",
+  "description": "Work in Japan: 技術・人文知識・国際業務: how it works.",
+  "h1": "Japan visas explained 2/10: Engineer / IT visa",
+  "text": [
+   "Engineer / IT visa",
+   "技術・人文知識・国際業務: how it works.",
+   "Who it's for",
+   "Professional work: engineers, IT, business, marketing, interpreters, designers.",
+   "What you need",
+   "A university degree (or equivalent) and a contract with a company in Japan.",
+   "Period of stay",
+   "5 years, 3 years, 1 year or 3 months.",
+   "Family",
+   "Your spouse and children can join you on the Dependent status (家族滞在).",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Engineer / Specialist in Humanities / International Services",
+    "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+   },
+   {
+    "name": "Immigration Services Agency: Dependent (家族滞在)",
+    "url": "https://www.moj.go.jp/isa/applications/status/dependent.html"
+   }
+  ]
+ },
+ "/guides/visa-03": {
+  "title": "Japan visas explained 3/10: Specified Skilled Worker (i) | JapanOne",
+  "description": "Work in Japan: 特定技能1号: how it works.",
+  "h1": "Japan visas explained 3/10: Specified Skilled Worker (i)",
+  "text": [
+   "Specified Skilled Worker (i)",
+   "特定技能1号: how it works.",
+   "Who it's for",
+   "Work in 19 specified fields, such as nursing care, construction, food service, manufacturing and car repair.",
+   "What you need",
+   "Pass a skills test for your field and show Japanese at A2.2 level or higher (for example JFT-Basic).",
+   "Period of stay",
+   "Up to 5 years in total (6 with reasonable grounds).",
+   "Be careful",
+   "Never pay big fees to anyone who promises you a job.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Specified Skilled Worker system explained (revised Oct 23, 2026)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   }
+  ]
+ },
+ "/guides/visa-04": {
+  "title": "Japan visas explained 4/10: Specified Skilled Worker (ii) | JapanOne",
+  "description": "Work in Japan: 特定技能2号: the long-term step.",
+  "h1": "Japan visas explained 4/10: Specified Skilled Worker (ii)",
+  "text": [
+   "Specified Skilled Worker (ii)",
+   "特定技能2号: the long-term step.",
+   "Who it's for",
+   "People with proficient skills, in 11 of the specified fields.",
+   "Period of stay",
+   "Renewed every 3 years, 2 years, 1 year or 6 months, with no limit on renewals.",
+   "Family",
+   "Your spouse and children can join you if requirements are met.",
+   "From April 1, 2027",
+   "Certificate of Eligibility applications need Japanese at B1 level or higher.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Specified Skilled Worker system explained (revised Oct 23, 2026)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   },
+   {
+    "name": "Immigration Services Agency: when the B1 Japanese requirement starts",
+    "url": "https://www.moj.go.jp/isa/03_00198.html"
+   }
+  ]
+ },
+ "/guides/visa-05": {
+  "title": "Japan visas explained 5/10: Highly Skilled Professional | JapanOne",
+  "description": "Work in Japan: 高度専門職: the points visa.",
+  "h1": "Japan visas explained 5/10: Highly Skilled Professional",
+  "text": [
+   "Highly Skilled Professional",
+   "高度専門職: the points visa.",
+   "How it works",
+   "Points for education, career, annual salary, research and more.",
+   "Permanent residency",
+   "Possible after 3 years, or 1 year with 80+ points, instead of the usual 10.",
+   "Family",
+   "Your spouse can work in some professional statuses. A parent can come to help with a child under 7.",
+   "More",
+   "You can combine activities, such as research plus a related business. Applications get priority processing.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: preferential treatment for Highly Skilled Professionals",
+    "url": "https://www.moj.go.jp/isa/applications/resources/newimmiact_3_preferential_index.html"
+   },
+   {
+    "name": "Immigration Services Agency: how the points are evaluated",
+    "url": "https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html"
+   }
+  ]
+ },
+ "/guides/visa-06": {
+  "title": "Japan visas explained 6/10: Intra-company Transferee | JapanOne",
+  "description": "Work in Japan: 企業内転勤: moving with your company.",
+  "h1": "Japan visas explained 6/10: Intra-company Transferee",
+  "text": [
+   "Intra-company Transferee",
+   "企業内転勤: moving with your company.",
+   "Who it's for",
+   "Staff transferred from an overseas office to the same company's office in Japan.",
+   "What you need",
+   "At least 1 continuous year at the overseas office just before the transfer.",
+   "Pay",
+   "Equal to or more than a Japanese employee would get for the same work.",
+   "Period of stay",
+   "5 years, 3 years, 1 year or 3 months.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Intra-company Transferee (企業内転勤)",
+    "url": "https://www.moj.go.jp/isa/applications/status/intracompanytransfee.html"
+   },
+   {
+    "name": "Immigration Services Agency: Intra-company Transferee landing criteria",
+    "url": "https://www.moj.go.jp/isa/content/001368446.pdf"
+   }
+  ]
+ },
+ "/guides/visa-07": {
+  "title": "Japan visas explained 7/10: Cook visa | JapanOne",
+  "description": "Work in Japan: Skilled Labor (技能) for foreign cuisine.",
+  "h1": "Japan visas explained 7/10: Cook visa",
+  "text": [
+   "Cook visa",
+   "Skilled Labor (技能) for foreign cuisine.",
+   "Who it's for",
+   "Cooks of foreign cuisine, such as Indian, Thai or Chinese food.",
+   "What you need",
+   "A contract with a restaurant in Japan and proof of your years as a cook.",
+   "Did you know?",
+   "Time spent studying cooking at a school abroad can count toward your experience.",
+   "Never",
+   "Never submit fake experience certificates.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Skilled Labor (技能), cooks",
+    "url": "https://www.moj.go.jp/isa/applications/status/skilledlabor01.html"
+   }
+  ]
+ },
+ "/guides/visa-08": {
+  "title": "Japan visas explained 8/10: Nursing care visa | JapanOne",
+  "description": "Work in Japan: 介護: for certified care workers.",
+  "h1": "Japan visas explained 8/10: Nursing care visa",
+  "text": [
+   "Nursing care visa",
+   "介護: for certified care workers.",
+   "What you need",
+   "Japan's Certified Care Worker qualification (介護福祉士) and a contract with a care provider.",
+   "Any route",
+   "Since April 2020, whichever route you used to get the qualification.",
+   "Period of stay",
+   "5 years, 3 years, 1 year or 3 months.",
+   "Family",
+   "Your spouse and children can join you on the Dependent status.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Nursing Care (介護)",
+    "url": "https://www.moj.go.jp/isa/applications/status/nursingcare.html"
+   },
+   {
+    "name": "Immigration Services Agency: Dependent (家族滞在)",
+    "url": "https://www.moj.go.jp/isa/applications/status/dependent.html"
+   }
+  ]
+ },
+ "/guides/visa-09": {
+  "title": "Japan visas explained 9/10: New in 2027: Skill Development | JapanOne",
+  "description": "Work in Japan: 育成就労 replaces Technical Intern Training.",
+  "h1": "Japan visas explained 9/10: New in 2027: Skill Development",
+  "text": [
+   "New in 2027: Skill Development",
+   "育成就労 replaces Technical Intern Training.",
+   "When",
+   "Employment for Skill Development starts on April 1, 2027.",
+   "Goal",
+   "By the end, the same skills and Japanese level as Specified Skilled Worker (i).",
+   "Until then",
+   "Technical Intern Training continues under its current rules.",
+   "Be careful",
+   "Be wary of anyone charging fees now for the \"new visa\".",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Specified Skilled Worker system explained (revised Oct 23, 2026)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   }
+  ]
+ },
+ "/guides/visa-10": {
+  "title": "Japan visas explained 10/10: 2 routes that got harder | JapanOne",
+  "description": "Work in Japan: Business Manager and J-Find.",
+  "h1": "Japan visas explained 10/10: 2 routes that got harder",
+  "text": [
+   "2 routes that got harder",
+   "Business Manager and J-Find.",
+   "Business Manager",
+   "Since Oct 16, 2025: ¥30 million in capital and at least 1 full-time employee.",
+   "Also needed",
+   "Japanese around N2 (you or a full-time staff member), plus 3+ years managing a business or a relevant master's or higher.",
+   "J-Find",
+   "Graduates of universities in the top 100 of 2 of 3 world rankings can stay up to 2 years to find a job or start a business.",
+   "Check the list",
+   "The current list of eligible universities (October 2026) has no Indian university.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-11",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: Business Manager criteria revised Oct 16, 2025",
+    "url": "https://www.moj.go.jp/isa/applications/resources/10_00237.html"
+   },
+   {
+    "name": "Immigration Services Agency: J-Find (Future Creation Individual)",
+    "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities51.html"
+   },
+   {
+    "name": "Immigration Services Agency: J-Find eligible universities (as of Oct 2026)",
+    "url": "https://www.moj.go.jp/isa/content/001394994.pdf"
+   }
+  ]
+ },
+ "/guides/live-bicycle-rules": {
+  "title": "Bicycle rules and fines in Japan | JapanOne",
+  "description": "Live in Japan: From April 1, 2026, riders aged 16 and over can get a \"blue ticket\" fine.",
+  "h1": "Bicycle rules and fines in Japan",
+  "text": [
+   "Bicycle rules and fines in Japan",
+   "From April 1, 2026, riders aged 16 and over can get a \"blue ticket\" fine.",
+   "Road, left side",
+   "A bicycle is a vehicle. Ride on the road, on the left. Riding on the right is wrong-way riding: ¥6,000.",
+   "Phone in hand: ¥12,000",
+   "Talking on a phone or looking at the screen while holding it. If it causes danger, it goes to criminal procedure instead.",
+   "Signals and stops",
+   "Running a red light: ¥6,000. Not stopping at a stop sign: ¥5,000.",
+   "Night, umbrella, earphones",
+   "No light at night: ¥5,000. Umbrella or earphones that block sound: ¥5,000. Two on one bike, or riding side by side: ¥3,000.",
+   "Drink riding: criminal",
+   "Riding after drinking is not a blue ticket. It goes to criminal procedure: up to 3 years in prison or ¥500,000.",
+   "Source",
+   "National Police Agency (npa.go.jp)"
+  ],
+  "checked": "2026-11-12",
+  "sources": [
+   {
+    "name": "National Police Agency: bicycle rulebook (Sept 2025, Japanese)",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/pdf/rulebook.pdf"
+   },
+   {
+    "name": "National Police Agency: bicycle safety",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/index.html"
+   }
+  ]
+ },
+ "/guides/live-resident-tax": {
+  "title": "Resident tax: why it starts in year two | JapanOne",
+  "description": "Live in Japan: Individual inhabitant tax (住民税), paid to your city and prefecture.",
+  "h1": "Resident tax: why it starts in year two",
+  "text": [
+   "Resident tax: why it starts in year two",
+   "Individual inhabitant tax (住民税), paid to your city and prefecture.",
+   "Who pays",
+   "People with an address in a city on January 1 of that year.",
+   "Last year's income",
+   "It is worked out from your income from January 1 to December 31 of the year before. That is why the first bill comes in your second year.",
+   "How much",
+   "10% of taxable income (city 6%, prefecture 4%) plus a flat ¥4,000. A national forest tax of ¥1,000 is collected with it (since 2024).",
+   "How you pay",
+   "Employees: the company takes it from your salary. Others: your city sends a tax notice and you pay it yourself.",
+   "Source",
+   "Ministry of Internal Affairs and Communications (soumu.go.jp)"
+  ],
+  "checked": "2026-11-12",
+  "sources": [
+   {
+    "name": "Ministry of Internal Affairs and Communications: individual inhabitant tax (Japanese)",
+    "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html"
+   }
+  ]
+ },
+ "/guides/live-orientation-videos": {
+  "title": "Life in Japan: official videos in 19 languages | JapanOne",
+  "description": "Live in Japan: The Immigration Services Agency's life orientation videos.",
+  "h1": "Life in Japan: official videos in 19 languages",
+  "text": [
+   "Life in Japan: official videos in 19 languages",
+   "The Immigration Services Agency's life orientation videos.",
+   "What they cover",
+   "Traffic rules, home life, public places, hospitals, emergencies and disasters, immigration and address procedures, health insurance, pension, taxes, work, where to ask for help, and basic Japanese.",
+   "In your language",
+   "Japanese, English, Chinese, Korean, Vietnamese, Nepali, Indonesian, Filipino, Thai, Portuguese, Spanish, Khmer, Burmese, Mongolian, Ukrainian, Russian, Hindi and Turkish.",
+   "Check the latest rules",
+   "The agency says rules change and the videos may not show the latest information. Check the ministry pages too.",
+   "Want more detail?",
+   "The agency's Guidebook on Living and Working covers the same topics in many languages.",
+   "Source",
+   "Immigration Services Agency (moj.go.jp/isa)"
+  ],
+  "checked": "2026-11-12",
+  "sources": [
+   {
+    "name": "Immigration Services Agency: life orientation videos",
+    "url": "https://www.moj.go.jp/isa/support/coexistence/04_00078.html"
+   },
+   {
+    "name": "Immigration Services Agency: Guidebook on Living and Working",
+    "url": "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   }
+  ]
+ },
+ "/guides/job-find-employer": {
+  "title": "Step 5 to a job in Japan: Find a real employer | JapanOne",
+  "description": "Work in Japan: Fake job offers are real. Protect yourself.",
+  "h1": "Step 5 to a job in Japan: Find a real employer",
+  "text": [
+   "Find a real employer",
+   "Fake job offers are real. Protect yourself.",
+   "Look on Hello Work",
+   "Japan's public employment service lists jobs from real employers.",
+   "Big fees = red flag",
+   "Never pay big fees to anyone who promises you a job.",
+   "Get it in writing",
+   "Before you start, ask for your pay, hours and holidays in writing (労働条件通知書).",
+   "Keep a copy",
+   "Keep the paper or a photo. If your pay is different, it's your proof.",
+   "Source",
+   "Hello Work, Immigration Services Agency, Ministry of Health, Labour and Welfare"
+  ],
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Hello Work (Ministry of Health, Labour and Welfare)",
+    "url": "https://www.hellowork.mhlw.go.jp/"
+   },
+   {
+    "name": "Immigration Services Agency (moj.go.jp/isa)",
+    "url": "https://www.moj.go.jp/isa/content/930004452.pdf"
+   },
+   {
+    "name": "www.mhlw.go.jp",
+    "url": "https://www.mhlw.go.jp/www2/topics/seido/anteikyoku/gairou/980908gai08.htm"
+   }
+  ]
+ },
+ "/guides/job-interview": {
+  "title": "Step 6 to a job in Japan: Your first interview | JapanOne",
+  "description": "Work in Japan: Your first Japanese interview: 4 tips.",
+  "h1": "Step 6 to a job in Japan: Your first interview",
+  "text": [
+   "Your first interview",
+   "Your first Japanese interview: 4 tips.",
+   "Start politely",
+   "Say はじめまして and your name, then よろしくお願いします.",
+   "Use です/ます",
+   "Polite forms are always safe in an interview.",
+   "Know your why",
+   "Be ready to say why you want this job and this company.",
+   "Ask one question",
+   "Asking about the work shows real interest.",
+   "Source",
+   "JapanOne"
+  ],
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "JapanOne",
+    "url": "https://japanone.app/"
+   }
+  ]
+ },
+ "/guides/job-coe": {
+  "title": "Step 7 to a job in Japan: Certificate of Eligibility | JapanOne",
+  "description": "Work in Japan: Got the job? Next comes the COE.",
+  "h1": "Step 7 to a job in Japan: Certificate of Eligibility",
+  "text": [
+   "Certificate of Eligibility",
+   "Got the job? Next comes the COE.",
+   "Who applies",
+   "Your sponsor in Japan, usually your employer or school, applies to immigration.",
+   "How long",
+   "It often takes about 1 to 3 months to be issued.",
+   "Valid for 3 months",
+   "Get your visa and enter Japan within 3 months of the issue date.",
+   "Not a visa yet",
+   "The COE is what you use to apply for your visa.",
+   "Source",
+   "Ministry of Foreign Affairs of Japan and Japanese embassies"
+  ],
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Embassy of Japan in Sweden: COE and visa",
+    "url": "https://www.se.emb-japan.go.jp/visa_coe.html"
+   },
+   {
+    "name": "Ministry of Foreign Affairs of Japan",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa4.html"
+   }
+  ]
+ },
+ "/guides/job-visa": {
+  "title": "Step 8 to a job in Japan: Apply for your visa | JapanOne",
+  "description": "Work in Japan: COE in hand? Now apply for your visa.",
+  "h1": "Step 8 to a job in Japan: Apply for your visa",
+  "text": [
+   "Apply for your visa",
+   "COE in hand? Now apply for your visa.",
+   "Where",
+   "At the Japanese embassy or consulate for where you live.",
+   "Usually bring",
+   "Your passport, the application form, a photo and your COE.",
+   "How long",
+   "Often about 5 working days, but each embassy is different.",
+   "Check your embassy",
+   "Check your embassy's website for its own list and dates.",
+   "Source",
+   "Ministry of Foreign Affairs of Japan and Japanese embassies"
+  ],
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Ministry of Foreign Affairs of Japan",
+    "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa13.html"
+   },
+   {
+    "name": "Embassy of Japan in Jamaica: COE",
+    "url": "https://www.jamaica.emb-japan.go.jp/itpr_en/coe1.html"
+   }
+  ]
+ },
+ "/guides/job-landing": {
+  "title": "Step 9 to a job in Japan: Landing in Japan | JapanOne",
+  "description": "Work in Japan: You land in Japan. What happens next?",
+  "h1": "Step 9 to a job in Japan: Landing in Japan",
+  "text": [
+   "Landing in Japan",
+   "You land in Japan. What happens next?",
+   "Residence card",
+   "At 7 airports you get your residence card on arrival.",
+   "Which airports",
+   "Narita, Haneda, Chubu, Kansai, New Chitose, Hiroshima and Fukuoka.",
+   "Other airports",
+   "Your passport is stamped, and the card is mailed to you after you register your address.",
+   "Keep it with you",
+   "Your residence card is your ID in Japan.",
+   "Source",
+   "Immigration Services Agency of Japan"
+  ],
+  "checked": "2026-11-23",
+  "sources": [
+   {
+    "name": "Immigration Services Agency (moj.go.jp/isa)",
+    "url": "https://www.moj.go.jp:443/isa/content/001392665.pdf"
    }
   ]
  },

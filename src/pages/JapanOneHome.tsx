@@ -75,7 +75,7 @@ export function JapanOneHome() {
       <section id="top" className={`${NAVY} text-white`}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-16 pb-10 md:grid-cols-2 md:pt-24">
           <div>
-            <Eyebrow>Gateway to Japan</Eyebrow>
+            <Eyebrow>Your professional guide to Japan</Eyebrow>
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight md:text-6xl">
               Learn. Travel. Work.
               <span className="mt-2 block text-[#f2c94c]">All of Japan, in one place.</span>

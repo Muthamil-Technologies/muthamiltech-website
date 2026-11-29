@@ -28,7 +28,7 @@ export const products: Product[] = [
   {
     slug: "japanone",
     name: "JapanOne",
-    category: "Your gateway to Japan",
+    category: "Your professional guide to Japan",
     description:
       "Learn Japanese, then study, work, travel and live in Japan, all in one app and website.",
     longDescription:

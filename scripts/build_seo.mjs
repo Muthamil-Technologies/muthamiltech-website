@@ -10,7 +10,7 @@ const guides = JSON.parse(fs.readFileSync(new URL("../src/data/guides.json", imp
 const SECTION = { study: "Study in Japan", work: "Work in Japan", travel: "Travel Japan", live: "Live in Japan", learn: "Learn Japanese" };
 
 const fixed = [
-  ["/", "JapanOne | Learn Japanese, plan your trip, work in Japan", "Practise Japanese, prepare for the JLPT, and find checked guides for studying, working, travelling and living in Japan.", "Your gateway to Japan"],
+  ["/", "JapanOne | Your professional guide to Japan", "Practise Japanese, prepare for the JLPT, and find checked guides for studying, working, travelling and living in Japan.", "Your professional guide to Japan"],
   ["/learn", "Learn Japanese: speaking practice and JLPT tests | JapanOne", "Speak in real situations, prepare for the JLPT with practice tests, check your level and build a study plan.", "Learn Japanese"],
   ["/learn/speaking", "Japanese speaking lessons for real situations | JapanOne", "Practise speaking Japanese for everyday life and work, one short situation at a time.", "Japanese speaking lessons"],
   ["/learn/jlpt", "JLPT sample test N5, N4, N3 | JapanOne", "JLPT-style practice questions for N5, N4 and N3. Not affiliated with the official JLPT.", "JLPT practice test"],

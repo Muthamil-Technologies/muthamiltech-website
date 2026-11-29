@@ -5,7 +5,7 @@
 import { PAGES } from "../seo/pages.ts";
 
 const ORIGIN = "https://japanone.app";
-const TITLE = "JapanOne | Learn Japanese, plan your trip, work in Japan";
+const TITLE = "JapanOne | Your professional guide to Japan";
 const DESCRIPTION =
   "Practise Japanese, prepare for the JLPT, and find checked guides for studying, working, travelling and living in Japan.";
 const NAV: [string, string][] = [["/learn", "Learn"], ["/study", "Study"], ["/work", "Work"], ["/travel", "Travel"], ["/live", "Live"], ["/guides", "Guides"]];

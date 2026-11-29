@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
           <div>
             <div className="text-base font-bold tracking-tight text-ink">{SITE_NAME}</div>
-            <p className="mt-2 text-sm text-ink-soft">{isJapanOne ? "Gateway to Japan: learn, travel, work." : "The company behind JapanOne."}</p>
+            <p className="mt-2 text-sm text-ink-soft">{isJapanOne ? "Your professional guide to Japan." : "The company behind JapanOne."}</p>
           </div>
 
           <FooterColumn title="Products">

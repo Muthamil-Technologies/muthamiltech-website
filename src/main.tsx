@@ -9,7 +9,7 @@ import { loadPublishedContent } from './lib/remoteContent'
 
 if (isJapanOne) {
   // The page's own title comes from the server (netlify/edge-functions/japanone-meta.ts).
-  if (!document.title.includes('JapanOne')) document.title = 'JapanOne | Gateway to Japan: learn, travel, work'
+  if (!document.title.includes('JapanOne')) document.title = 'JapanOne | Your professional guide to Japan'
   document.querySelector('link[rel="icon"]')?.setAttribute('href', '/japanone_logo_64.png')
   const apple = document.createElement('link')
   apple.rel = 'apple-touch-icon'

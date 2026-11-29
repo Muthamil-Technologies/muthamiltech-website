@@ -82,8 +82,8 @@ function Hero({ days }: { days: number }) {
     <section className="overflow-hidden bg-jo-navy text-white">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[2fr_1fr] lg:pt-16" data-reveal>
         <div className="flex min-w-0 flex-col gap-6">
-          <h1 className="m-0 text-[clamp(48px,5.6vw,84px)] font-black leading-[0.98] tracking-[-0.03em]">Your gateway <br className="hidden sm:block" />to <span className="text-jo-yellow">Japan</span></h1>
-          <p className="m-0 max-w-[40ch] text-[20px] leading-relaxed text-[#d9e1ec]">Learn Japanese and get ready to study, work, travel and live in Japan, all in one app.</p>
+          <h1 className="m-0 text-[clamp(48px,5.6vw,84px)] font-black leading-[0.98] tracking-[-0.03em]">Your professional guide <br className="hidden sm:block" />to <span className="text-jo-yellow">Japan</span></h1>
+          <p className="m-0 max-w-[40ch] text-[20px] leading-relaxed text-[#d9e1ec]">Learn the language, the manners and the way things work, all in one app.</p>
           <form role="search" onSubmit={(e) => { e.preventDefault(); navigate(`/search?q=${encodeURIComponent(q.trim())}`); }}
             className="flex max-w-[640px] gap-2 rounded-2xl bg-white p-2">
             <label htmlFor="jo-q" className="sr-only">Search JapanOne</label>
