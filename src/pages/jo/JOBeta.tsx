@@ -40,7 +40,7 @@ export function JOBeta() {
   return (
     <div className="mx-auto max-w-[760px] px-4 py-14 sm:px-6">
       <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">Join the JapanOne beta</h1>
-      <p className="m-0 inline-block rounded-full bg-jo-navy px-4 py-1.5 text-sm font-bold text-white">First 100 testers only · Android</p>
+      <p className="m-0 inline-block rounded-full bg-jo-navy px-4 py-1.5 text-sm font-bold text-white">Android beta</p>
       <p className="mb-0 mt-4 text-lg leading-relaxed text-jo-muted">
         Daily JLPT lessons start on January 4, from N5 to N3. Each lesson has a video, a quiz and a sheet you can print.
         Beta testers get every lesson in the app before launch and tell us what to improve before everyone else sees them.
