@@ -16,7 +16,10 @@ export function JOHeader() {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-white no-underline">
           <img src="/japanone_logo_180.png" alt="" className="h-9 w-9 rounded-full" />
-          <span className="text-[20px] font-black sm:text-[22px]">JapanOne</span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-[20px] font-black sm:text-[22px]">JapanOne</span>
+            <span className="hidden whitespace-nowrap text-[12px] font-semibold text-[#d9e1ec] sm:block">Your professional guide to Japan</span>
+          </span>
         </Link>
         <nav aria-label="Main" className="hidden flex-1 gap-1 lg:flex">
           {MENU_SECTIONS.map((s) => (
