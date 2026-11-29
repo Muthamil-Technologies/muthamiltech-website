@@ -36,10 +36,8 @@ export const APP_STORE_URL = "https://apps.apple.com/app/id6807840880";
 
 /** Android beta: our own page with the three direct steps (group → opt-in → install). */
 export const ANDROID_BETA_URL = "/android";
-// The Google Group is the closed-test tester list in Play Console: joining it is what makes the opt-in link work.
-// ANDROID_TEST_URL: swap to the new package (app.japanone) once its closed test is set up.
+// JapanOne learners Google Group (lesson news; also the Play closed-test tester list).
 export const LEARNERS_GROUP_URL = "https://groups.google.com/g/japanese-learners";
-export const ANDROID_TEST_URL = "https://play.google.com/apps/testing/com.muthamiltech.japtalk";
 
 /** First Sunday of December 2026, 9:00 JST. */
 export const JLPT_DATE = new Date("2026-12-06T09:00:00+09:00");

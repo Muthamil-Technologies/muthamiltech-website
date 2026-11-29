@@ -65,10 +65,10 @@ export function Login() {
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // Learners creating an account: ask to join the learners group and the Android beta (the beta needs the group).
+  // Learners creating an account: ask to join the learners group. (No beta box: the owner sees new accounts' emails
+  // and sends beta invites by email.)
   const [group, setGroup] = useState(false);
-  const [beta, setBeta] = useState(false);
-  useEffect(() => { if (!forPartner) setPendingOptIn({ group: group || beta, beta }); }, [group, beta, forPartner]);
+  useEffect(() => { if (!forPartner) setPendingOptIn({ group, beta: false }); }, [group, forPartner]);
 
   const onGoogleError = useCallback((message: string) => setError(message), []);
 
@@ -160,16 +160,10 @@ export function Login() {
           <Field id="email" text={t(UI.emailLabel)}>{emailInput}</Field>
           <Field id="password" text={t(L.passwordHint)}>{newPwInput}</Field>
           {!forPartner && (
-            <div className="space-y-3 rounded-xl border border-line bg-surface p-4">
-              <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
-                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group || beta} disabled={beta} onChange={(e) => setGroup(e.target.checked)} />
-                <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
-              </label>
-              <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
-                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={beta} onChange={(e) => setBeta(e.target.checked)} />
-                <span><b>Join the Android app beta</b><span className="block text-ink-soft">Test new lessons in the app before launch. Testers join the group too.</span></span>
-              </label>
-            </div>
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-ink">
+              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group} onChange={(e) => setGroup(e.target.checked)} />
+              <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
+            </label>
           )}
           <button disabled={busy} className={PRIMARY}>{t(L.signUpBtn)}</button>
         </form>
