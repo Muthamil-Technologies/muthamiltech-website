@@ -25,6 +25,16 @@ export async function loadLesson(level: string, n: number): Promise<Lesson | nul
   return r.ok ? r.json() : null;
 }
 
+export function todayJst() {
+  return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+}
+
+// A lesson is open to everyone from its air day (8:00 Japan time video day). Before that, signing in (email link or
+// Google) opens every written lesson: the whole course early, as text + PDF.
+export function openToAll(date: string) {
+  return todayJst() >= date;
+}
+
 export function lessonDate(iso: string) {
   return new Date(`${iso}T00:00:00+09:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Tokyo" });
 }

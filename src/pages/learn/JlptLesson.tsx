@@ -2,15 +2,32 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useAuth } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
-import { lessonDate, loadIndex, loadLesson, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { lessonDate, loadIndex, loadLesson, openToAll, type IndexEntry, type Lesson } from "./jlptLessonData";
 
-// japanone.app/learn/n5/1 … : the open text version of a JLPT lesson (no sign-in), the lesson video (embedded from
-// its air day; video IDs will come from Supabase so no deploy is needed), and the PDF sheet after sign-in (private
-// Supabase Storage bucket "lesson-sheets", short-lived signed link).
+// japanone.app/learn/n5/1 … : the text version of a JLPT lesson. Open to everyone from its air day; before that it
+// needs sign-in (email link, or Google), which opens the whole course early. The lesson video (embedded from its air
+// day; video IDs will come from Supabase so no deploy is needed) and the PDF sheet after sign-in (private Supabase
+// Storage bucket "lesson-sheets", short-lived signed link).
 const SHEETS_BUCKET = "lesson-sheets";
 
-function todayJst() {
-  return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+function SignInForLesson({ lesson }: { lesson: Lesson }) {
+  const { enabled } = useAuth();
+  const { pathname } = useLocation();
+  const parts = [`${lesson.words.length} words`, lesson.kanji.length ? `${lesson.kanji.length} kanji` : "", `${lesson.grammar.length} grammar point${lesson.grammar.length === 1 ? "" : "s"}`, "a conversation", "a quiz"].filter(Boolean);
+  return (
+    <section className="rounded-[22px] bg-white p-6 sm:p-7">
+      <strong className="text-xl font-extrabold">Sign in to open this lesson</strong>
+      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">
+        In this lesson: {parts.join(", ")}. It opens for everyone on {lessonDate(lesson.date)}.
+        {enabled ? " Sign in with your email to get every lesson now, N5 to N3, with a printable sheet for each." : " Accounts open soon."}
+      </p>
+      {enabled && (
+        <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white no-underline">
+          Sign in to get every lesson
+        </Link>
+      )}
+    </section>
+  );
 }
 
 function Sheet({ lesson }: { lesson: Lesson }) {
@@ -83,6 +100,7 @@ export function JlptLesson() {
   const num = Number(n);
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
   const [index, setIndex] = useState<IndexEntry[]>([]);
+  const { ready, session } = useAuth();
   useEffect(() => {
     setLesson(undefined);
     loadLesson(level, num).then(setLesson);
@@ -94,7 +112,7 @@ export function JlptLesson() {
   const sameLevel = index.filter((e) => e.level.toLowerCase() === level.toLowerCase());
   const prev = sameLevel.find((e) => e.number === num - 1), next = sameLevel.find((e) => e.number === num + 1);
 
-  if (lesson === undefined) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
+  if (lesson === undefined || !ready) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
   if (lesson === null)
     return (
       <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
@@ -104,15 +122,33 @@ export function JlptLesson() {
       </div>
     );
 
-  const aired = todayJst() >= lesson.date;
+  const aired = openToAll(lesson.date);
+  const nav = (
+    <nav className="flex flex-wrap justify-between gap-3 font-bold">
+      {prev ? <Link to={`/learn/${level}/${prev.number}`}>← Lesson {prev.number}: {prev.title}</Link> : <span />}
+      <Link to="/learn/lessons">All lessons</Link>
+      {next ? <Link to={`/learn/${level}/${next.number}`}>Lesson {next.number}: {next.title} →</Link> : <span />}
+    </nav>
+  );
+  const header = (
+    <header>
+      <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.level} · Lesson {lesson.number} · {lessonDate(lesson.date)}</p>
+      <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
+      <p className="m-0 font-jp text-2xl font-bold">{lesson.title.ja}</p>
+      <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
+    </header>
+  );
+  if (!aired && !session)
+    return (
+      <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
+        {header}
+        <SignInForLesson lesson={lesson} />
+        {nav}
+      </div>
+    );
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
-      <header>
-        <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.level} · Lesson {lesson.number} · {lessonDate(lesson.date)}</p>
-        <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
-        <p className="m-0 font-jp text-2xl font-bold">{lesson.title.ja}</p>
-        <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
-      </header>
+      {header}
 
       <section className="flex aspect-video max-w-full items-center justify-center rounded-[22px] bg-jo-navy p-6 text-center text-white">
         <p className="m-0 text-xl font-bold">{aired ? "The video lesson is on our YouTube channel." : `Video lesson on ${lessonDate(lesson.date)}, 8:00 Japan time.`}</p>
@@ -190,11 +226,7 @@ export function JlptLesson() {
       <Quiz lesson={lesson} />
       <Sheet lesson={lesson} />
 
-      <nav className="flex flex-wrap justify-between gap-3 font-bold">
-        {prev ? <Link to={`/learn/${level}/${prev.number}`}>← Lesson {prev.number}: {prev.title}</Link> : <span />}
-        <Link to="/learn/lessons">All lessons</Link>
-        {next ? <Link to={`/learn/${level}/${next.number}`}>Lesson {next.number}: {next.title} →</Link> : <span />}
-      </nav>
+      {nav}
       {lesson.status.startsWith("draft") && <p className="m-0 text-xs text-jo-muted">Draft: this lesson is still being checked.</p>}
     </div>
   );
