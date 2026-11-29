@@ -10,11 +10,7 @@ export function JOFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-9 px-4 py-11 sm:px-6">
         <div className="flex max-w-sm flex-col gap-2.5">
           <strong className="text-[22px] font-black text-white">JapanOne</strong>
-          <span className="-mt-2 font-semibold text-white">Your professional guide to Japan</span>
-          <p className="m-0 leading-relaxed">
-            © JapanOne. No copying or scraping: see the Terms of Use. General information only, not legal or visa advice. Facts come from official sources such as ISA, MEXT, JASSO and MHLW,
-            and show the date we checked them.
-          </p>
+          <span className="-mt-1 font-semibold text-white">Your professional guide to Japan</span>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-9">
           <div className="flex flex-col gap-2">
@@ -39,7 +35,9 @@ export function JOFooter() {
           </div>
         </nav>
       </div>
-      <div className="mx-auto max-w-[1200px] px-4 pb-7 text-sm sm:px-6">© 2026 JapanOne</div>
+      <div className="mx-auto max-w-[1200px] px-4 pb-7 text-sm sm:px-6">
+        © 2026 JapanOne · General information, not legal or visa advice · Facts from official sources (ISA, MEXT, JASSO, MHLW), with the date checked · No copying or scraping (<Link to="/terms" className="text-[#b9c6d6] underline hover:text-white">Terms of Use</Link>)
+      </div>
     </footer>
   );
 }

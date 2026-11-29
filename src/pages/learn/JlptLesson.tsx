@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 import { lessonDate, loadIndex, loadLesson, openToAll, type IndexEntry, type Lesson } from "./jlptLessonData";
@@ -142,6 +143,7 @@ export function JlptLesson() {
     return (
       <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
         {header}
+      <JoinGroupCard />
         <SignInForLesson lesson={lesson} />
         {nav}
       </div>
@@ -149,6 +151,7 @@ export function JlptLesson() {
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
       {header}
+      <JoinGroupCard />
 
       <section className="flex aspect-video max-w-full items-center justify-center rounded-[22px] bg-jo-navy p-6 text-center text-white">
         <p className="m-0 text-xl font-bold">{aired ? "The video lesson is on our YouTube channel." : `Video lesson on ${lessonDate(lesson.date)}, 8:00 Japan time.`}</p>

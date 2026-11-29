@@ -228,6 +228,8 @@ async function shrink(file: Blob) {
   return canvas.toDataURL("image/jpeg", 0.7);
 }
 
+const pendingSignUp: Record<string, Row> = {};
+
 export const mockSupabase = {
   from: (table: string) => new Query(table),
   rpc: async (name: string, args: Row = {}) => rpc(name, args),
@@ -248,6 +250,26 @@ export const mockSupabase = {
       return { error: null };
     },
     async signInWithIdToken() { return { error: { message: "Not used in practice mode" } }; },
+    // Email + password in practice mode: any password; the emailed code is always 123456.
+    async signUp({ email, options }: { email: string; password: string; options?: { data?: Row } }) {
+      pendingSignUp[email] = options?.data ?? {};
+      return { data: { session: null, user: null }, error: null };
+    },
+    async verifyOtp({ email, token }: { email: string; token: string; type: string }) {
+      if (token !== "123456") return { error: { message: "Wrong code. In practice mode the code is 123456." } };
+      practiceSignIn(email);
+      const extra = pendingSignUp[email];
+      if (extra && db.session) {
+        Object.assign(db.session.user.user_metadata, extra);
+        const prof = rows("profiles").find((p) => p.id === db.session!.user.id);
+        if (prof && extra.full_name) prof.display_name = extra.full_name;
+        save();
+      }
+      return { error: null };
+    },
+    async resend() { return { error: null }; },
+    async signInWithPassword({ email }: { email: string; password: string }) { practiceSignIn(email); return { error: null }; },
+    async resetPasswordForEmail() { return { error: null }; },
     async updateUser({ data }: { data: Row }) {
       if (db.session) { Object.assign(db.session.user.user_metadata, data); save(); }
       return { error: null };
