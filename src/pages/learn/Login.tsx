@@ -65,7 +65,7 @@ export function Login() {
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // Learners creating an account: ask to join the learners group. (No beta box: the owner sees new accounts' emails
+  // Learners (sign in or create account): ask to join the learners group. (No beta box: the owner sees new accounts' emails
   // and sends beta invites by email.)
   const [group, setGroup] = useState(false);
   useEffect(() => { if (!forPartner) setPendingOptIn({ group, beta: false }); }, [group, forPartner]);
@@ -116,6 +116,13 @@ export function Login() {
     </>
   );
 
+  const groupBox = !forPartner && (
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-ink">
+              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group} onChange={(e) => setGroup(e.target.checked)} />
+              <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
+            </label>
+  );
+
   const tabs = (
     <div className="grid grid-cols-2 rounded-full border border-line bg-surface p-1 text-sm font-semibold">
       {(["signin", "signup"] as const).map((m) => (
@@ -136,6 +143,7 @@ export function Login() {
           <Field id="password" text={t(L.password)}>
             <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPw(e.target.value)} className={FIELD} />
           </Field>
+          {groupBox}
           <button disabled={busy} className={PRIMARY}>{t(L.signInBtn)}</button>
           <button type="button" onClick={() => go("forgot")} className={LINK}>{t(L.forgot)}</button>
         </form>
@@ -159,12 +167,7 @@ export function Login() {
           </Field>
           <Field id="email" text={t(UI.emailLabel)}>{emailInput}</Field>
           <Field id="password" text={t(L.passwordHint)}>{newPwInput}</Field>
-          {!forPartner && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-ink">
-              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group} onChange={(e) => setGroup(e.target.checked)} />
-              <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
-            </label>
-          )}
+          {groupBox}
           <button disabled={busy} className={PRIMARY}>{t(L.signUpBtn)}</button>
         </form>
         {google}
