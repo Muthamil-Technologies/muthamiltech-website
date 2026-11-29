@@ -44,7 +44,6 @@ export function JOBeta() {
       <p className="mb-0 mt-4 text-lg leading-relaxed text-jo-muted">
         Daily JLPT lessons start on January 4, from N5 to N3. Each lesson has a video, a quiz and a sheet you can print.
         Beta testers get every lesson in the app before launch and tell us what to improve before everyone else sees them.
-        When 100 testers have joined, the beta closes.
       </p>
 
       <section className="mt-8 rounded-[22px] bg-white p-6 sm:p-7">
