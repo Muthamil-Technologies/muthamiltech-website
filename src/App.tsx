@@ -16,6 +16,8 @@ import { Account } from "./pages/learn/Account";
 import { JapTalkLesson } from "./pages/learn/JapTalkLesson";
 import { JapTalkLessons } from "./pages/learn/JapTalkLessons";
 import { JapTutorTest } from "./pages/learn/JapTutorTest";
+import { JlptLesson } from "./pages/learn/JlptLesson";
+import { JlptLessons } from "./pages/learn/JlptLessons";
 import { LearnHome } from "./pages/learn/LearnHome";
 import { LearnPrivacy } from "./pages/learn/LearnPrivacy";
 import { Login } from "./pages/learn/Login";
@@ -77,6 +79,8 @@ function JapanOneApp() {
       <Route path="/learn/jlpt" element={learn(<JapTutorTest />)} />
       <Route path="/learn/speaking" element={learn(<JapTalkLessons />)} />
       <Route path="/learn/speaking/:id" element={learn(<JapTalkLesson />)} />
+      <Route path="/learn/lessons" element={page(<JlptLessons />)} />
+      <Route path="/learn/:level/:n" element={page(<JlptLesson />)} />
       <Route path="/learn" element={page(<JOLearnHome />)} />
       <Route path="/travel" element={page(<TravelHome />)} />
       <Route path="/live" element={page(<LiveHome />)} />

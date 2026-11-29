@@ -11,13 +11,38 @@ type AuthState = {
   session: Session | null;
   profile: Profile | null;
   signInWithGoogle: (next?: string) => Promise<void>;
-  sendEmailLink: (email: string, next?: string) => Promise<void>;
+  signUp: (name: string, email: string, password: string) => Promise<{ needsCode: boolean }>;
+  verifyCode: (email: string, code: string, kind: "signup" | "recovery") => Promise<void>;
+  resendCode: (email: string) => Promise<void>;
+  signInWithPassword: (email: string, password: string) => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
+  setPassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
 
 const redirectTo = (next = "/learn") => `${window.location.origin}${next}`;
+
+// Sign-in checkboxes (learners): join the JapanOne learners Google Group / the Android beta. Kept in this browser
+// until sign-in finishes, then saved on the account (user_metadata.optin) so the owner can invite those emails in bulk.
+// Sign-up also carries it (options.data), so it is saved even if the code is entered in another browser.
+export type OptIn = { group: boolean; beta: boolean };
+const OPTIN_KEY = "jo_optin_pending";
+export function setPendingOptIn(o: OptIn | null) {
+  if (o && (o.group || o.beta)) localStorage.setItem(OPTIN_KEY, JSON.stringify(o));
+  else localStorage.removeItem(OPTIN_KEY);
+}
+function pendingOptIn(): OptIn | null {
+  try { return JSON.parse(localStorage.getItem(OPTIN_KEY) || "null"); } catch { return null; }
+}
+// Cleared only once the account has it, so a reload right after sign-in doesn't lose it.
+async function savePendingOptIn() {
+  const o = pendingOptIn();
+  if (!o || !supabase) return;
+  const { error } = await supabase.auth.updateUser({ data: { optin: { ...o, at: new Date().toISOString() } } });
+  if (!error) localStorage.removeItem(OPTIN_KEY);
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!supabase);
@@ -29,11 +54,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setReady(true);
+      if (data.session) savePendingOptIn();
     });
     const { data } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
       // Keep what someone practised as a guest before signing in.
-      if (event === "SIGNED_IN" && s) mergeGuestProgress(s.user.id);
+      if (event === "SIGNED_IN" && s) {
+        mergeGuestProgress(s.user.id);
+        // Deferred: calling auth methods inside onAuthStateChange can deadlock supabase-js.
+        setTimeout(savePendingOptIn, 0);
+      }
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -61,9 +91,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo(next) } });
       if (error) throw error;
     },
-    async sendEmailLink(email, next) {
+    // Email + password accounts. New accounts are confirmed with a 6-digit code sent by email (Supabase "Confirm
+    // signup" template uses {{ .Token }}); the name goes to profiles.display_name via full_name.
+    async signUp(name, email, password) {
+      if (!supabase) return { needsCode: false };
+      const o = pendingOptIn();
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name, ...(o ? { optin: { ...o, at: new Date().toISOString() } } : {}) } },
+      });
+      if (error) throw error;
+      return { needsCode: !data.session };
+    },
+    async verifyCode(email, code, kind) {
       if (!supabase) return;
-      const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo(next) } });
+      const { error } = await supabase.auth.verifyOtp({ email, token: code, type: kind === "signup" ? "email" : "recovery" });
+      if (error) throw error;
+    },
+    async resendCode(email) {
+      if (!supabase) return;
+      const { error } = await supabase.auth.resend({ type: "signup", email });
+      if (error) throw error;
+    },
+    async signInWithPassword(email, password) {
+      if (!supabase) return;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    },
+    async sendPasswordReset(email) {
+      if (!supabase) return;
+      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      if (error) throw error;
+    },
+    async setPassword(password) {
+      if (!supabase) return;
+      const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
     },
     async signOut() {
