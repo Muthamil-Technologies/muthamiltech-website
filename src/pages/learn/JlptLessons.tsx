@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { LEVELS, lessonDate, loadIndex, openToAll, type IndexEntry } from "./jlptLessonData";
 
@@ -34,6 +35,8 @@ export function JlptLessons() {
           )}
         </section>
       )}
+
+      <div className="mt-6"><JoinGroupCard /></div>
 
       {LEVELS.map((lv) => (
         <section key={lv.level} className="mt-10">
