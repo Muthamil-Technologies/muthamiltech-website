@@ -1,6 +1,6 @@
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { useAuth } from "../../lib/auth";
+import { setPendingOptIn, useAuth } from "../../lib/auth";
 import { GoogleButton, googleButtonAvailable } from "../../lib/GoogleButton";
 import { UI } from "../../data/partnerJa";
 import { usePartnerLang } from "../../lib/partnerLang";
@@ -18,6 +18,10 @@ export function Login() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Learner sign-in only: ask to join the learners group and the Android beta (the beta needs the group).
+  const [group, setGroup] = useState(false);
+  const [beta, setBeta] = useState(false);
+  useEffect(() => { if (!forPartner) setPendingOptIn({ group: group || beta, beta }); }, [group, beta, forPartner]);
 
   const onGoogleError = useCallback((message: string) => setError(message), []);
 
@@ -68,6 +72,20 @@ export function Login() {
         </div>
       ) : (
         <div className="mt-8 space-y-6">
+          {!forPartner && (
+            <fieldset className="m-0 !mb-6 space-y-3 rounded-xl border border-line bg-surface p-4">
+              <legend className="px-1 text-sm font-semibold text-ink">Also, if you like</legend>
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
+                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group || beta} disabled={beta} onChange={(e) => setGroup(e.target.checked)} />
+                <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
+              </label>
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
+                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={beta} onChange={(e) => setBeta(e.target.checked)} />
+                <span><b>Join the Android app beta</b><span className="block text-ink-soft">Test new lessons in the app before launch. Testers join the group too.</span></span>
+              </label>
+            </fieldset>
+          )}
+
           {googleButtonAvailable ? (
             <GoogleButton onError={onGoogleError} />
           ) : (
