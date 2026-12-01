@@ -12,13 +12,13 @@ const STEPS: { title: string; body: string; href: string; cta: string }[] = [
   {
     title: "Accept the test",
     body: "Tap \"Become a tester\". If it says the page isn't available, wait a minute after joining the group and try again.",
-    href: "https://play.google.com/apps/testing/com.muthamiltech.japtalk",
+    href: "https://play.google.com/apps/testing/app.japanone",
     cta: "Become a tester",
   },
   {
     title: "Install JapanOne",
     body: "Install from Google Play like any app. Updates come through Play automatically.",
-    href: "https://play.google.com/store/apps/details?id=com.muthamiltech.japtalk",
+    href: "https://play.google.com/store/apps/details?id=app.japanone",
     cta: "Open Google Play",
   },
 ];

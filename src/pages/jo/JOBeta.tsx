@@ -5,7 +5,7 @@ import { APP_STORE_URL } from "../../lib/joSections";
 // beta testers"). Explains the JLPT lesson series and how to join the Android beta. The Google Group
 // is the closed-test tester list in Play Console. ANDROID_PACKAGE: swap to the new package once its
 // closed test is set up (memory: handoff-laptop-to-mac, 2026-11-29).
-const ANDROID_PACKAGE = "com.muthamiltech.japtalk";
+const ANDROID_PACKAGE = "app.japanone";
 const GROUP_URL = "https://groups.google.com/g/japanese-learners";
 
 const SCHEDULE: { when: string; what: string }[] = [
