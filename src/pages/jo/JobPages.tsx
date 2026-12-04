@@ -61,7 +61,6 @@ export function JobPage() {
     ? [
         ["Employer", j.employer],
         ["Employer address", j.employerAddress],
-        ...(j.corporateNumber ? [["Corporate number", j.corporateNumber] as [string, string]] : []),
         ["Contact", j.applyEmail],
       ]
     : [["Employer", "🔒 Name, address and contact are shown after you log in."]];
