@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Heading } from "../../components/jo/SectionParts";
 import { JOBS, formatPay, jobById, type Job } from "../../data/jobs";
@@ -45,6 +45,42 @@ function mailto(j: Job) {
     ``, `My résumé is attached.`, ``, `Thank you.`,
   ].join("\n");
   return `mailto:${j.applyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// "Apply" emails the application steps to the logged-in user's own address (netlify/functions/job-apply.ts).
+function ApplyButton({ job, token }: { job: Job; token: string }) {
+  const [state, setState] = useState<{ s: "idle" | "busy" | "sent" | "error"; msg?: string }>({ s: "idle" });
+  const send = async () => {
+    setState({ s: "busy" });
+    try {
+      const r = await fetch("/.netlify/functions/job-apply", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ id: job.id }) });
+      const b = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(b.error || "Something went wrong. Please try again.");
+      setState({ s: "sent", msg: b.sentTo });
+    } catch (e) {
+      setState({ s: "error", msg: (e as Error).message });
+    }
+  };
+  if (state.s === "sent")
+    return (
+      <>
+        <p className="m-0 text-[22px] font-black text-jo-yellow">✓ Check your inbox</p>
+        <p className="m-0 max-w-[60ch] text-white/80">We sent the application steps to <b className="text-white">{state.msg}</b>. If you don't see it in a few minutes, check your spam folder.</p>
+      </>
+    );
+  return (
+    <>
+      <button type="button" onClick={send} disabled={state.s === "busy"} className="cursor-pointer rounded-full border-0 bg-jo-yellow px-7 py-4 text-[18px] font-black text-jo-navy disabled:opacity-60">
+        {state.s === "busy" ? "Sending…" : "Apply: email me the steps →"}
+      </button>
+      <p className="m-0 max-w-[60ch] text-white/80">We email you how to apply to the employer, with the job details. JapanOne doesn't see or keep your application.</p>
+      {state.s === "error" && (
+        <p className="m-0 max-w-[60ch] text-[#ffb4b4]">
+          {state.msg} You can also <a href={mailto(job)} className="text-white underline">write to the employer directly</a>.
+        </p>
+      )}
+    </>
+  );
 }
 
 export function JobPage() {
@@ -97,8 +133,7 @@ export function JobPage() {
       <div className="mt-8 flex flex-col items-start gap-3 rounded-[28px] bg-jo-navy p-7 text-white sm:p-9">
         {session ? (
           <>
-            <a href={mailto(j)} className="rounded-full bg-jo-yellow px-7 py-4 text-[18px] font-black text-jo-navy no-underline">Apply by email →</a>
-            <p className="m-0 max-w-[60ch] text-white/80">Your email app opens with a message to the employer. Attach your résumé and send it. JapanOne doesn't see or keep your application.</p>
+            <ApplyButton job={j} token={session.access_token} />
           </>
         ) : (
           <>
