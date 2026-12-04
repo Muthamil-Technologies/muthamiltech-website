@@ -29,6 +29,7 @@ import { JOGuide, JOGuides } from "./pages/jo/JOGuide";
 import { JOHome } from "./pages/jo/JOHome";
 import { JOSearch } from "./pages/jo/JOSearch";
 import { JOAccount } from "./pages/jo/JOAccount";
+import { JobPage } from "./pages/jo/JobPages";
 import { JOTerms } from "./pages/jo/JOTerms";
 import { JOContact } from "./pages/jo/JOContact";
 import { JOAndroid } from "./pages/jo/JOAndroid";
@@ -95,6 +96,8 @@ function JapanOneApp() {
       <Route path="/study/work-hours" element={<Navigate to="/guides/study-part-time" replace />} />
       <Route path="/live/address" element={page(<LiveAddressCheck />)} />
       <Route path="/work" element={page(<WorkHome />)} />
+      <Route path="/jobs" element={<Navigate to="/work#jobs" replace />} />
+      <Route path="/jobs/:id" element={page(<JobPage />)} />
       <Route path="/work/ssw" element={page(<SswHub />)} />
       <Route path="/work/status/:id" element={page(<WorkStatusPage />)} />
       <Route path="/work/pathway" element={page(<PathwayFinder />)} />
