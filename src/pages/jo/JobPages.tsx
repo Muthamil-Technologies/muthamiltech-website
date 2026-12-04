@@ -7,6 +7,8 @@ import { useAuth } from "../../lib/auth";
 // Job cards on /work and one page per job at /jobs/:id (user 2026-12-04). Anyone can read a job; "Apply" needs a
 // JapanOne login and then opens the applicant's own email to the employer. JapanOne stores no application data:
 // collecting CVs would make us a 特定募集情報等提供事業者 (notification to MHLW needed first).
+// User 2026-12-04: employer name, address, corporate number and contact are shown only after login. Because of
+// that there is no JobPosting markup: Google needs the employer, and markup must match what visitors see.
 
 
 export function JobsSection() {
@@ -25,28 +27,13 @@ export function JobsSection() {
                 <li key={t} className="rounded-full bg-jo-cream px-3 py-1">{t}</li>
               ))}
             </ul>
-            <p className="m-0 text-sm text-jo-muted">{j.employer}</p>
+            <p className="m-0 text-sm text-jo-muted">Checked employer · name and contact after login</p>
           </Link>
         ))}
       </div>
       <p className="t-small m-0 mt-4 text-jo-muted">Pay is before tax. Check every detail with the employer before you decide.</p>
     </section>
   );
-}
-
-function jsonLd(j: Job) {
-  return {
-    "@context": "https://schema.org/",
-    "@type": "JobPosting",
-    title: j.title.replace(/ \(.*\)$/, ""),
-    description: `<p>${j.duties}</p><p>Skills: ${j.skills.join(", ")}. Japanese: ${j.japanese}. ${j.who} welcome.</p>${j.visa ? `<p>${j.visa}.</p>` : ""}<p>Hours: ${j.hours}. Days off: ${j.daysOff}.</p>`,
-    datePosted: j.posted,
-    validThrough: `${j.validThrough}T23:59`,
-    employmentType: "FULL_TIME",
-    hiringOrganization: { "@type": "Organization", name: j.employer, sameAs: j.employerUrl },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.place.split(",")[0], ...(j.place.split(",").length > 2 ? { addressRegion: j.place.split(",")[1].trim() } : {}), addressCountry: j.country } },
-    baseSalary: { "@type": "MonetaryAmount", currency: j.pay.currency, value: { "@type": "QuantitativeValue", minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } },
-  };
 }
 
 function mailto(j: Job) {
@@ -67,16 +54,19 @@ export function JobPage() {
   useEffect(() => {
     if (!j) return;
     document.title = `${j.title} | Jobs | JapanOne`;
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.text = JSON.stringify(jsonLd(j));
-    document.head.appendChild(s);
-    return () => s.remove();
   }, [j]);
   if (!j) return <Navigate to="/work#jobs" replace />;
 
+  const employerRows: [string, string][] = session
+    ? [
+        ["Employer", j.employer],
+        ["Employer address", j.employerAddress],
+        ...(j.corporateNumber ? [["Corporate number", j.corporateNumber] as [string, string]] : []),
+        ["Contact", j.applyEmail],
+      ]
+    : [["Employer", "🔒 Name, address and contact are shown after you log in."]];
   const rows: [string, string][] = [
-    ["Employer", j.employer],
+    ...employerRows,
     ["Work location", j.place],
     ["Pay", `${formatPay(j.pay)} (${j.pay.note.toLowerCase()})`],
     ["Employment", j.employment],
@@ -87,9 +77,6 @@ export function JobPage() {
     ...(j.visa ? [["Visa", j.visa] as [string, string]] : []),
     ["Who can apply", j.who],
     ["Duties", j.duties],
-    ["Employer address", j.employerAddress],
-    ...(j.corporateNumber ? [["Corporate number", j.corporateNumber] as [string, string]] : []),
-    ["Contact", j.applyEmail],
   ];
 
   return (
