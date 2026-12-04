@@ -44,7 +44,7 @@ function jsonLd(j: Job) {
     validThrough: `${j.validThrough}T23:59`,
     employmentType: "FULL_TIME",
     hiringOrganization: { "@type": "Organization", name: j.employer, sameAs: j.employerUrl },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.place.split(",")[0], addressRegion: j.place.split(",")[1]?.trim(), addressCountry: j.country } },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.place.split(",")[0], ...(j.place.split(",").length > 2 ? { addressRegion: j.place.split(",")[1].trim() } : {}), addressCountry: j.country } },
     baseSalary: { "@type": "MonetaryAmount", currency: j.pay.currency, value: { "@type": "QuantitativeValue", minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } },
   };
 }
