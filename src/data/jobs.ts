@@ -52,9 +52,9 @@ export const JOBS: Job[] = [
   },
   {
     id: "sekai-ichi-design-engineer-india",
-    title: "Design Engineer (India, offshore)",
+    title: "Design Engineer (India, remote)",
     country: "IN",
-    place: "Nagpur, Maharashtra, India",
+    place: "Anywhere in India: work from home (office in Nagpur)",
     employer: EMPLOYER,
     employerAddress: "54-Rukmini Villa, 2nd Floor, Dambhare Layout, near Trimurti Nagar Ring Road, Nagpur 440022, India",
     employerUrl: "https://www.sekai-ichi.com/",
