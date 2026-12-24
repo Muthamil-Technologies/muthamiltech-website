@@ -295,7 +295,7 @@ export function JlptLesson() {
         </section>
       )}
       {nav}
-      {lesson.status.startsWith("draft") && <p className="m-0 text-xs text-jo-muted">Draft: this lesson is still being checked.</p>}
+      {lesson.draft && <p className="m-0 text-xs text-jo-muted">Draft: this lesson is still being checked.</p>}
     </div>
   );
 }

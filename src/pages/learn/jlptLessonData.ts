@@ -15,7 +15,7 @@ export type Grammar = { pattern: string; en: string; examples: [string, string, 
 export type Line = { who: string; ja: string; en: string };
 export type Quiz = { q: string; options: string[]; answer: number };
 export type Lesson = {
-  code: string; lang: string; id: string; level: Level; number: number; status: string;
+  code: string; lang: string; id: string; level: Level; number: number; draft?: boolean;
   title: { en: string; ja: string }; situation: { en: string; place: string }; hook?: string;
   words: Word[]; kanji: Kanji[]; grammar: Grammar[];
   dialogue: { head?: string; say?: string; cast: Record<string, { name: string; role: string }>; lines: Line[]; yourTurn?: { en: string; model: string } };
