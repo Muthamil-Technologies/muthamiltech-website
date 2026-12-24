@@ -8,7 +8,10 @@ export type IndexEntry = {
   title: { en: string; ja: string }; situation: string; grammar: string[]; kanji: string[];
   date: string | null; langs: string[]; video: Record<string, string>;
   free: boolean; // lessons 1-5 of each level: open to everyone; the rest need an account
+  tr?: Record<string, { title: string; situation: string }>; // per-language title + situation
 };
+export const titleIn = (e: IndexEntry, lang: string) => e.tr?.[lang]?.title ?? e.title.en;
+export const situationIn = (e: IndexEntry, lang: string) => e.tr?.[lang]?.situation ?? e.situation;
 export type Word = { ja: string; kana: string; romaji?: string; en: string; pic: string; group: string };
 export type Kanji = { char: string; on: string[]; kun: string[]; en: string; examples: [string, string, string][]; note?: string };
 export type Grammar = { pattern: string; en: string; examples: [string, string, string][]; tip?: string };

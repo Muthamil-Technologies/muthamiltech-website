@@ -3,7 +3,8 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
-import { LANGS, isLang, lessonPath, loadIndex, loadLesson, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { t } from "./jlptUi";
 
 // japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, open to everyone: its YouTube video (id from the
 // lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
@@ -24,21 +25,21 @@ function Sheet({ lesson }: { lesson: Lesson }) {
   }
   return (
     <section className="rounded-[22px] bg-white p-6 sm:p-7">
-      <strong className="text-xl font-extrabold">Printable sheet (PDF)</strong>
-      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">All the words, kanji, grammar, the conversation and the quiz from this lesson in one PDF, to print or keep on your phone.</p>
+      <strong className="text-xl font-extrabold">{t(lesson.lang, "sheetTitle")}</strong>
+      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">{t(lesson.lang, "sheetBody")}</p>
       {!enabled ? (
-        <p className="m-0 text-jo-muted">PDF sheets come with a JapanOne account, opening soon.</p>
+        <p className="m-0 text-jo-muted">{t(lesson.lang, "sheetSoon")}</p>
       ) : session ? (
         <button type="button" onClick={download} disabled={state === "busy"}
           className="rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white disabled:opacity-60">
-          {state === "busy" ? "Preparing…" : "Download the PDF"}
+          {state === "busy" ? t(lesson.lang, "preparing") : t(lesson.lang, "download")}
         </button>
       ) : (
         <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white no-underline">
-          Sign in to download the PDF
+          {t(lesson.lang, "signInPdf")}
         </Link>
       )}
-      {state === "missing" && <p className="mb-0 mt-3 text-jo-muted">This sheet isn't ready yet. Please try again on the lesson day.</p>}
+      {state === "missing" && <p className="mb-0 mt-3 text-jo-muted">{t(lesson.lang, "sheetMissing")}</p>}
     </section>
   );
 }
@@ -48,7 +49,7 @@ function Quiz({ lesson }: { lesson: Lesson }) {
   const score = lesson.quiz.filter((q, i) => picked[i] === q.answer).length;
   return (
     <section className="rounded-[22px] bg-white p-6 sm:p-7">
-      <h2 className="m-0 text-2xl font-black">Quiz</h2>
+      <h2 className="m-0 text-2xl font-black">{t(lesson.lang, "quiz")}</h2>
       <ol className="m-0 mt-4 flex list-none flex-col gap-5 p-0">
         {lesson.quiz.map((q, i) => (
           <li key={i}>
@@ -69,7 +70,7 @@ function Quiz({ lesson }: { lesson: Lesson }) {
         ))}
       </ol>
       {Object.keys(picked).length === lesson.quiz.length && (
-        <p className="mb-0 mt-5 text-lg font-extrabold">Your score: {score} / {lesson.quiz.length}</p>
+        <p className="mb-0 mt-5 text-lg font-extrabold">{t(lesson.lang, "score", { s: score, t: lesson.quiz.length })}</p>
       )}
     </section>
   );
@@ -105,9 +106,9 @@ export function JlptLesson() {
   if (index.length > 0 && !found)
     return (
       <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
-        <h1 className="mt-0 text-[32px] font-black">Lesson not found</h1>
-        <p className="text-jo-muted">This lesson isn't online yet. Check the lesson list.</p>
-        <Link to="/learn/lessons" className="font-bold">All lessons →</Link>
+        <h1 className="mt-0 text-[32px] font-black">{t(lang, "notFound")}</h1>
+        <p className="text-jo-muted">{t(lang, "notOnline")}</p>
+        <Link to={lang === "en" ? "/learn/lessons" : `/${lang}/learn/lessons`} className="font-bold">{t(lang, "allLessons")} →</Link>
       </div>
     );
   if (locked && found) {
@@ -115,46 +116,46 @@ export function JlptLesson() {
     return (
       <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
         <header>
-          <p className="m-0 font-extrabold tracking-wide text-jo-muted">{found.code} · JLPT {found.level} · Lesson {found.number}</p>
-          <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{found.title.en}</h1>
+          <p className="m-0 font-extrabold tracking-wide text-jo-muted">{found.code} · JLPT {found.level} · {t(lang, "lesson", { n: found.number })}</p>
+          <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{titleIn(found, lang)}</h1>
           <p className="m-0 font-jp text-2xl font-bold" lang="ja">{found.title.ja}</p>
-          <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{found.situation}</p>
+          <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{situationIn(found, lang)}</p>
         </header>
         {v && (
           <div className="aspect-video overflow-hidden rounded-[22px] bg-jo-navy">
-            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${found.code} ${found.title.en}`}
+            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${found.code} ${titleIn(found, lang)}`}
               allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
           </div>
         )}
         <section className="rounded-[22px] bg-jo-navy p-6 text-white sm:p-8">
-          <strong className="text-2xl font-black">Sign up free to open this lesson</strong>
+          <strong className="text-2xl font-black">{t(lang, "signUpTitle")}</strong>
           <p className="mb-0 mt-2 leading-relaxed text-[#d9e1ec]">
-            Grammar: <span className="font-jp font-bold text-white">{found.grammar.join(" · ")}</span>
-            {found.kanji.length > 0 && <> · Kanji: <span className="font-jp font-bold text-white">{found.kanji.join(" ")}</span></>}
+            {t(lang, "grammar")}: <span className="font-jp font-bold text-white">{found.grammar.join(" · ")}</span>
+            {found.kanji.length > 0 && <> · {t(lang, "kanji")}: <span className="font-jp font-bold text-white">{found.kanji.join(" ")}</span></>}
           </p>
           <p className="mb-5 mt-2 leading-relaxed text-[#d9e1ec]">
-            With a free JapanOne account you get every lesson N5 to N1: the words, kanji, grammar, conversation, quiz and PDF, in your language. Lessons 1 to 5 of each level are open to try.
+            {t(lang, "signUpBody")}
           </p>
           {enabled ? (
-            <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-yellow px-6 py-3 font-bold text-jo-navy no-underline">Sign up free</Link>
+            <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-yellow px-6 py-3 font-bold text-jo-navy no-underline">{t(lang, "signUpBtn")}</Link>
           ) : (
-            <p className="m-0 font-bold text-jo-yellow">Accounts open soon.</p>
+            <p className="m-0 font-bold text-jo-yellow">{t(lang, "accountsSoon")}</p>
           )}
         </section>
         <nav className="flex flex-wrap justify-between gap-3 font-bold">
-          <Link to={lessonPath(found.level, 1)}>Try lesson 1 of {found.level} free</Link>
-          <Link to="/learn/lessons">All lessons</Link>
+          <Link to={lessonPath(found.level, 1, lang)}>{t(lang, "tryFree", { lv: found.level })}</Link>
+          <Link to={lang === "en" ? "/learn/lessons" : `/${lang}/learn/lessons`}>{t(lang, "allLessons")}</Link>
         </nav>
       </div>
     );
   }
-  if (lesson === undefined) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
+  if (lesson === undefined) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">{t(lang, "loading")}</div>;
   if (lesson === null)
     return (
       <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
-        <h1 className="mt-0 text-[32px] font-black">Lesson not found</h1>
-        <p className="text-jo-muted">This lesson isn't online yet. Check the lesson list.</p>
-        <Link to="/learn/lessons" className="font-bold">All lessons →</Link>
+        <h1 className="mt-0 text-[32px] font-black">{t(lang, "notFound")}</h1>
+        <p className="text-jo-muted">{t(lang, "notOnline")}</p>
+        <Link to={lang === "en" ? "/learn/lessons" : `/${lang}/learn/lessons`} className="font-bold">{t(lang, "allLessons")} →</Link>
       </div>
     );
 
@@ -167,22 +168,22 @@ export function JlptLesson() {
   const romaji = lesson.words.some((w) => w.romaji);
   const nav = (
     <nav className="flex flex-wrap justify-between gap-3 font-bold">
-      {prev ? <Link to={link(prev)}>← {prev.code}: {prev.title.en}</Link> : <span />}
-      <Link to={list}>All lessons</Link>
-      {next ? <Link to={link(next)}>{next.code}: {next.title.en} →</Link> : <span />}
+      {prev ? <Link to={link(prev)}>← {prev.code}: {titleIn(prev, shown)}</Link> : <span />}
+      <Link to={list}>{t(shown, "allLessons")}</Link>
+      {next ? <Link to={link(next)}>{next.code}: {titleIn(next, shown)} →</Link> : <span />}
     </nav>
   );
   return (
     <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6" lang={shown}>
       <header>
-        <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · Lesson {lesson.number}</p>
+        <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · {t(shown, "lesson", { n: lesson.number })}</p>
         <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
         <p className="m-0 font-jp text-2xl font-bold" lang="ja">{lesson.title.ja}</p>
         <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
       </header>
 
       {entry && entry.langs.length > 1 && (
-        <nav aria-label="Language" className="flex flex-wrap gap-2">
+        <nav aria-label={t(shown, "language")} className="flex flex-wrap gap-2">
           {LANGS.filter((l) => entry.langs.includes(l.id)).map((l) => (
             <Link key={l.id} to={lessonPath(lesson.level, lesson.number, l.id)} lang={l.id}
               className={`rounded-full px-3.5 py-1 text-sm font-bold no-underline ${l.id === shown ? "bg-jo-navy text-white" : "bg-white text-jo-navy"}`}>
@@ -192,7 +193,7 @@ export function JlptLesson() {
         </nav>
       )}
       {lesson.translation && lesson.translation.coverage < 1 && (
-        <p className="m-0 text-sm text-jo-muted">AI-assisted translation; a few lines are still in English. Spotted a mistake? Tell us on the contact page.</p>
+        <p className="m-0 text-sm text-jo-muted">{t(shown, "aiNote")}</p>
       )}
 
       {video ? (
@@ -202,15 +203,15 @@ export function JlptLesson() {
         </div>
       ) : (
         <section className="flex flex-col items-center justify-center gap-2 rounded-[22px] bg-jo-navy p-6 text-center text-white">
-          <p className="m-0 text-xl font-bold">Watch this lesson on YouTube</p>
-          <p className="m-0 text-[#d9e1ec]">Search <strong className="text-jo-yellow">{lesson.code}</strong> on our channel.</p>
+          <p className="m-0 text-xl font-bold">{t(shown, "watch")}</p>
+          <p className="m-0 text-[#d9e1ec]">{t(shown, "searchOn", { code: lesson.code })}</p>
         </section>
       )}
 
       <JoinGroupCard />
 
       <section className="rounded-[22px] bg-white p-6 sm:p-7">
-        <h2 className="m-0 text-2xl font-black">Words</h2>
+        <h2 className="m-0 text-2xl font-black">{t(shown, "words")}</h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <tbody>
@@ -229,7 +230,7 @@ export function JlptLesson() {
 
       {lesson.kanji.length > 0 && (
         <section className="rounded-[22px] bg-white p-6 sm:p-7">
-          <h2 className="m-0 text-2xl font-black">Kanji</h2>
+          <h2 className="m-0 text-2xl font-black">{t(shown, "kanji")}</h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {lesson.kanji.map((k) => (
               <div key={k.char} className="flex gap-4 rounded-2xl border border-gray-100 p-4">
@@ -244,12 +245,12 @@ export function JlptLesson() {
               </div>
             ))}
           </div>
-          <p className="mb-0 mt-3 text-xs text-jo-muted">Stroke order in the video: KanjiVG (CC BY-SA 3.0).</p>
+          <p className="mb-0 mt-3 text-xs text-jo-muted">{t(shown, "stroke")}</p>
         </section>
       )}
 
       <section className="rounded-[22px] bg-white p-6 sm:p-7">
-        <h2 className="m-0 text-2xl font-black">Grammar</h2>
+        <h2 className="m-0 text-2xl font-black">{t(shown, "grammar")}</h2>
         {lesson.grammar.map((g) => (
           <div key={g.pattern} className="mt-5">
             <p className="m-0 inline-block rounded-xl bg-[#fdf3d0] px-4 py-2 font-jp text-xl font-black">{g.pattern}</p>
@@ -259,13 +260,13 @@ export function JlptLesson() {
                 <li key={ja} className="border-t border-gray-100 py-2"><span className="font-jp text-lg font-bold">{ja}</span><span className="block text-sm text-jo-muted">{ro ? `${ro} · ` : ""}{en}</span></li>
               ))}
             </ul>
-            {g.tip && <p className="mb-0 mt-2 font-jp text-sm font-bold text-jo-muted">Tip: {g.tip}</p>}
+            {g.tip && <p className="mb-0 mt-2 font-jp text-sm font-bold text-jo-muted">{t(shown, "tip")}: {g.tip}</p>}
           </div>
         ))}
       </section>
 
       <section className="rounded-[22px] bg-white p-6 sm:p-7">
-        <h2 className="m-0 text-2xl font-black">Conversation</h2>
+        <h2 className="m-0 text-2xl font-black">{t(shown, "conversation")}</h2>
         {lesson.dialogue.head && <p className="mb-0 mt-1 text-jo-muted">{lesson.dialogue.head}</p>}
         <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
           {lesson.dialogue.lines.map((l, i) => (
@@ -283,19 +284,19 @@ export function JlptLesson() {
 
       {related.length > 0 && (
         <section>
-          <h2 className="m-0 text-xl font-black">Related lessons</h2>
+          <h2 className="m-0 text-xl font-black">{t(shown, "related")}</h2>
           <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-3">
             {related.map((e) => (
               <li key={e.id}><Link to={link(e)} className="lift block h-full rounded-xl bg-white px-4 py-3 no-underline">
                 <span className="text-xs font-bold text-jo-muted">{e.code}</span>
-                <span className="block font-extrabold text-jo-navy">{e.title.en}</span>
+                <span className="block font-extrabold text-jo-navy">{titleIn(e, shown)}</span>
               </Link></li>
             ))}
           </ul>
         </section>
       )}
       {nav}
-      {lesson.draft && <p className="m-0 text-xs text-jo-muted">Draft: this lesson is still being checked.</p>}
+      {lesson.draft && <p className="m-0 text-xs text-jo-muted">{t(shown, "draft")}</p>}
     </div>
   );
 }
