@@ -3,33 +3,12 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
-import { lessonDate, loadIndex, loadLesson, openToAll, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { LANGS, isLang, lessonPath, loadIndex, loadLesson, type IndexEntry, type Lesson } from "./jlptLessonData";
 
-// japanone.app/learn/n5/1 … : the text version of a JLPT lesson. Open to everyone from its air day; before that it
-// needs sign-in (email link, or Google), which opens the whole course early. The lesson video (embedded from its air
-// day; video IDs will come from Supabase so no deploy is needed) and the PDF sheet after sign-in (private Supabase
-// Storage bucket "lesson-sheets", short-lived signed link).
+// japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, open to everyone: its YouTube video (id from the
+// lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
+// all). The PDF sheet comes after sign-in (private Supabase Storage bucket "lesson-sheets", short-lived signed link).
 const SHEETS_BUCKET = "lesson-sheets";
-
-function SignInForLesson({ lesson }: { lesson: Lesson }) {
-  const { enabled } = useAuth();
-  const { pathname } = useLocation();
-  const parts = [`${lesson.words.length} words`, lesson.kanji.length ? `${lesson.kanji.length} kanji` : "", `${lesson.grammar.length} grammar point${lesson.grammar.length === 1 ? "" : "s"}`, "a conversation", "a quiz"].filter(Boolean);
-  return (
-    <section className="rounded-[22px] bg-white p-6 sm:p-7">
-      <strong className="text-xl font-extrabold">Sign in to open this lesson</strong>
-      <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">
-        In this lesson: {parts.join(", ")}. It opens for everyone on {lessonDate(lesson.date)}.
-        {enabled ? " Sign in with your email to get every lesson now, N5 to N3, with a printable sheet for each." : " Accounts open soon."}
-      </p>
-      {enabled && (
-        <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white no-underline">
-          Sign in to get every lesson
-        </Link>
-      )}
-    </section>
-  );
-}
 
 function Sheet({ lesson }: { lesson: Lesson }) {
   const { enabled, session } = useAuth();
@@ -97,65 +76,80 @@ function Quiz({ lesson }: { lesson: Lesson }) {
 }
 
 export function JlptLesson() {
-  const { level = "n5", n = "1" } = useParams();
+  const { level = "n5", n = "1", lang: rawLang } = useParams();
+  const lang = isLang(rawLang) ? rawLang : "en";
   const num = Number(n);
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
   const [index, setIndex] = useState<IndexEntry[]>([]);
-  const { ready, session } = useAuth();
   useEffect(() => {
     setLesson(undefined);
-    loadLesson(level, num).then(setLesson);
+    loadLesson(level, num, lang).then((l) => (l || lang === "en" ? l : loadLesson(level, num, "en"))).then(setLesson);
     loadIndex().then(setIndex);
     window.scrollTo(0, 0);
-  }, [level, num]);
+  }, [level, num, lang]);
 
   const entry = index.find((e) => e.level.toLowerCase() === level.toLowerCase() && e.number === num);
   const sameLevel = index.filter((e) => e.level.toLowerCase() === level.toLowerCase());
   const prev = sameLevel.find((e) => e.number === num - 1), next = sameLevel.find((e) => e.number === num + 1);
+  const shown = lesson?.lang ?? lang;
+  const link = (e: IndexEntry) => lessonPath(e.level, e.number, e.langs.includes(shown) ? shown : "en");
+  const list = shown === "en" ? "/learn/lessons" : `/${shown}/learn/lessons`;
 
-  if (lesson === undefined || !ready) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
+  if (lesson === undefined) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
   if (lesson === null)
     return (
       <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
-        <h1 className="mt-0 text-[32px] font-black">{entry ? `${entry.level} Lesson ${entry.number}: ${entry.title}` : "Lesson not found"}</h1>
-        <p className="text-jo-muted">{entry ? `This lesson is on ${lessonDate(entry.date)}. It's still being written.` : "Check the lesson list."}</p>
+        <h1 className="mt-0 text-[32px] font-black">Lesson not found</h1>
+        <p className="text-jo-muted">This lesson isn't online yet. Check the lesson list.</p>
         <Link to="/learn/lessons" className="font-bold">All lessons →</Link>
       </div>
     );
 
-  const aired = openToAll(lesson.date);
+  const video = entry?.video[shown] ?? entry?.video.en;
+  const romaji = lesson.words.some((w) => w.romaji);
   const nav = (
     <nav className="flex flex-wrap justify-between gap-3 font-bold">
-      {prev ? <Link to={`/learn/${level}/${prev.number}`}>← Lesson {prev.number}: {prev.title}</Link> : <span />}
-      <Link to="/learn/lessons">All lessons</Link>
-      {next ? <Link to={`/learn/${level}/${next.number}`}>Lesson {next.number}: {next.title} →</Link> : <span />}
+      {prev ? <Link to={link(prev)}>← {prev.code}: {prev.title.en}</Link> : <span />}
+      <Link to={list}>All lessons</Link>
+      {next ? <Link to={link(next)}>{next.code}: {next.title.en} →</Link> : <span />}
     </nav>
   );
-  const header = (
-    <header>
-      <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.level} · Lesson {lesson.number} · {lessonDate(lesson.date)}</p>
-      <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
-      <p className="m-0 font-jp text-2xl font-bold">{lesson.title.ja}</p>
-      <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
-    </header>
-  );
-  if (!aired && !session)
-    return (
-      <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
-        {header}
-      <JoinGroupCard />
-        <SignInForLesson lesson={lesson} />
-        {nav}
-      </div>
-    );
   return (
-    <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
-      {header}
-      <JoinGroupCard />
+    <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6" lang={shown}>
+      <header>
+        <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · Lesson {lesson.number}</p>
+        <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
+        <p className="m-0 font-jp text-2xl font-bold" lang="ja">{lesson.title.ja}</p>
+        <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
+      </header>
 
-      <section className="flex aspect-video max-w-full items-center justify-center rounded-[22px] bg-jo-navy p-6 text-center text-white">
-        <p className="m-0 text-xl font-bold">{aired ? "The video lesson is on our YouTube channel." : `Video lesson on ${lessonDate(lesson.date)}, 8:00 Japan time.`}</p>
-      </section>
+      {entry && entry.langs.length > 1 && (
+        <nav aria-label="Language" className="flex flex-wrap gap-2">
+          {LANGS.filter((l) => entry.langs.includes(l.id)).map((l) => (
+            <Link key={l.id} to={lessonPath(lesson.level, lesson.number, l.id)} lang={l.id}
+              className={`rounded-full px-3.5 py-1 text-sm font-bold no-underline ${l.id === shown ? "bg-jo-navy text-white" : "bg-white text-jo-navy"}`}>
+              {l.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {lesson.translation && lesson.translation.coverage < 1 && (
+        <p className="m-0 text-sm text-jo-muted">AI-assisted translation; a few lines are still in English. Spotted a mistake? Tell us on the contact page.</p>
+      )}
+
+      {video ? (
+        <div className="aspect-video overflow-hidden rounded-[22px] bg-jo-navy">
+          <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${video}`} title={`${lesson.code} ${lesson.title.en}`}
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+        </div>
+      ) : (
+        <section className="flex flex-col items-center justify-center gap-2 rounded-[22px] bg-jo-navy p-6 text-center text-white">
+          <p className="m-0 text-xl font-bold">Watch this lesson on YouTube</p>
+          <p className="m-0 text-[#d9e1ec]">Search <strong className="text-jo-yellow">{lesson.code}</strong> on our channel.</p>
+        </section>
+      )}
+
+      <JoinGroupCard />
 
       <section className="rounded-[22px] bg-white p-6 sm:p-7">
         <h2 className="m-0 text-2xl font-black">Words</h2>
@@ -166,7 +160,7 @@ export function JlptLesson() {
                 <tr key={w.ja + w.en} className="border-t border-gray-100">
                   <td className="py-2 pr-3 text-2xl">{w.pic}</td>
                   <td className="py-2 pr-4"><span className="font-jp text-xl font-bold">{w.ja}</span>{w.kana !== w.ja && <span className="block font-jp text-sm text-jo-muted">{w.kana}</span>}</td>
-                  <td className="py-2 pr-4 text-jo-muted">{w.romaji}</td>
+                  {romaji && <td className="py-2 pr-4 text-jo-muted">{w.romaji}</td>}
                   <td className="py-2">{w.en}</td>
                 </tr>
               ))}
@@ -204,7 +198,7 @@ export function JlptLesson() {
             <p className="mb-2 mt-2 leading-relaxed">{g.en}</p>
             <ul className="m-0 list-none p-0">
               {g.examples.map(([ja, ro, en]) => (
-                <li key={ja} className="border-t border-gray-100 py-2"><span className="font-jp text-lg font-bold">{ja}</span><span className="block text-sm text-jo-muted">{ro} · {en}</span></li>
+                <li key={ja} className="border-t border-gray-100 py-2"><span className="font-jp text-lg font-bold">{ja}</span><span className="block text-sm text-jo-muted">{ro ? `${ro} · ` : ""}{en}</span></li>
               ))}
             </ul>
             {g.tip && <p className="mb-0 mt-2 font-jp text-sm font-bold text-jo-muted">Tip: {g.tip}</p>}
@@ -223,7 +217,7 @@ export function JlptLesson() {
             </li>
           ))}
         </ul>
-        <p className="mb-0 mt-4 rounded-xl bg-gray-50 p-4"><strong>{lesson.dialogue.yourTurn.en}</strong><span className="mt-1 block font-jp">{lesson.dialogue.yourTurn.model}</span></p>
+        {lesson.dialogue.yourTurn && <p className="mb-0 mt-4 rounded-xl bg-gray-50 p-4"><strong>{lesson.dialogue.yourTurn.en}</strong><span className="mt-1 block font-jp">{lesson.dialogue.yourTurn.model}</span></p>}
       </section>
 
       <Quiz lesson={lesson} />

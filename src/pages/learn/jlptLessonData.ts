@@ -1,46 +1,66 @@
-// JLPT lessons N5–N3 (one a day from Jan 4, 2027). Data: public/lessons (scripts/sync_lessons.mjs), the same lesson
-// files the lesson videos and the app use.
-export type IndexEntry = { id: string; level: "N5" | "N4" | "N3"; number: number; date: string; title: string; situation: string; written: boolean };
-export type Word = { ja: string; kana: string; romaji: string; en: string; pic: string; group: string };
+// JLPT lessons N5–N1 in 8 languages. Data: public/lessons/v1, written by japtutor-mobile/marketing/lessons/export_content.py
+// from the same lesson files the lesson videos use. The app reads the same package from https://japanone.app/lessons/v1/,
+// so one schema serves both (see meta.json "schema").
+export type Level = "N5" | "N4" | "N3" | "N2" | "N1";
+export type IndexEntry = {
+  code: string; id: string; level: Level; number: number;
+  title: { en: string; ja: string }; situation: string; grammar: string[]; kanji: string[];
+  date: string | null; langs: string[]; video: Record<string, string>;
+};
+export type Word = { ja: string; kana: string; romaji?: string; en: string; pic: string; group: string };
 export type Kanji = { char: string; on: string[]; kun: string[]; en: string; examples: [string, string, string][]; note?: string };
 export type Grammar = { pattern: string; en: string; examples: [string, string, string][]; tip?: string };
 export type Line = { who: string; ja: string; en: string };
 export type Quiz = { q: string; options: string[]; answer: number };
 export type Lesson = {
-  id: string; level: string; number: number; date: string; status: string;
-  title: { en: string; ja: string }; situation: { en: string; place: string }; hook: string;
+  code: string; lang: string; id: string; level: Level; number: number; status: string;
+  title: { en: string; ja: string }; situation: { en: string; place: string }; hook?: string;
   words: Word[]; kanji: Kanji[]; grammar: Grammar[];
-  dialogue: { head?: string; cast: Record<string, { name: string; role: string }>; lines: Line[]; yourTurn: { en: string; model: string } };
+  dialogue: { head?: string; say?: string; cast: Record<string, { name: string; role: string }>; lines: Line[]; yourTurn?: { en: string; model: string } };
   quiz: Quiz[];
+  translation?: { lang: string; coverage: number; note: string };
 };
+
+const BASE = "/lessons/v1";
+
+// Native names, so a learner finds their own language at a glance.
+export const LANGS: { id: string; name: string; en: string }[] = [
+  { id: "en", name: "English", en: "English" },
+  { id: "ta", name: "தமிழ்", en: "Tamil" },
+  { id: "vi", name: "Tiếng Việt", en: "Vietnamese" },
+  { id: "id", name: "Bahasa Indonesia", en: "Indonesian" },
+  { id: "fil", name: "Filipino", en: "Filipino" },
+  { id: "hi", name: "हिन्दी", en: "Hindi" },
+  { id: "ne", name: "नेपाली", en: "Nepali" },
+  { id: "my", name: "မြန်မာ", en: "Burmese" },
+];
+export const isLang = (s: string | undefined): s is string => !!s && LANGS.some((l) => l.id === s);
+
+export const LEVELS: { level: Level; total: number; line: string }[] = [
+  { level: "N5", total: 30, line: "First steps: greetings, numbers, daily life" },
+  { level: "N4", total: 35, line: "Everyday conversations and plain forms" },
+  { level: "N3", total: 90, line: "Work, study and life in Japan" },
+  { level: "N2", total: 79, line: "Business and news Japanese" },
+  { level: "N1", total: 98, line: "The top level: formal and written Japanese" },
+];
 
 let indexCache: Promise<IndexEntry[]> | null = null;
 export function loadIndex(): Promise<IndexEntry[]> {
-  indexCache ??= fetch("/lessons/index.json").then((r) => (r.ok ? r.json() : []));
+  indexCache ??= fetch(`${BASE}/index.json`).then((r) => (r.ok ? r.json() : []));
   return indexCache;
 }
 
-export async function loadLesson(level: string, n: number): Promise<Lesson | null> {
-  const r = await fetch(`/lessons/${level.toLowerCase()}/${n}.json`);
+export async function loadLesson(level: string, n: number, lang = "en"): Promise<Lesson | null> {
+  const r = await fetch(`${BASE}/${lang}/${level.toLowerCase()}/${n}.json`);
   return r.ok ? r.json() : null;
 }
 
-export function todayJst() {
-  return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+// J1N501 = N5 lesson 1, J1N214 = N2 lesson 14 (the code every video and Short shows).
+export function parseCode(code: string): { level: string; n: number } | null {
+  const m = /^j1n([1-5])(\d{2})$/i.exec(code.trim());
+  return m ? { level: `n${m[1]}`, n: Number(m[2]) } : null;
 }
 
-// A lesson is open to everyone from its air day (8:00 Japan time video day). Before that, signing in (email link or
-// Google) opens every written lesson: the whole course early, as text + PDF.
-export function openToAll(date: string) {
-  return todayJst() >= date;
+export function lessonPath(level: string, n: number, lang = "en") {
+  return `${lang === "en" ? "" : `/${lang}`}/learn/${level.toLowerCase()}/${n}`;
 }
-
-export function lessonDate(iso: string) {
-  return new Date(`${iso}T00:00:00+09:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Tokyo" });
-}
-
-export const LEVELS = [
-  { level: "N5", from: "Jan 4", lessons: 30 },
-  { level: "N4", from: "Feb 3", lessons: 35 },
-  { level: "N3", from: "Mar 10", lessons: 90 },
-] as const;

@@ -82,6 +82,8 @@ function JapanOneApp() {
       <Route path="/learn/speaking/:id" element={learn(<JapTalkLesson />)} />
       <Route path="/learn/lessons" element={page(<JlptLessons />)} />
       <Route path="/learn/:level/:n" element={page(<JlptLesson />)} />
+      <Route path="/:lang/learn/lessons" element={page(<JlptLessons />)} />
+      <Route path="/:lang/learn/:level/:n" element={page(<JlptLesson />)} />
       <Route path="/learn" element={page(<JOLearnHome />)} />
       <Route path="/travel" element={page(<TravelHome />)} />
       <Route path="/live" element={page(<LiveHome />)} />

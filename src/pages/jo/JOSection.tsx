@@ -1,10 +1,13 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { GuideSection, PartnerBand, SectionHero, ToolPanel } from "../../components/jo/SectionParts";
 import { SHOW_PARTNERS, sectionById } from "../../lib/joSections";
+import { lessonPath, parseCode } from "../learn/jlptLessonData";
 
 // Fallback page for a section without its own overview (today: /shop, which is "coming soon").
 export function JOSection() {
   const { section = "" } = useParams();
+  const code = parseCode(section);
+  if (code) return <Navigate to={lessonPath(code.level, code.n)} replace />; // japanone.app/J1N501 → N5 lesson 1
   const s = sectionById(section);
   if (!s || (s.id === "shop" && !SHOW_PARTNERS)) return <Navigate to="/" replace />;
 
