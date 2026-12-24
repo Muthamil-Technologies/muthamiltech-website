@@ -81,12 +81,19 @@ export function JlptLesson() {
   const num = Number(n);
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
   const [index, setIndex] = useState<IndexEntry[]>([]);
+  const { ready, enabled, session } = useAuth();
+  const { pathname } = useLocation();
+  useEffect(() => { loadIndex().then(setIndex); }, []);
+  const found = index.find((e) => e.level.toLowerCase() === level.toLowerCase() && e.number === num);
+  const free = found?.free ?? false;
+  const locked = !!found && !free && ready && !session;
   useEffect(() => {
     setLesson(undefined);
-    loadLesson(level, num, lang).then((l) => (l || lang === "en" ? l : loadLesson(level, num, "en"))).then(setLesson);
-    loadIndex().then(setIndex);
     window.scrollTo(0, 0);
-  }, [level, num, lang]);
+    if (!found || !ready || locked) return;
+    const get = (l: string) => loadLesson(level, num, l, free);
+    get(lang).then((l) => (l || lang === "en" ? l : get("en"))).then(setLesson);
+  }, [level, num, lang, found, free, ready, locked]);
 
   const entry = index.find((e) => e.level.toLowerCase() === level.toLowerCase() && e.number === num);
   const sameLevel = index.filter((e) => e.level.toLowerCase() === level.toLowerCase());
@@ -95,6 +102,52 @@ export function JlptLesson() {
   const link = (e: IndexEntry) => lessonPath(e.level, e.number, e.langs.includes(shown) ? shown : "en");
   const list = shown === "en" ? "/learn/lessons" : `/${shown}/learn/lessons`;
 
+  if (index.length > 0 && !found)
+    return (
+      <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
+        <h1 className="mt-0 text-[32px] font-black">Lesson not found</h1>
+        <p className="text-jo-muted">This lesson isn't online yet. Check the lesson list.</p>
+        <Link to="/learn/lessons" className="font-bold">All lessons →</Link>
+      </div>
+    );
+  if (locked && found) {
+    const v = found.video.en;
+    return (
+      <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
+        <header>
+          <p className="m-0 font-extrabold tracking-wide text-jo-muted">{found.code} · JLPT {found.level} · Lesson {found.number}</p>
+          <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{found.title.en}</h1>
+          <p className="m-0 font-jp text-2xl font-bold" lang="ja">{found.title.ja}</p>
+          <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{found.situation}</p>
+        </header>
+        {v && (
+          <div className="aspect-video overflow-hidden rounded-[22px] bg-jo-navy">
+            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${found.code} ${found.title.en}`}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+          </div>
+        )}
+        <section className="rounded-[22px] bg-jo-navy p-6 text-white sm:p-8">
+          <strong className="text-2xl font-black">Sign up free to open this lesson</strong>
+          <p className="mb-0 mt-2 leading-relaxed text-[#d9e1ec]">
+            Grammar: <span className="font-jp font-bold text-white">{found.grammar.join(" · ")}</span>
+            {found.kanji.length > 0 && <> · Kanji: <span className="font-jp font-bold text-white">{found.kanji.join(" ")}</span></>}
+          </p>
+          <p className="mb-5 mt-2 leading-relaxed text-[#d9e1ec]">
+            With a free JapanOne account you get every lesson N5 to N1: the words, kanji, grammar, conversation, quiz and PDF, in your language. Lessons 1 to 5 of each level are open to try.
+          </p>
+          {enabled ? (
+            <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-yellow px-6 py-3 font-bold text-jo-navy no-underline">Sign up free</Link>
+          ) : (
+            <p className="m-0 font-bold text-jo-yellow">Accounts open soon.</p>
+          )}
+        </section>
+        <nav className="flex flex-wrap justify-between gap-3 font-bold">
+          <Link to={lessonPath(found.level, 1)}>Try lesson 1 of {found.level} free</Link>
+          <Link to="/learn/lessons">All lessons</Link>
+        </nav>
+      </div>
+    );
+  }
   if (lesson === undefined) return <div className="mx-auto max-w-[860px] px-4 py-14 text-jo-muted sm:px-6">Loading…</div>;
   if (lesson === null)
     return (

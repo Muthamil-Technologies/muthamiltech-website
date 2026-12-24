@@ -1,3 +1,4 @@
+import { supabase } from "../../lib/supabase";
 // JLPT lessons N5–N1 in 8 languages. Data: public/lessons/v1, written by japtutor-mobile/marketing/lessons/export_content.py
 // from the same lesson files the lesson videos use. The app reads the same package from https://japanone.app/lessons/v1/,
 // so one schema serves both (see meta.json "schema").
@@ -6,6 +7,7 @@ export type IndexEntry = {
   code: string; id: string; level: Level; number: number;
   title: { en: string; ja: string }; situation: string; grammar: string[]; kanji: string[];
   date: string | null; langs: string[]; video: Record<string, string>;
+  free: boolean; // lessons 1-5 of each level: open to everyone; the rest need an account
 };
 export type Word = { ja: string; kana: string; romaji?: string; en: string; pic: string; group: string };
 export type Kanji = { char: string; on: string[]; kun: string[]; en: string; examples: [string, string, string][]; note?: string };
@@ -50,9 +52,17 @@ export function loadIndex(): Promise<IndexEntry[]> {
   return indexCache;
 }
 
-export async function loadLesson(level: string, n: number, lang = "en"): Promise<Lesson | null> {
-  const r = await fetch(`${BASE}/${lang}/${level.toLowerCase()}/${n}.json`);
-  return r.ok ? r.json() : null;
+// Free lessons are static files on the site. Every other lesson lives in the private Supabase bucket "lessons"
+// (migration 0011): only a signed-in learner can download it, so the course can't be copied from the site.
+export async function loadLesson(level: string, n: number, lang = "en", free = true): Promise<Lesson | null> {
+  const path = `${lang}/${level.toLowerCase()}/${n}.json`;
+  if (free) {
+    const r = await fetch(`${BASE}/${path}`);
+    return r.ok ? r.json() : null;
+  }
+  if (!supabase) return null;
+  const { data, error } = await supabase.storage.from("lessons").download(`v1/${path}`);
+  return error || !data ? null : JSON.parse(await data.text());
 }
 
 // J1N501 = N5 lesson 1, J1N214 = N2 lesson 14 (the code every video and Short shows).

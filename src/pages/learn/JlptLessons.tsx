@@ -26,7 +26,7 @@ export function JlptLessons() {
   const card = (e: IndexEntry) => (
     <li key={e.id}>
       <Link to={lessonPath(e.level, e.number, e.langs.includes(lang) ? lang : "en")} className="lift block h-full rounded-xl bg-white px-4 py-3 no-underline">
-        <span className="text-xs font-bold text-jo-muted">{e.code} · {e.level} Lesson {e.number}{e.video.en ? " · video" : ""}</span>
+        <span className="text-xs font-bold text-jo-muted">{e.code} · {e.level} Lesson {e.number}{e.free ? " · free" : ""}{e.video.en ? " · video" : ""}</span>
         <span className="block font-extrabold text-jo-navy">{e.title.en}</span>
         <span className="block font-jp text-sm text-jo-muted" lang="ja">{e.title.ja}</span>
       </Link>
@@ -39,7 +39,7 @@ export function JlptLessons() {
     <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
       <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">JLPT lessons, N5 to N1</h1>
       <p className="m-0 text-lg leading-relaxed text-jo-muted">
-        {index.length || 300}+ free lessons, each with its video, the words, kanji and grammar, a conversation and a quiz. Every video shows a lesson code: type it here.
+        {index.length || 300}+ lessons, each with its video, the words, kanji and grammar, a conversation and a quiz. Lessons 1 to 5 of each level are open to all; a free account opens the rest. Every video shows a lesson code: type it here.
       </p>
 
       <form onSubmit={find} role="search" className="mt-6 rounded-[22px] bg-jo-navy p-5 text-white sm:p-6">
