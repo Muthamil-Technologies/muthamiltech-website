@@ -105,6 +105,11 @@ export function JlptLesson() {
       </div>
     );
 
+  // Related: same level, sharing kanji with this lesson (most shared first), else the next lessons.
+  const related = entry
+    ? sameLevel.filter((e) => e.number !== num).map((e) => ({ e, n: e.kanji.filter((k) => entry.kanji.includes(k)).length }))
+        .sort((a, b) => b.n - a.n || Math.abs(a.e.number - num) - Math.abs(b.e.number - num)).slice(0, 3).map((x) => x.e)
+    : [];
   const video = entry?.video[shown] ?? entry?.video.en;
   const romaji = lesson.words.some((w) => w.romaji);
   const nav = (
@@ -223,6 +228,19 @@ export function JlptLesson() {
       <Quiz lesson={lesson} />
       <Sheet lesson={lesson} />
 
+      {related.length > 0 && (
+        <section>
+          <h2 className="m-0 text-xl font-black">Related lessons</h2>
+          <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-3">
+            {related.map((e) => (
+              <li key={e.id}><Link to={link(e)} className="lift block h-full rounded-xl bg-white px-4 py-3 no-underline">
+                <span className="text-xs font-bold text-jo-muted">{e.code}</span>
+                <span className="block font-extrabold text-jo-navy">{e.title.en}</span>
+              </Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       {nav}
       {lesson.status.startsWith("draft") && <p className="m-0 text-xs text-jo-muted">Draft: this lesson is still being checked.</p>}
     </div>
