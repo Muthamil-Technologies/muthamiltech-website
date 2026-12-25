@@ -6,7 +6,7 @@ import { supabase } from "../../lib/supabase";
 import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, type IndexEntry, type Lesson } from "./jlptLessonData";
 import { t } from "./jlptUi";
 
-// japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, open to everyone: its YouTube video (id from the
+// japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, for signed-in learners (others see title + video + sign-in): its YouTube video (id from the
 // lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
 // all). The PDF sheet comes after sign-in (private Supabase Storage bucket "lesson-sheets", short-lived signed link).
 const SHEETS_BUCKET = "lesson-sheets";
@@ -87,7 +87,8 @@ export function JlptLesson() {
   useEffect(() => { loadIndex().then(setIndex); }, []);
   const found = index.find((e) => e.level.toLowerCase() === level.toLowerCase() && e.number === num);
   const free = found?.free ?? false;
-  const locked = !!found && !free && ready && !session;
+  // 2026-12-25: every lesson asks for sign-in (lessons 1-5 too); free = only where the file is kept.
+  const locked = !!found && ready && !session;
   useEffect(() => {
     setLesson(undefined);
     window.scrollTo(0, 0);
@@ -143,7 +144,6 @@ export function JlptLesson() {
           )}
         </section>
         <nav className="flex flex-wrap justify-between gap-3 font-bold">
-          <Link to={lessonPath(found.level, 1, lang)}>{t(lang, "tryFree", { lv: found.level })}</Link>
           <Link to={lang === "en" ? "/learn/lessons" : `/${lang}/learn/lessons`}>{t(lang, "allLessons")}</Link>
         </nav>
       </div>

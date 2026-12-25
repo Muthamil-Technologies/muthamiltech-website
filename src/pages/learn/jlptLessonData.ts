@@ -7,7 +7,7 @@ export type IndexEntry = {
   code: string; id: string; level: Level; number: number;
   title: { en: string; ja: string }; situation: string; grammar: string[]; kanji: string[];
   date: string | null; langs: string[]; video: Record<string, string>;
-  free: boolean; // lessons 1-5 of each level: open to everyone; the rest need an account
+  free: boolean; // lessons 1-5 of each level: static file on the site; the rest in the private bucket. All need sign-in.
   tr?: Record<string, { title: string; situation: string }>; // per-language title + situation
 };
 export const titleIn = (e: IndexEntry, lang: string) => e.tr?.[lang]?.title ?? e.title.en;
