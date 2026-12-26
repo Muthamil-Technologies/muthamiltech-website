@@ -62,7 +62,7 @@ export function JOHome() {
             <img src="/japanone_logo_180.png" alt="" className="h-24 w-24 rounded-full" />
             <div className="flex min-w-0 flex-[999_1_380px] flex-col gap-2">
               <h2 className="t-heading m-0">Get the JapanOne app</h2>
-              <p className="m-0 leading-relaxed text-jo-muted">The Japanese game, sample tests, speaking practice and pay calculators on your phone, no account needed. On Android? Try the beta before launch.</p>
+              <p className="m-0 leading-relaxed text-jo-muted">JLPT lessons, sample tests, speaking practice and pay calculators on your phone. On Android? Try the beta before launch.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={APP_STORE_URL} className="rounded-full bg-jo-navy px-6 py-3.5 font-bold text-white no-underline">Download on the App Store</a>
@@ -94,6 +94,7 @@ function Hero({ days }: { days: number }) {
             </div>
             <button type="submit" className="shrink-0 cursor-pointer rounded-xl bg-jo-navy px-5 py-3.5 font-bold text-white sm:px-7">Search</button>
           </form>
+          <Link to="/learn/study-plan" className="self-start rounded-full bg-jo-yellow px-6 py-3.5 font-bold text-jo-navy no-underline">Get your JLPT study plan →</Link>
           <div className="flex flex-wrap items-center gap-2">
             <span className="t-small text-[#b9c6d6]">Popular:</span>
             {POPULAR.map((p) => (
@@ -106,10 +107,11 @@ function Hero({ days }: { days: number }) {
             <img src="/characters/maru.svg" alt="Maru, the JapanOne mascot" className="relative -mb-2 h-auto w-[86%]" />
           </div>
           {days > 0 && (
-            <div className="absolute bottom-3 left-0 flex flex-col rounded-2xl bg-white px-4 py-3 text-jo-navy">
-              <span className="t-small font-bold text-jo-muted">JLPT · Dec 6</span>
+            <Link to="/learn/study-plan" className="absolute bottom-3 left-0 flex flex-col rounded-2xl bg-white px-4 py-3 text-jo-navy no-underline">
+              <span className="t-small font-bold text-jo-muted">JLPT · {JLPT_DATE.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Tokyo" })}</span>
               <span className="text-[24px] font-black leading-tight">{days} days left</span>
-            </div>
+              <span className="t-small font-bold">Your plan →</span>
+            </Link>
           )}
         </div>
       </div>

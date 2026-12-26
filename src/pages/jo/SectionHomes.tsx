@@ -51,37 +51,34 @@ export function JapaneseYouNeed() {
 }
 
 const LEARN_BLOCKS = [
-  { to: "/learn/plan", title: "Prepare for exam", sub: "A dated JLPT study plan, from your exam date and daily time." },
+  { to: "/learn/level-check", title: "Check your level", sub: "Not sure where to start? Find your level first." },
   { to: "/learn/jlpt", title: "Take sample test", sub: "N5 · N4 · N3, with answers explained." },
   { to: "/learn/speaking", title: "Speaking practice", sub: "Real conversations at work and in daily life." },
   { to: "/study", title: "Study in Japan", sub: "Schools, scholarships, costs and the student visa." },
 ];
 
-// /learn: the same five blocks, in the same order, as the app's Learn tab.
+// /learn: 1 study plan (main way in), 2 lessons, 3 the other tools; the app game is a plain line at the end.
 export function LearnHome() {
   return (
     <>
       <SectionHero id="learn" title="Learn" line="Practise Japanese and plan your study." />
       <div className="mx-auto max-w-[900px] px-4 pb-24 pt-12 sm:px-6">
-        <Link to="/learn/lessons" className="lift flex items-center justify-between gap-6 rounded-[28px] bg-white p-7 text-jo-navy no-underline sm:p-9">
+        <Link to="/learn/study-plan" className="lift flex items-center justify-between gap-6 rounded-[28px] bg-jo-navy p-7 text-white no-underline sm:p-9">
           <span className="flex flex-col gap-2">
-            <span className="t-small font-extrabold text-jo-muted">300+ free lessons · 8 languages</span>
+            <span className="t-small font-extrabold text-jo-yellow">Start here</span>
+            <span className="text-[32px] font-black leading-tight">Your JLPT study plan</span>
+            <span className="text-[#d9e1ec]">Pick your level. One lesson a day, a review on day 6 and 7, week by week. Save it to your calendar.</span>
+            <span className="mt-2 self-start rounded-full bg-jo-yellow px-5 py-2.5 font-bold text-jo-navy">Pick your level</span>
+          </span>
+        </Link>
+        <Link to="/learn/lessons" className="lift mt-3 flex items-center justify-between gap-6 rounded-[28px] bg-white p-7 text-jo-navy no-underline sm:p-9">
+          <span className="flex flex-col gap-2">
+            <span className="t-small font-extrabold text-jo-muted">300+ lessons · 8 languages</span>
             <span className="text-[32px] font-black leading-tight">JLPT lessons, N5 to N1</span>
-            <span className="text-jo-muted">A video, words, kanji, grammar, a conversation and a quiz in every lesson. No account needed.</span>
+            <span className="text-jo-muted">A video, words, kanji, grammar, a conversation and a quiz in every lesson. A free account opens every lesson.</span>
           </span>
           <span aria-hidden="true" className="text-2xl font-black">→</span>
         </Link>
-        <a href={APP_STORE_URL} className="lift mt-3 flex items-center justify-between gap-6 rounded-[28px] bg-jo-navy p-7 text-white no-underline sm:p-9">
-          <span className="flex flex-col gap-2">
-            <span className="t-small font-extrabold text-jo-yellow">Best way to practise</span>
-            <span className="text-[32px] font-black leading-tight">Learn with game</span>
-            <span className="text-[#d9e1ec]">Clear stages, earn stars and beat your best score.</span>
-            <span className="mt-2 self-start rounded-full bg-jo-yellow px-5 py-2.5 font-bold text-jo-navy">Play in the app</span>
-          </span>
-        </a>
-        <p className="m-0 mt-3 text-center text-jo-muted">
-          On Android? <a href={ANDROID_BETA_URL} className="font-bold text-jo-navy">Join the beta →</a>
-        </p>
         <ul className="m-0 mt-3 grid list-none gap-3 p-0 sm:grid-cols-2" data-reveal>
           {LEARN_BLOCKS.map((b) => (
             <li key={b.to}>
@@ -92,9 +89,9 @@ export function LearnHome() {
             </li>
           ))}
         </ul>
-        <Link to="/learn/level-check" className="mt-3 flex items-center justify-between rounded-[24px] bg-white p-6 font-bold text-jo-navy no-underline">
-          Check your level <span aria-hidden="true">→</span>
-        </Link>
+        <p className="m-0 mt-6 text-center text-jo-muted">
+          On your phone: <a href={APP_STORE_URL} className="font-bold text-jo-navy">JapanOne for iPhone</a> · <a href={ANDROID_BETA_URL} className="font-bold text-jo-navy">Android beta</a>
+        </p>
       </div>
     </>
   );
