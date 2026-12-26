@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
@@ -44,8 +44,24 @@ function Sheet({ lesson }: { lesson: Lesson }) {
   );
 }
 
-function Quiz({ lesson }: { lesson: Lesson }) {
+// 2026-12-26: the lesson files store the right answer first, so the options are shown in a mixed order:
+// the same order every visit (seeded by the question), different from question to question (as in the app).
+function mixed(q: Lesson["quiz"][number]) {
+  let seed = 17;
+  for (const ch of `${q.q}|${q.options.join("|")}`) seed = (seed * 31 + ch.charCodeAt(0)) % 2147483647;
+  seed = seed || 1;
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (seed * 48271) % 2147483647;
+    const j = seed % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
+function Quiz({ lesson: raw }: { lesson: Lesson }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
+  const lesson = useMemo(() => ({ ...raw, quiz: raw.quiz.map(mixed) }), [raw]);
   const score = lesson.quiz.filter((q, i) => picked[i] === q.answer).length;
   return (
     <section className="rounded-[22px] bg-white p-6 sm:p-7">
