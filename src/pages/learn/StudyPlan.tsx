@@ -102,6 +102,11 @@ export function StudyPlan() {
           <p className="m-0 text-lg leading-relaxed text-jo-muted">
             One lesson a day. On day 6 and day 7 of every week, also review that week's lessons. Start any day.
           </p>
+          {days.length > 0 && (
+            <p className="mb-0 mt-3 rounded-xl bg-white px-4 py-3 leading-relaxed text-jo-muted">
+              <strong className="text-jo-navy">What is {days[0].lesson.code}?</strong> It's the video code: J1 = JapanOne, {level} = your level, 01 = lesson 1. Type any code in YouTube search to watch that lesson. A code with R, like {reviewCode(level, 1)}, means review: go back to the lessons listed next to it.
+            </p>
+          )}
         </>
       )}
 

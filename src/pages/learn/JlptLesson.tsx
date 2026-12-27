@@ -123,6 +123,7 @@ export function JlptLesson() {
       <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
         <header>
           <p className="m-0 font-extrabold tracking-wide text-jo-muted">{found.code} · JLPT {found.level} · {t(lang, "lesson", { n: found.number })}</p>
+          <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(lang, "codeNote", { code: found.code, level: found.level, n: found.number })}</p>
           <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{titleIn(found, lang)}</h1>
           <p className="m-0 font-jp text-2xl font-bold" lang="ja">{found.title.ja}</p>
           <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{situationIn(found, lang)}</p>
@@ -183,6 +184,7 @@ export function JlptLesson() {
       <PrintBrand />
       <header>
         <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · {t(shown, "lesson", { n: lesson.number })}</p>
+          <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(shown, "codeNote", { code: lesson.code, level: lesson.level, n: lesson.number })}</p>
         <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
         <p className="m-0 font-jp text-2xl font-bold" lang="ja">{lesson.title.ja}</p>
         <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
