@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { PrintBrand } from "../../components/jo/PrintBrand";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, videoIn, type IndexEntry, type Lesson } from "./jlptLessonData";
@@ -178,7 +179,8 @@ export function JlptLesson() {
     </nav>
   );
   return (
-    <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6" lang={shown}>
+    <div className="print-brand mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6 print:py-2" lang={shown}>
+      <PrintBrand />
       <header>
         <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · {t(shown, "lesson", { n: lesson.number })}</p>
         <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>

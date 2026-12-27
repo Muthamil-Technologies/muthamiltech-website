@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { PrintBrand } from "../../components/jo/PrintBrand";
 import { LEVELS, lessonPath, loadIndex, type IndexEntry, type Level } from "./jlptLessonData";
 
 // japanone.app/learn/study-plan: one JLPT level, one lesson a day, by day number (Day 1 = lesson 1).
@@ -75,7 +76,8 @@ export function StudyPlan() {
   }
 
   return (
-    <div className="mx-auto max-w-[860px] px-4 py-14 sm:px-6">
+    <div className="print-brand mx-auto max-w-[860px] px-4 py-14 sm:px-6 print:py-2">
+      <PrintBrand />
       {!level ? (
         <>
           <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">Which JLPT level do you want to pass?</h1>
@@ -95,7 +97,7 @@ export function StudyPlan() {
       ) : (
         <>
           <button type="button" onClick={() => { setLevel(null); history.replaceState(null, "", location.pathname); }}
-            className="mb-4 font-bold text-jo-navy">← Change level</button>
+            className="mb-4 font-bold text-jo-navy print:hidden">← Change level</button>
           <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">JLPT {level} in {weeksCount || "…"} weeks</h1>
           <p className="m-0 text-lg leading-relaxed text-jo-muted">
             One lesson a day. On day 6 and day 7 of every week, also review that week's lessons. Start any day.
@@ -106,7 +108,7 @@ export function StudyPlan() {
       {days.length > 0 && (
         <section className="mt-6 rounded-[22px] bg-jo-navy p-5 text-white sm:p-6">
           <p className="m-0 text-2xl font-black">{weeksCount} weeks · {days.length} lessons + {reviews} reviews</p>
-          <div className="mt-4 flex flex-wrap items-end gap-3">
+          <div className="mt-4 flex flex-wrap items-end gap-3 print:hidden">
             <label className="flex flex-col gap-1 text-sm font-bold">Start day
               <input type="date" value={start} onChange={(e) => e.target.value && setStart(e.target.value)}
                 className="rounded-xl border-0 bg-white px-3 py-2 font-bold text-jo-navy" />
@@ -119,7 +121,7 @@ export function StudyPlan() {
             <button type="button" onClick={save} className="rounded-xl bg-white px-4 py-2 font-extrabold text-jo-navy">Add to my calendar</button>
             <button type="button" onClick={() => print()} className="rounded-xl border-2 border-white px-4 py-2 font-extrabold text-white">Print / PDF</button>
           </div>
-          <p className="mb-0 mt-3 text-sm opacity-80">The calendar puts Day 1 on your start day, one day after another, with a reminder at your study time.</p>
+          <p className="mb-0 mt-3 text-sm opacity-80 print:hidden">The calendar puts Day 1 on your start day, one day after another, with a reminder at your study time.</p>
         </section>
       )}
 
