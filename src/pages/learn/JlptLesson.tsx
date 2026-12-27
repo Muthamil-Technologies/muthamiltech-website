@@ -2,44 +2,32 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
-import { supabase } from "../../lib/supabase";
 import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, videoIn, type IndexEntry, type Lesson } from "./jlptLessonData";
 import { t } from "./jlptUi";
 
 // japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, for signed-in learners (others see title + video + sign-in): its YouTube video (id from the
 // lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
-// all). The PDF sheet comes after sign-in (private Supabase Storage bucket "lesson-sheets", short-lived signed link).
-const SHEETS_BUCKET = "lesson-sheets";
+// all). After sign-in the PDF button opens the print dialog (Save as PDF) for this page.
 
 function Sheet({ lesson }: { lesson: Lesson }) {
   const { enabled, session } = useAuth();
   const { pathname } = useLocation();
-  const [state, setState] = useState<"idle" | "busy" | "missing">("idle");
-  async function download() {
-    if (!supabase) return;
-    setState("busy");
-    const { data, error } = await supabase.storage.from(SHEETS_BUCKET).createSignedUrl(`${lesson.id}.pdf`, 300);
-    if (error || !data) { setState("missing"); return; }
-    setState("idle");
-    window.open(data.signedUrl, "_blank", "noopener");
-  }
   return (
-    <section className="rounded-[22px] bg-white p-6 sm:p-7">
+    <section className="rounded-[22px] bg-white p-6 sm:p-7 print:hidden">
       <strong className="text-xl font-extrabold">{t(lesson.lang, "sheetTitle")}</strong>
       <p className="mb-4 mt-1.5 leading-relaxed text-jo-muted">{t(lesson.lang, "sheetBody")}</p>
       {!enabled ? (
         <p className="m-0 text-jo-muted">{t(lesson.lang, "sheetSoon")}</p>
       ) : session ? (
-        <button type="button" onClick={download} disabled={state === "busy"}
+        <button type="button" onClick={() => print()}
           className="rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white disabled:opacity-60">
-          {state === "busy" ? t(lesson.lang, "preparing") : t(lesson.lang, "download")}
+          {t(lesson.lang, "download")}
         </button>
       ) : (
         <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-navy px-5 py-2.5 font-bold text-white no-underline">
           {t(lesson.lang, "signInPdf")}
         </Link>
       )}
-      {state === "missing" && <p className="mb-0 mt-3 text-jo-muted">{t(lesson.lang, "sheetMissing")}</p>}
     </section>
   );
 }
@@ -139,7 +127,7 @@ export function JlptLesson() {
           <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{situationIn(found, lang)}</p>
         </header>
         {v && (
-          <div className="aspect-video overflow-hidden rounded-[22px] bg-jo-navy">
+          <div className="aspect-video overflow-hidden print:hidden rounded-[22px] bg-jo-navy">
             <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${found.code} ${titleIn(found, lang)}`}
               allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
           </div>
@@ -213,7 +201,7 @@ export function JlptLesson() {
       )}
 
       {video ? (
-        <div className="aspect-video overflow-hidden rounded-[22px] bg-jo-navy">
+        <div className="aspect-video overflow-hidden print:hidden rounded-[22px] bg-jo-navy">
           <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${video}`} title={`${lesson.code} ${lesson.title.en}`}
             allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
         </div>

@@ -6,7 +6,7 @@ import { JOHeader } from "./JOHeader";
 
 export function JOFooter() {
   return (
-    <footer className="bg-jo-navy-deep text-[#b9c6d6]">
+    <footer className="print:hidden bg-jo-navy-deep text-[#b9c6d6]">
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-9 px-4 py-11 sm:px-6">
         <div className="flex max-w-sm flex-col gap-2.5">
           <strong className="text-[22px] font-black text-white">JapanOne</strong>

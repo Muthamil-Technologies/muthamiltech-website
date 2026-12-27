@@ -12,7 +12,7 @@ export function JOHeader() {
 
   const account = { to: session ? "/account" : "/login", label: session ? "Account" : "Sign in" };
   return (
-    <header className="sticky top-[env(safe-area-inset-top,0px)] z-40 bg-jo-navy text-white">
+    <header className="print:hidden sticky top-[env(safe-area-inset-top,0px)] z-40 bg-jo-navy text-white">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-white no-underline">
           <img src="/japanone_logo_180.png" alt="" className="h-9 w-9 rounded-full" />
