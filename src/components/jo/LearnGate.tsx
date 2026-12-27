@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../lib/auth";
-import { ANDROID_BETA_URL, APP_STORE_URL } from "../../lib/joSections";
+import { ANDROID_CONTACT_URL, APP_STORE_URL } from "../../lib/joSections";
 
 // The Japanese learning tools on the web (sample tests, exam plan, speaking, level check) need a
 // signed-in account. Everyone else is sent to sign in or to the app, which needs no account.
@@ -22,7 +22,7 @@ export function LearnGate({ children }: { children: ReactNode }) {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={APP_STORE_URL} className="rounded-full bg-jo-navy px-6 py-3.5 font-bold text-white no-underline">Download on the App Store</a>
-          <a href={ANDROID_BETA_URL} className="rounded-full border-2 border-jo-navy px-6 py-3 font-bold text-jo-navy no-underline">Join the Android beta</a>
+          <a href={ANDROID_CONTACT_URL} className="rounded-full border-2 border-jo-navy px-6 py-3 font-bold text-jo-navy no-underline">Android: contact us</a>
         </div>
         {enabled && (
           <p className="m-0 mt-6 border-t border-[#eef0f4] pt-5 text-jo-muted">

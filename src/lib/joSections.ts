@@ -34,8 +34,8 @@ export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id);
 /** The JapanOne app on the App Store (the former JapTalk listing, same Apple ID). */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6807840880";
 
-/** Android beta: our own page with the three direct steps (group → opt-in → install). */
-export const ANDROID_BETA_URL = "/android";
+/** Android isn't on Google Play for everyone yet: people ask us through the contact form. */
+export const ANDROID_CONTACT_URL = "/contact?topic=android";
 // JapanOne learners Google Group (lesson news; also the Play closed-test tester list).
 export const LEARNERS_GROUP_URL = "https://groups.google.com/g/japanese-learners";
 

@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
-import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, videoIn, type IndexEntry, type Lesson } from "./jlptLessonData";
 import { t } from "./jlptUi";
 
 // japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, for signed-in learners (others see title + video + sign-in): its YouTube video (id from the
@@ -129,7 +129,7 @@ export function JlptLesson() {
       </div>
     );
   if (locked && found) {
-    const v = found.video.en;
+    const v = videoIn(found, lang);
     return (
       <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
         <header>
@@ -180,7 +180,7 @@ export function JlptLesson() {
     ? sameLevel.filter((e) => e.number !== num).map((e) => ({ e, n: e.kanji.filter((k) => entry.kanji.includes(k)).length }))
         .sort((a, b) => b.n - a.n || Math.abs(a.e.number - num) - Math.abs(b.e.number - num)).slice(0, 3).map((x) => x.e)
     : [];
-  const video = entry?.video[shown] ?? entry?.video.en;
+  const video = entry && videoIn(entry, shown);
   const romaji = lesson.words.some((w) => w.romaji);
   const nav = (
     <nav className="flex flex-wrap justify-between gap-3 font-bold">

@@ -7,13 +7,14 @@ import { SHOW_PARTNERS } from "../../lib/joSections";
 // index.html lets Netlify detect it), which emails each message to us, so no address is in the page.
 const ALL_TOPICS: [string, string][] = [
   ["user", "Using JapanOne"],
+  ["android", "Android app"],
   ["school", "School or institute"],
   ["employer", "Employer"],
   ["tour_agency", "Tour agency"],
   ["seller", "Shop"],
   ["other", "Something else"],
 ];
-const TOPICS = SHOW_PARTNERS ? ALL_TOPICS : ALL_TOPICS.filter(([v]) => v === "user" || v === "other");
+const TOPICS = SHOW_PARTNERS ? ALL_TOPICS : ALL_TOPICS.filter(([v]) => ["user", "android", "other"].includes(v));
 
 const field = "w-full rounded-xl border border-[#d9dee6] bg-white px-3 py-2.5 text-base text-jo-navy";
 
@@ -25,10 +26,10 @@ export function JOContact() {
     name: "",
     email: "",
     organisation: "",
-    message: "",
+    message: fromLink === "android" ? "I would like the JapanOne app for Android." : "",
   });
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const partner = !["user", "other"].includes(form.topic);
+  const partner = !["user", "android", "other"].includes(form.topic);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

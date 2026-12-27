@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ListingSection } from "../../components/jo/Listings";
 import { GuideSection, Heading, PartnerBand, SectionHero, SourceLine, Steps, ToolPanel } from "../../components/jo/SectionParts";
-import { ANDROID_BETA_URL, APP_STORE_URL, sectionById } from "../../lib/joSections";
+import { ANDROID_CONTACT_URL, APP_STORE_URL, sectionById } from "../../lib/joSections";
 
 // Overview pages for Learn, Travel and Live. Every fact here repeats a guide or an official page
 // already cited elsewhere on the site, with its source under the block.
@@ -90,7 +90,7 @@ export function LearnHome() {
           ))}
         </ul>
         <p className="m-0 mt-6 text-center text-jo-muted">
-          On your phone: <a href={APP_STORE_URL} className="font-bold text-jo-navy">JapanOne for iPhone</a> · <a href={ANDROID_BETA_URL} className="font-bold text-jo-navy">Android beta</a>
+          On your phone: <a href={APP_STORE_URL} className="font-bold text-jo-navy">JapanOne for iPhone</a> · <a href={ANDROID_CONTACT_URL} className="font-bold text-jo-navy">Android: contact us</a>
         </p>
       </div>
     </>

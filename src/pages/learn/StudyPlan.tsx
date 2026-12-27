@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { LEVELS, lessonPath, loadIndex, type IndexEntry, type Level } from "./jlptLessonData";
 
 // japanone.app/learn/study-plan: one JLPT level, one lesson a day, by day number (Day 1 = lesson 1).
-// Every 7-day week: days 6 and 7 also have a review video. Day 6 reviews that week's days 1–4, day 7 reviews days 5–7.
+// Every 7-day week: days 6 and 7 also have a review. Day 6 reviews that week's days 1–4, day 7 reviews days 5–7.
 // Review code: J1N3R01 = N3 review 1. Dates only appear when the learner adds the plan to a calendar from a start day.
 type Review = { code: string; n: number; lessons: IndexEntry[] };
 type Day = { day: number; lesson: IndexEntry; review?: Review };
@@ -98,7 +98,7 @@ export function StudyPlan() {
             className="mb-4 font-bold text-jo-navy">← Change level</button>
           <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">JLPT {level} in {weeksCount || "…"} weeks</h1>
           <p className="m-0 text-lg leading-relaxed text-jo-muted">
-            One lesson a day. On day 6 and day 7 of every week, also watch the review of that week's lessons. Start any day.
+            One lesson a day. On day 6 and day 7 of every week, also review that week's lessons. Start any day.
           </p>
         </>
       )}

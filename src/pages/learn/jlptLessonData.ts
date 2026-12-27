@@ -7,6 +7,7 @@ export type IndexEntry = {
   code: string; id: string; level: Level; number: number;
   title: { en: string; ja: string }; situation: string; grammar: string[]; kanji: string[];
   date: string | null; langs: string[]; video: Record<string, string>;
+  videoFrom?: { date: string; video: Record<string, string> };
   free: boolean; // lessons 1-5 of each level: static file on the site; the rest in the private bucket. All need sign-in.
   tr?: Record<string, { title: string; situation: string }>; // per-language title + situation
 };
@@ -76,4 +77,10 @@ export function parseCode(code: string): { level: string; n: number } | null {
 
 export function lessonPath(level: string, n: number, lang = "en") {
   return `${lang === "en" ? "" : `/${lang}`}/learn/${level.toLowerCase()}/${n}`;
+}
+
+// Video in the learner's language, else English. videoFrom = language videos that open on a set day (Japan time).
+export function videoIn(e: IndexEntry, lang: string): string | undefined {
+  const open = e.videoFrom && new Date() >= new Date(`${e.videoFrom.date}T00:00:00+09:00`);
+  return (open ? e.videoFrom?.video[lang] : undefined) ?? e.video[lang] ?? e.video.en;
 }
