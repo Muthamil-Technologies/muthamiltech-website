@@ -46,14 +46,22 @@ function useReveal() {
   const { pathname } = useLocation();
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const blocks = [...document.querySelectorAll<HTMLElement>(".jo [data-reveal]")];
-    blocks.forEach((b) => [...b.children].forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(Math.min(i, 8)))));
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -8% 0px" });
-    blocks.forEach((b) => io.observe(b));
+    const seen = new WeakSet<Element>();
+    const watch = () => document.querySelectorAll<HTMLElement>(".jo [data-reveal]").forEach((b) => {
+      if (seen.has(b)) return;
+      seen.add(b);
+      [...b.children].forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(Math.min(i, 8))));
+      io.observe(b);
+    });
+    watch();
+    // Blocks that arrive later (listings from the database) must be shown too, or they stay invisible.
+    const late = new MutationObserver(watch);
+    late.observe(document.body, { childList: true, subtree: true });
     document.documentElement.setAttribute("data-reveal-ready", "");
-    return () => io.disconnect();
+    return () => { io.disconnect(); late.disconnect(); };
   }, [pathname]);
 }
 

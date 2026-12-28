@@ -32,13 +32,6 @@ const GUIDES: Record<Product, { to: string; label: string }[]> = {
   item: [],
 };
 
-const NOT_US: Record<Product, string> = {
-  job: "JapanOne doesn't take part in hiring and never charges applicants.",
-  tour: "JapanOne doesn't take bookings or payments; the agency runs the tour.",
-  course: "JapanOne doesn't take applications or fees; the school decides admission.",
-  item: "JapanOne doesn't take orders or payments; the shop sells and ships.",
-};
-
 function value(product: Product, key: string, v: unknown): string | null {
   if (v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0)) return null;
   const f = DETAIL_FIELDS[product].find((x) => x.key === key);
@@ -124,7 +117,6 @@ export function JOListing() {
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="flex flex-col gap-4 rounded-[28px] bg-jo-navy p-7 text-white">
-            <p className="m-0 text-[#d9e1ec]">{NOT_US[l.product]}</p>
             {act ? (
               <a href={act.href} target="_blank" rel="noopener noreferrer nofollow" className="rounded-full bg-jo-yellow px-6 py-3.5 text-center font-extrabold text-jo-navy no-underline">{act.label} ↗</a>
             ) : (
@@ -133,13 +125,10 @@ export function JOListing() {
           </div>
           <div className="flex flex-col gap-1 rounded-[28px] bg-white p-6">
             <strong className="t-title">{l.provider?.name}</strong>
-            <span className="font-bold text-[#17714c]">✓ Checked by JapanOne</span>
-            <span className="t-small text-jo-muted">Checked by JapanOne before this listing went live.</span>
           </div>
           <p className="t-small m-0 text-jo-muted">
             {isFeatured(l) ? "Paid placement (広告). " : ""}
             {l.published_at ? `Listed ${new Date(l.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ` : ""}
-            Check every detail with them before you decide.
           </p>
           <Report id={l.id} sample={!!l.sample} />
         </aside>

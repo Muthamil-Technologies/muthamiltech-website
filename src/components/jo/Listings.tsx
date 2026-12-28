@@ -8,13 +8,6 @@ import { SHOW_LISTINGS } from "../../lib/joSections";
 // Listings on section pages. Paid placements are labelled 広告 (Japan's stealth-marketing
 // rules); nothing renders until there is at least one published listing.
 
-const NOTE: Record<Product, string> = {
-  job: "From employers we have checked. You apply with the employer directly; JapanOne doesn't take part in hiring and never charges you.",
-  tour: "From agencies and guides we have checked. You book with them directly; JapanOne doesn't take bookings or payments.",
-  course: "From schools we have checked. You apply to the school directly; JapanOne doesn't take applications or fees.",
-  item: "From shops we have checked. You buy from the shop directly; JapanOne doesn't take orders or payments.",
-};
-
 export function AdLabel({ dark = false }: { dark?: boolean }) {
   return <span className={`t-small self-start rounded-full px-2.5 py-0.5 font-extrabold ${dark ? "bg-jo-yellow text-jo-navy" : "bg-jo-yellow text-jo-navy"}`}>広告 · Featured</span>;
 }
@@ -28,7 +21,7 @@ export function ListingCard({ l, color }: { l: PublicListing; color: string }) {
         <AdLabel dark />
         <span className="t-small font-bold text-[#b9c6d6]">{kicker(l)}</span>
         <span className="text-[26px] font-black leading-tight sm:text-[30px]">{l.title}</span>
-        <span className="text-[#d9e1ec]">{l.provider?.name} · Checked by JapanOne</span>
+        <span className="text-[#d9e1ec]">{l.provider?.name}</span>
         {big && <span className="text-[24px] font-black text-jo-yellow">{big}</span>}
         {line.length > 0 && <span className="text-[#d9e1ec]">{line.join(" · ")}</span>}
       </Link>
@@ -38,7 +31,7 @@ export function ListingCard({ l, color }: { l: PublicListing; color: string }) {
     <Link to={`/listings/${l.id}`} className="lift flex flex-col gap-1.5 rounded-[24px] bg-white p-6 text-jo-navy no-underline">
       <span className="t-small font-bold" style={{ color }}>{kicker(l)}</span>
       <span className="t-title">{l.title}</span>
-      <span className="t-small text-jo-muted">{l.provider?.name} · Verified</span>
+      <span className="t-small text-jo-muted">{l.provider?.name}</span>
       {big && <span className="text-[22px] font-black">{big}</span>}
       {line.length > 0 && <span className="t-small text-jo-muted">{line.join(" · ")}</span>}
     </Link>
@@ -64,13 +57,9 @@ function Listed({ product, title, color, areas, limit = 7 }: ListingSectionProps
   return (
     <section className="pt-20">
       <Heading title={title} />
-      <p className="m-0 -mt-3 mb-6 max-w-[70ch]">{NOTE[product]}</p>
       <div className="grid gap-4 md:grid-cols-3" data-reveal>
         {items.map((l) => <ListingCard key={l.id} l={l} color={color} />)}
       </div>
-      <p className="t-small m-0 mt-4 text-jo-muted">
-        Listings marked 広告 are paid placements. {product === "job" ? "Pay is before tax. " : ""}Check every detail with the {product === "job" ? "employer" : product === "course" ? "school" : product === "tour" ? "agency" : "shop"} before you decide.
-      </p>
     </section>
   );
 }
