@@ -214,9 +214,9 @@ export function Login() {
       <div className="text-xs font-bold tracking-wide text-accent">JapanOne</div>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">{t(UI.signInTitle)}</h1>
       <p className="mt-2 text-ink-soft">
-        {/^\/learn\/(lessons|n[345]\/)/.test(next)
-            ? "Sign in to get every JLPT lesson now, N5 to N3, with a printable sheet for each."
-            : "Sign in to use the sample tests, exam plan and speaking practice on the web and keep your results. In the app you don't need an account."}
+        {/^\/learn\/(lessons|n[1-5]\/)/.test(next)
+            ? "Sign in to open every JLPT lesson, N5 to N1, with a printable sheet for each."
+            : "One account for the website and the app. Sign in to open the lessons and keep your progress."}
       </p>
 
       {!enabled ? (

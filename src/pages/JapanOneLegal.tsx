@@ -15,19 +15,19 @@ export function JapanOneLegal() {
         JapanOne — Privacy &amp; Support
       </h1>
       <p className="mt-2 text-sm text-ink-faint">
-        Last updated: November 2026 · JapanOne (app and japanone.app).
+        Last updated: December 29, 2026 · JapanOne (app and japanone.app).
       </p>
 
       <div className="mt-8 flex flex-col gap-6 text-ink-soft">
         <section id="privacy">
           <h2 className="text-lg font-semibold text-ink">Privacy Policy</h2>
           <p className="mt-2">
-            The JapanOne app does not collect personal data. There are no accounts, no sign-in,
-            no analytics, no advertising and no tracking. All lessons are included in the app,
-            and what you do in it is stored only on your device; nothing is sent to us. If you
-            email us for support, see &ldquo;Contacting support&rdquo; below.
+            You can use parts of JapanOne without an account: the first lesson, games, sample tests and
+            all of the Japan guides. The other lessons open when you sign in. If you create an account, we
+            store what is listed under &ldquo;Your account&rdquo; below, only to run the app for you. There is
+            no advertising, no analytics and no tracking.
           </p>
-          <p className="mt-2">The app stores the following only on your device:</p>
+          <p className="mt-2">The app keeps the following on your device:</p>
           <ul className="mt-2 list-disc pl-6">
             <li>which section you used last (Speak or JLPT);</li>
             <li>
@@ -39,21 +39,33 @@ export function JapanOneLegal() {
             <li>
               <span className="font-semibold text-ink">JLPT:</span> your exam date and level,
               your study plan, lesson progress, homework, daily test results, reminder settings
-              and settings.
+              and settings;
+            </li>
+            <li>
+              your lesson language, your 100-day study plan and its reminders, and the details and photo you add
+              to the Japanese CV.
             </li>
           </ul>
+          <p className="mt-2">
+            The app also goes online to play lesson videos, to look for new lesson videos and to load
+            listings. Lesson videos are played by YouTube, which handles your data under{" "}
+            <a href="https://policies.google.com/privacy" className="text-accent">Google&apos;s privacy policy</a>.
+          </p>
         </section>
 
         <section id="accounts">
-          <h2 className="text-lg font-semibold text-ink">Accounts on japanone.app (optional)</h2>
+          <h2 className="text-lg font-semibold text-ink">Your account (app and japanone.app)</h2>
           <p className="mt-2">
-            Guides and tools on japanone.app work without an account; the Japanese practice tools on
-            the website need you to sign in (the app needs no account). If you sign in
-            (with Google or an email link), we store:
+            One account works in the app and on the website. You sign in with your email and a password or, on
+            the website and Android, with Google. We store:
           </p>
           <ul className="mt-2 list-disc pl-6">
-            <li>your email address and, if you use Google, your Google account ID and name;</li>
-            <li>your practice progress and JLPT test results on the website;</li>
+            <li>your name and email address and, if you use Google, your Google account ID;</li>
+            <li>the learning goal, level and target you choose when you sign up in the app;</li>
+            <li>
+              your progress, so it follows you to another device: lessons done, the days you studied, quiz and
+              speaking results, and JLPT test results on the website.
+            </li>
           </ul>
           <p className="mt-2">
             We use this only to run your account. We don&apos;t sell it, use it for advertising or share it with anyone else.
@@ -62,8 +74,8 @@ export function JapanOneLegal() {
           </p>
           <p className="mt-2">
             <span className="font-semibold text-ink">Delete your account</span> at any time from
-            your account page: your account, progress and test results are deleted straight
-            away. Organisations you registered stay for their other members until removed.
+            Me in the app or your account page on the website: your account, progress and test results are
+            deleted straight away.
           </p>
         </section>
 
@@ -126,12 +138,12 @@ export function JapanOneLegal() {
           </p>
           <p className="mt-2">
             Deleting the app deletes all its data from your device. Copies in your device backups
-            stay until you delete those backups. The app itself sends nothing to us; for website
-            accounts, see &ldquo;Accounts on japanone.app&rdquo; above.
+            stay until you delete those backups. Your account stays until you delete it, see
+            &ldquo;Your account&rdquo; above.
           </p>
           <p className="mt-2">
             JapanOne is an app for a general audience and does not knowingly collect information
-            from anyone, including children.
+            from children.
           </p>
         </section>
 

@@ -102,6 +102,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         options: { data: { full_name: name, ...(o ? { optin: { ...o, at: new Date().toISOString() } } : {}) } },
       });
       if (error) throw error;
+      // The server sends no code to an email that already has an account; it only answers without identities.
+      if (data.user && data.user.identities?.length === 0)
+        throw new Error("This email already has an account. Sign in with your password, or use Continue with Google. No password yet? Tap Forgot password.");
       return { needsCode: !data.session };
     },
     async verifyCode(email, code, kind) {

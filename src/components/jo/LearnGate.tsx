@@ -4,7 +4,7 @@ import { useAuth } from "../../lib/auth";
 import { ANDROID_CONTACT_URL, APP_STORE_URL } from "../../lib/joSections";
 
 // The Japanese learning tools on the web (sample tests, exam plan, speaking, level check) need a
-// signed-in account. Everyone else is sent to sign in or to the app, which needs no account.
+// signed-in account. Everyone else is sent to sign in or to the app.
 export function LearnGate({ children }: { children: ReactNode }) {
   const { ready, enabled, session } = useAuth();
   const { pathname, search } = useLocation();
@@ -17,7 +17,7 @@ export function LearnGate({ children }: { children: ReactNode }) {
       <div className="rounded-[28px] bg-white p-7 sm:p-10">
         <h1 className="m-0 text-[32px] font-black leading-tight sm:text-[40px]">Practise Japanese in the app</h1>
         <p className="m-0 mt-3 max-w-[52ch] text-lg leading-relaxed text-jo-muted">
-          The Japanese game, sample tests, exam plan and speaking practice are in the JapanOne app, no account needed.
+          The Japanese game, sample tests, exam plan and speaking practice are in the JapanOne app.
           {enabled && " To use them on the web, sign in first so your results are kept."}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
