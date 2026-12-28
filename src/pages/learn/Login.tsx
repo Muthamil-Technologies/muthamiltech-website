@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { setPendingOptIn, useAuth } from "../../lib/auth";
 import { GoogleButton, googleButtonAvailable } from "../../lib/GoogleButton";
-import { UI } from "../../data/partnerJa";
-import { usePartnerLang } from "../../lib/partnerLang";
+import { SIGN_IN as UI } from "../../data/signInText";
 
 // Sign in with email + password, or create an account (name, email, password) confirmed by a 6-digit code sent to
 // the email. Forgot password: a code by email, then a new password. Google sign-in is optional, below.
@@ -52,11 +51,7 @@ export function Login() {
   const { session, enabled, signInWithGoogle, signUp, verifyCode, resendCode, signInWithPassword, sendPasswordReset, setPassword } = useAuth();
   const [params] = useSearchParams();
   const next = params.get("next") || "/account";
-  // Partners who chose Japanese see this page in Japanese; learners always see English for now.
-  const [partnerLang] = usePartnerLang();
-  const forPartner = next.startsWith("/partners");
-  const ja = forPartner && partnerLang === "ja";
-  const t = (x: { en: string; ja: string }) => (ja ? x.ja : x.en);
+  const t = (x: { en: string }) => x.en;
   const [mode, setMode] = useState<Mode>("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -68,7 +63,7 @@ export function Login() {
   // Learners (sign in or create account): ask to join the learners group. (No beta box: the owner sees new accounts' emails
   // and sends beta invites by email.)
   const [group, setGroup] = useState(false);
-  useEffect(() => { if (!forPartner) setPendingOptIn({ group, beta: false }); }, [group, forPartner]);
+  useEffect(() => { setPendingOptIn({ group, beta: false }); }, [group]);
 
   const onGoogleError = useCallback((message: string) => setError(message), []);
 
@@ -116,7 +111,7 @@ export function Login() {
     </>
   );
 
-  const groupBox = !forPartner && (
+  const groupBox = (
             <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-ink">
               <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={group} onChange={(e) => setGroup(e.target.checked)} />
               <span><b>Join the JapanOne learners group</b><span className="block text-ink-soft">News about new lessons and app updates. A Google Group: needs a Google account (Gmail).</span></span>
@@ -219,9 +214,7 @@ export function Login() {
       <div className="text-xs font-bold tracking-wide text-accent">JapanOne</div>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">{t(UI.signInTitle)}</h1>
       <p className="mt-2 text-ink-soft">
-        {forPartner
-          ? t(UI.signInLine)
-          : /^\/learn\/(lessons|n[345]\/)/.test(next)
+        {/^\/learn\/(lessons|n[345]\/)/.test(next)
             ? "Sign in to get every JLPT lesson now, N5 to N3, with a printable sheet for each."
             : "Sign in to use the sample tests, exam plan and speaking practice on the web and keep your results. In the app you don't need an account."}
       </p>
@@ -240,7 +233,7 @@ export function Login() {
 
       <p className="mt-10 text-xs text-ink-faint">
         {t(UI.agree)} <Link to="/terms" className="underline">{t(UI.terms)}</Link> {t(UI.and)}{" "}
-        <Link to="/japanone/legal#accounts" className="underline">{t(UI.privacy)}</Link>{ja ? "" : "."}
+        <Link to="/japanone/legal#accounts" className="underline">{t(UI.privacy)}</Link>.
       </p>
     </div>
   );

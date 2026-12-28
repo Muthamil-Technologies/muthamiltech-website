@@ -387,14 +387,6 @@ export const PAGES: Record<string, SeoPage> = {
    ]
   ]
  },
- "/partners": {
-  "title": "Partner with JapanOne | JapanOne",
-  "description": "List your school, jobs, tours or shop on JapanOne.",
-  "h1": "Partner with JapanOne",
-  "text": [
-   "List your school, jobs, tours or shop on JapanOne."
-  ]
- },
  "/guides/study-part-time": {
   "title": "Can students work part-time in Japan? | JapanOne",
   "description": "Study in Japan: Yes, with permission. Here are the rules.",

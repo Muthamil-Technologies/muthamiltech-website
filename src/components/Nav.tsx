@@ -63,11 +63,6 @@ export function Nav() {
               {link.label}
             </button>
           ))}
-          {isJapanOne && (
-            <Link to="/partners" className="transition-colors hover:text-ink">
-              Become a partner
-            </Link>
-          )}
           {isJapanOne && enabled && (
             <Link to={session ? "/learn/account" : "/login"} className="transition-colors hover:text-ink">
               {session ? "Account" : "Sign in"}
@@ -112,11 +107,6 @@ export function Nav() {
               {link.label}
             </button>
           ))}
-          {isJapanOne && (
-            <Link to="/partners" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-ink-soft hover:bg-surface hover:text-ink">
-              Become a partner
-            </Link>
-          )}
           {!isJapanOne && (
             <a href="https://japanone.app" className="rounded-lg px-3 py-3 text-base font-medium text-ink-soft hover:bg-surface hover:text-ink">
               Visit JapanOne

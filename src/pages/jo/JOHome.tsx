@@ -3,7 +3,7 @@ import { useState } from "react";
 import { GuideList, Heading } from "../../components/jo/SectionParts";
 import { SectionIcon } from "../../components/jo/SectionIcon";
 import { GUIDES } from "../../lib/joContent";
-import { ANDROID_CONTACT_URL, APP_STORE_URL, JLPT_DATE, MENU_SECTIONS, SHOW_PARTNERS } from "../../lib/joSections";
+import { ANDROID_CONTACT_URL, APP_STORE_URL, JLPT_DATE, MENU_SECTIONS } from "../../lib/joSections";
 
 const daysToJlpt = () => Math.ceil((JLPT_DATE.getTime() - Date.now()) / 86400_000);
 
@@ -41,20 +41,6 @@ export function JOHome() {
           <Heading title="Guides" link={{ to: "/guides", label: `All ${GUIDES.length} guides →` }} />
           <GuideList guides={GUIDES.slice(0, 6)} showSection />
         </section>
-
-        {/* Partners */}
-        {SHOW_PARTNERS && <section className="pt-24">
-          <div className="rounded-[28px] bg-jo-navy text-white">
-            <div className="flex flex-col gap-4 p-7 sm:p-11" data-reveal>
-              <h2 className="t-heading m-0 text-white">Reach people coming to Japan</h2>
-              <p className="m-0 max-w-[48ch] leading-relaxed text-[#d9e1ec]">Schools, employers, tour agencies and sellers: create a partner account and add your school, jobs, tours or products. We review each listing before it goes live.</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link to="/partners" className="rounded-full bg-jo-yellow px-6 py-3.5 font-bold text-jo-navy no-underline">Become a partner →</Link>
-                <span lang="ja" className="t-small text-[#b9c6d6]">日本語でもご案内しています</span>
-              </div>
-            </div>
-          </div>
-        </section>}
 
         {/* App */}
         <section className="pt-24">

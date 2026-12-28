@@ -1,7 +1,7 @@
 import { db, DETAIL_FIELDS, DETAIL_TABLE, type Details, type Listing, type Product } from "./listings";
 import { supabase } from "./supabase";
 
-// Published listings as visitors see them on japanone.app: only listings from verified partners
+// Published listings as visitors see them on japanone.app: only listings from organisations we checked
 // (the database's public policy), Featured ones (featured_until in the future) first.
 
 export type PublicListing = Listing & {
@@ -124,7 +124,7 @@ export function kicker(l: PublicListing): string {
   return [what.replace(/ \(.*\)$/, ""), l.area].filter(Boolean).join(" · ");
 }
 
-/** Where people apply, book or buy: always the partner's own channel. */
+/** Where people apply, book or buy: always their own channel. */
 export function actionFor(l: PublicListing): { href: string; label: string } | null {
   const d = l.details;
   const target = String(

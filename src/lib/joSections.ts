@@ -22,12 +22,12 @@ export const SECTIONS: Section[] = [
   { id: "shop", label: "Shop", line: "Made in Japan, from local sellers", tint: "#fbe3e6", ink: "#b42a3a", tag: "#9e2232" },
 ];
 
-/** Partner pages, listings and Shop. Off while the site is for users only (2026-11-11); flip to true
- * to bring back /partners, /listings, the partner bands and the Shop section. */
-export const SHOW_PARTNERS = false;
+/** Jobs, courses and tours from the database on Work, Study and Travel (2026-12-28, user), each part only while it
+ * has listings. /admin (approve, remove) is for admins. */
+export const SHOW_LISTINGS = true;
 
-/** The menu, like the app's tabs: Study in Japan sits inside Learn. Shop only with partners on. */
-export const MENU_SECTIONS = SECTIONS.filter((s) => s.id !== "study" && (SHOW_PARTNERS || s.id !== "shop"));
+/** The menu, like the app's tabs: Study in Japan sits inside Learn. */
+export const MENU_SECTIONS = SECTIONS.filter((s) => s.id !== "study" && s.id !== "shop");
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id);
 

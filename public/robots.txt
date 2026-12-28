@@ -4,8 +4,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /account
-Disallow: /partners/p/
-Disallow: /partners/listing/
 
 # AI training and dataset crawlers
 User-agent: GPTBot

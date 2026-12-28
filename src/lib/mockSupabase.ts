@@ -1,5 +1,5 @@
 // Practice database for `npm run mock`: a stand-in for Supabase that lives only in this browser,
-// so sign-in, partner sign-up, posting and admin review can be tried with no real account or data.
+// so sign-in, sign-up, posting and admin review can be tried with no real account or data.
 // It follows the rules in muthamil-platform/supabase/migrations. Never included in a live build.
 if (!import.meta.env.DEV) throw new Error("The practice database is for local use only.");
 
@@ -65,7 +65,7 @@ function defaults(table: string, r: Row): Row {
   }
   if (table === "listings") {
     const p = rows("providers").find((x) => x.id === r.provider_id);
-    if (!p || !isMember(p.id)) return fail("You are not a member of this partner.");
+    if (!p || !isMember(p.id)) return fail("You are not a member of this company.");
     if (PRODUCT_OF[p.kind] !== r.product) return fail(`A ${p.kind} can't list a ${r.product}.`);
     return { default_lang: "en", languages: ["en"], ...base, status: "draft", updated_at: now(), submitted_at: null, published_at: null, expires_at: null };
   }
@@ -245,7 +245,7 @@ export const mockSupabase = {
       return { error: null };
     },
     async signInWithOAuth({ options }: { options?: { redirectTo?: string } }) {
-      practiceSignIn("partner@practice.test");
+      practiceSignIn("company@practice.test");
       if (options?.redirectTo) location.assign(options.redirectTo);
       return { error: null };
     },

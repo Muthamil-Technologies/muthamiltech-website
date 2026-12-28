@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ListingSection } from "../../components/jo/Listings";
-import { GuideSection, Heading, PartnerBand, SectionHero, SourceLine, Steps, ToolPanel } from "../../components/jo/SectionParts";
+import { GuideSection, Heading, SectionHero, SourceLine, Steps, ToolPanel } from "../../components/jo/SectionParts";
 import { ANDROID_CONTACT_URL, APP_STORE_URL, sectionById } from "../../lib/joSections";
 
 // Overview pages for Learn, Travel and Live. Every fact here repeats a guide or an official page
@@ -137,7 +137,6 @@ export function TravelHome() {
         <ListingSection product="tour" title="Tours and experiences" color={ORANGE} />
         <ToolPanel id="travel" />
         <GuideSection id="travel" />
-        <PartnerBand id="travel" />
       </div>
     </>
   );

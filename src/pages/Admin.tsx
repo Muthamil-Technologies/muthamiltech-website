@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../../lib/auth";
+import { useAuth } from "../lib/auth";
 import {
   db, DETAIL_FIELDS, DETAIL_TABLE, KIND_LABEL, mediaUrl, one, PRODUCT_LABEL, STATUS_LABEL, STATUS_TONE,
   type Details, type Listing, type Provider,
-} from "../../lib/listings";
+} from "../lib/listings";
 
 type QueueItem = Listing & { providers: Provider; details: Details | null; media: { path: string }[] };
 type Report = { id: number; reason: string; details: string | null; status: string; created_at: string; listings: { id: string; title: string; status: string } | null };

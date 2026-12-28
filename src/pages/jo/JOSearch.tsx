@@ -4,7 +4,7 @@ import { GUIDES } from "../../lib/joContent";
 import { sectionById } from "../../lib/joSections";
 import { TOOLS } from "../../lib/joTools";
 
-// Search across tools and guides (partner listings join once they exist).
+// Search across tools and guides.
 export function JOSearch() {
   const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").trim().toLowerCase();

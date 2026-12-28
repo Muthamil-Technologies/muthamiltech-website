@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import type { Product } from "../../lib/listings";
 import { facts, fetchListings, headline, isFeatured, kicker, type PublicListing } from "../../lib/publicListings";
 import { Heading } from "./SectionParts";
-import { SHOW_PARTNERS } from "../../lib/joSections";
+import { SHOW_LISTINGS } from "../../lib/joSections";
 
-// Partner listings on section pages. Paid placements are labelled 広告 (Japan's stealth-marketing
+// Listings on section pages. Paid placements are labelled 広告 (Japan's stealth-marketing
 // rules); nothing renders until there is at least one published listing.
 
 const NOTE: Record<Product, string> = {
@@ -28,7 +28,7 @@ export function ListingCard({ l, color }: { l: PublicListing; color: string }) {
         <AdLabel dark />
         <span className="t-small font-bold text-[#b9c6d6]">{kicker(l)}</span>
         <span className="text-[26px] font-black leading-tight sm:text-[30px]">{l.title}</span>
-        <span className="text-[#d9e1ec]">{l.provider?.name} · Verified partner</span>
+        <span className="text-[#d9e1ec]">{l.provider?.name} · Checked by JapanOne</span>
         {big && <span className="text-[24px] font-black text-jo-yellow">{big}</span>}
         {line.length > 0 && <span className="text-[#d9e1ec]">{line.join(" · ")}</span>}
       </Link>
@@ -49,7 +49,7 @@ export function ListingCard({ l, color }: { l: PublicListing; color: string }) {
 type ListingSectionProps = { product: Product; title: string; color: string; areas?: string[]; limit?: number };
 
 export function ListingSection(props: ListingSectionProps) {
-  return SHOW_PARTNERS ? <Listed {...props} /> : null;
+  return SHOW_LISTINGS ? <Listed {...props} /> : null;
 }
 
 function Listed({ product, title, color, areas, limit = 7 }: ListingSectionProps) {

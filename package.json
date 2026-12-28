@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "mock": "vite --mode mock --port 4180"
+    "mock": "vite --mode mock --port 4180",
+    "private": "vite --mode private --port 4181"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

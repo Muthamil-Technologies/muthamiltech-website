@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ListingSection } from "../../components/jo/Listings";
 import { JobsSection } from "./JobPages";
-import { GuideSection, Heading, PartnerBand, SectionHero, ToolPanel } from "../../components/jo/SectionParts";
+import { GuideSection, Heading, SectionHero, ToolPanel } from "../../components/jo/SectionParts";
 import { SSW_FIELDS, STATUSES, WORK_FACTS, statusById } from "../../data/workStatuses";
 import { formatChecked } from "../../lib/joContent";
 import { Sources } from "./StudySchool";
@@ -80,7 +80,6 @@ export function WorkHome() {
 
         <ToolPanel id="work" title="Prepare" extra={[{ to: "/learn/speaking", title: "Japanese for work", sub: "Speaking lessons for real workplace situations." }]} />
         <GuideSection id="work" title="Your rights at work" />
-        <PartnerBand id="work" />
 
         <p className="t-small mt-10 text-jo-muted">Checked {formatChecked(f.checked)}. General information, not visa or legal advice. JapanOne does not recruit or place workers.</p>
       </div>

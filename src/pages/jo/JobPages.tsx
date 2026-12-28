@@ -12,6 +12,7 @@ import { useAuth } from "../../lib/auth";
 
 
 export function JobsSection() {
+  if (JOBS.length === 0) return null;
   return (
     <section className="pt-20" id="jobs">
       <Heading title="Jobs" />
@@ -91,7 +92,7 @@ export function JobPage() {
     if (!j) return;
     document.title = `${j.title} | Jobs | JapanOne`;
   }, [j]);
-  if (!j) return <Navigate to="/work#jobs" replace />;
+  if (!j) return <Navigate to="/work" replace />;
 
   const employerRows: [string, string][] = session
     ? [

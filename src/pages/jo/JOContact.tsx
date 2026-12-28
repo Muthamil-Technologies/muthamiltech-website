@@ -1,20 +1,14 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Choice } from "../../components/jo/Choice";
-import { SHOW_PARTNERS } from "../../lib/joSections";
 
-// Contact form for users and partners. Sent with Netlify Forms (form "contact"; the hidden copy in
+// Contact form for users. Sent with Netlify Forms (form "contact"; the hidden copy in
 // index.html lets Netlify detect it), which emails each message to us, so no address is in the page.
-const ALL_TOPICS: [string, string][] = [
+const TOPICS: [string, string][] = [
   ["user", "Using JapanOne"],
   ["android", "Android app"],
-  ["school", "School or institute"],
-  ["employer", "Employer"],
-  ["tour_agency", "Tour agency"],
-  ["seller", "Shop"],
   ["other", "Something else"],
 ];
-const TOPICS = SHOW_PARTNERS ? ALL_TOPICS : ALL_TOPICS.filter(([v]) => ["user", "android", "other"].includes(v));
 
 const field = "w-full rounded-xl border border-[#d9dee6] bg-white px-3 py-2.5 text-base text-jo-navy";
 
@@ -25,11 +19,9 @@ export function JOContact() {
     topic: TOPICS.some(([v]) => v === fromLink) ? fromLink! : "user",
     name: "",
     email: "",
-    organisation: "",
     message: fromLink === "android" ? "I would like the JapanOne app for Android." : "",
   });
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const partner = !["user", "android", "other"].includes(form.topic);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +30,6 @@ export function JOContact() {
     const data = new FormData(e.currentTarget);
     data.set("form-name", "contact");
     data.set("topic", form.topic);
-    if (!partner) data.delete("organisation");
     try {
       const res = await fetch("/", {
         method: "POST",
@@ -55,7 +46,7 @@ export function JOContact() {
     <div className="mx-auto max-w-[760px] px-4 py-14 sm:px-6">
       <h1 className="mb-3 mt-0 text-[36px] font-black sm:text-[44px]">Contact us</h1>
       <p className="m-0 text-lg leading-relaxed text-jo-muted">
-        {SHOW_PARTNERS ? "A question about JapanOne, an idea, or interest in becoming a partner?" : "A question about JapanOne, an idea, or a problem with the app?"} Send us a message and we'll reply by email.
+        A question about JapanOne, an idea, or a problem with the app? Send us a message and we'll reply by email.
       </p>
       <p lang="ja" className="mt-2 text-sm text-jo-muted">日本語でのお問い合わせも承ります。</p>
 
@@ -83,12 +74,6 @@ export function JOContact() {
             Your email
             <input name="email" type="email" required value={form.email} onChange={set("email")} className={field} autoComplete="email" />
           </label>
-          {partner && (
-            <label className="flex flex-col gap-1.5 font-semibold">
-              Organisation name
-              <input name="organisation" value={form.organisation} onChange={set("organisation")} className={field} autoComplete="organization" />
-            </label>
-          )}
           <label className="flex flex-col gap-1.5 font-semibold">
             Message
             <textarea name="message" required rows={6} maxLength={4000} value={form.message} onChange={set("message")} className={field} />

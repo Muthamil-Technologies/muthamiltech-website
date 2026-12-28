@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { SHOW_PARTNERS } from "../lib/joSections";
+import { SHOW_LISTINGS } from "../lib/joSections";
 
 // Privacy & support page for the JapanOne app (iOS and Android) and japanone.app accounts, which
 // replaced JapTalk (its Speak section) and JapTutor (its JLPT section). Keep in
@@ -54,15 +54,10 @@ export function JapanOneLegal() {
           <ul className="mt-2 list-disc pl-6">
             <li>your email address and, if you use Google, your Google account ID and name;</li>
             <li>your practice progress and JLPT test results on the website;</li>
-            {SHOW_PARTNERS && <li>
-              if you register as a partner (a school, employer, tour agency or shop): your
-              organisation&apos;s details, your listings and their photos, and our review notes.
-            </li>}
           </ul>
           <p className="mt-2">
-            We use this only to run your account{SHOW_PARTNERS && <> and, for partners, to review and show your
-            listings</>}. We don&apos;t sell it, use it for advertising or share it with anyone else.
-            It is stored with our database provider, Supabase, in Tokyo, Japan.{SHOW_PARTNERS && <> If you report a
+            We use this only to run your account. We don&apos;t sell it, use it for advertising or share it with anyone else.
+            It is stored with our database provider, Supabase, in Tokyo, Japan.{SHOW_LISTINGS && <> If you report a
             listing, we store your report so our team can check it.</>}
           </p>
           <p className="mt-2">

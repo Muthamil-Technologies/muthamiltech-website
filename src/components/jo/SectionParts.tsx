@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { GUIDES, formatChecked, type Guide } from "../../lib/joContent";
-import { SHOW_PARTNERS, sectionById, type SectionId } from "../../lib/joSections";
+import { sectionById, type SectionId } from "../../lib/joSections";
 import { TOOLS } from "../../lib/joTools";
-import { PROGRAMS } from "../../pages/partners/partnerTypes";
 
 // Building blocks shared by the section pages (/learn, /study, /work, /travel, /live).
 
@@ -112,24 +111,6 @@ export function Steps({ items, color }: { items: { title: string; text: string; 
         );
       })}
     </ol>
-  );
-}
-
-/** "Become a partner" for the businesses that serve this section. */
-export function PartnerBand({ id }: { id: SectionId }) {
-  if (!SHOW_PARTNERS) return null;
-  const program = PROGRAMS.find((p) => p.section === id || p.alsoOn?.includes(id));
-  if (!program) return null;
-  return (
-    <section className="pt-20">
-      <div className="rounded-[28px] bg-jo-navy text-white">
-        <div className="flex flex-col gap-4 p-7 sm:p-10" data-reveal>
-          <h2 className="t-heading m-0 text-white">{program.band}</h2>
-          <p className="m-0 max-w-[48ch] leading-relaxed text-[#d9e1ec]">For {program.who.toLowerCase()}: {program.cardBody.charAt(0).toLowerCase() + program.cardBody.slice(1)}</p>
-          <Link to={`/partners/${program.slug}`} className="self-start rounded-full bg-jo-yellow px-6 py-3.5 font-bold text-jo-navy no-underline">Become a partner →</Link>
-        </div>
-      </div>
-    </section>
   );
 }
 

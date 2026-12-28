@@ -22,9 +22,7 @@ import { LearnHome } from "./pages/learn/LearnHome";
 import { LearnPrivacy } from "./pages/learn/LearnPrivacy";
 import { Login } from "./pages/learn/Login";
 import { StudyPlan } from "./pages/learn/StudyPlan";
-import { Admin } from "./pages/partners/Admin";
-import { ListingEditor } from "./pages/partners/ListingEditor";
-import { JapanOneHome } from "./pages/JapanOneHome";
+import { Admin } from "./pages/Admin";
 import { JOLayout } from "./components/jo/JOFooter";
 import { JOGuide, JOGuides } from "./pages/jo/JOGuide";
 import { JOHome } from "./pages/jo/JOHome";
@@ -51,12 +49,12 @@ import { PathwayFinder } from "./pages/japwork/PathwayFinder";
 import { TravelPhrases } from "./pages/japtour/TravelPhrases";
 import { TripPlanner } from "./pages/japtour/TripPlanner";
 import { isJapanOne } from "./lib/brand";
-import { PartnersHome } from "./pages/partners/PartnersHome";
-import { PartnerProgramPage } from "./pages/partners/PartnerProgramPage";
-import { PROGRAMS } from "./pages/partners/partnerTypes";
 import { LearnGate } from "./components/jo/LearnGate";
-import { SHOW_PARTNERS } from "./lib/joSections";
-import { ProviderPage } from "./pages/partners/ProviderPage";
+import { SHOW_LISTINGS } from "./lib/joSections";
+
+// Pages kept on our own computer (src/private, not in git); never in live builds.
+const privatePages = import.meta.env.PROD ? {} : import.meta.glob<{ default: React.ComponentType }>("./private/App.tsx");
+const PrivateApp = privatePages["./private/App.tsx"] ? lazy(privatePages["./private/App.tsx"]) : null;
 
 function OldLesson() {
   const { id } = useParams();
@@ -98,7 +96,7 @@ function JapanOneApp() {
       <Route path="/study/work-hours" element={<Navigate to="/guides/study-part-time" replace />} />
       <Route path="/live/address" element={page(<LiveAddressCheck />)} />
       <Route path="/work" element={page(<WorkHome />)} />
-      <Route path="/jobs" element={<Navigate to="/work#jobs" replace />} />
+      <Route path="/jobs" element={<Navigate to="/work" replace />} />
       <Route path="/jobs/:id" element={page(<JobPage />)} />
       <Route path="/work/ssw" element={page(<SswHub />)} />
       <Route path="/work/status/:id" element={page(<WorkStatusPage />)} />
@@ -121,15 +119,9 @@ function JapanOneApp() {
       <Route path="/contact" element={page(<JOContact />)} />
       <Route path="/android" element={<Navigate to="/contact?topic=android" replace />} />
       <Route path="/beta" element={<Navigate to="/contact?topic=android" replace />} />
-      {SHOW_PARTNERS && <Route path="/listings/:id" element={page(<JOListing />)} />}
-      {SHOW_PARTNERS && <Route path="/partners" element={page(<PartnersHome />)} />}
-      {SHOW_PARTNERS && PROGRAMS.map((p) => (
-        <Route key={p.slug} path={`/partners/${p.slug}`} element={page(<PartnerProgramPage program={p} />)} />
-      ))}
-      {SHOW_PARTNERS && <Route path="/partners/tour" element={<Navigate to="/partners/travel" replace />} />}
-      {SHOW_PARTNERS && <Route path="/partners/p/:id" element={page(<ProviderPage />)} />}
-      {SHOW_PARTNERS && <Route path="/partners/listing/:id" element={page(<ListingEditor />)} />}
-      {SHOW_PARTNERS && <Route path="/admin" element={page(<Admin />)} />}
+      {SHOW_LISTINGS && <Route path="/listings/:id" element={page(<JOListing />)} />}
+      {PrivateApp && <Route path="/private/*" element={page(<Suspense fallback={null}><PrivateApp /></Suspense>)} />}
+      {SHOW_LISTINGS && <Route path="/admin" element={page(<Admin />)} />}
       <Route path="/login" element={page(<Login />)} />
       <Route path="/account" element={page(<JOAccount />)} />
       <Route path="/learn/account" element={<Navigate to="/account" replace />} />
@@ -156,7 +148,7 @@ function App() {
       <Nav />
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={isJapanOne ? <JapanOneHome /> : <Home />} />
+          <Route path="/" element={<Home />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/japtest/legal" element={<JapTestLegal />} />
@@ -179,12 +171,6 @@ function App() {
           <Route path="/learn/account" element={<Account />} />
           <Route path="/learn/privacy" element={<LearnPrivacy />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/partners" element={<PartnersHome />} />
-          {PROGRAMS.map((p) => (
-            <Route key={p.slug} path={`/partners/${p.slug}`} element={<PartnerProgramPage program={p} />} />
-          ))}
-          <Route path="/partners/p/:id" element={<ProviderPage />} />
-          <Route path="/partners/listing/:id" element={<ListingEditor />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>

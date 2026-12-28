@@ -35,7 +35,6 @@ const fixed = [
   ["/live", "Living in Japan guides | JapanOne", "Practical guides for daily life in Japan, from official sources.", "Live in Japan"],
   ["/live/address", "Check your address registration in Japan | JapanOne", "Check what you need to do about registering your address in Japan.", "Address registration check"],
   ["/guides", "Guides to life in Japan | JapanOne", "Short guides to studying, working, travelling and living in Japan, each checked against official sources.", "Guides"],
-  ["/partners", "Partner with JapanOne | JapanOne", "List your school, jobs, tours or shop on JapanOne.", "Partner with JapanOne"],
 ];
 
 const pages = {};

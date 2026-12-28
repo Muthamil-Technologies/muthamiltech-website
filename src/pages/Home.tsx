@@ -4,7 +4,7 @@ import { Ecosystem } from "../components/sections/Ecosystem";
 import { Hero } from "../components/sections/Hero";
 
 /** Company site (muthamiltech.com): who we are, the JapanOne products, contact.
- *  Consumer pages (learn, sign-in, partners) live on japanone.app. */
+ *  Consumer pages (learn, sign-in) live on japanone.app. */
 export function Home() {
   return (
     <>

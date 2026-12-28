@@ -4,7 +4,7 @@ import { AdLabel } from "../../components/jo/Listings";
 import { DETAIL_FIELDS, db, type Product } from "../../lib/listings";
 import { actionFor, fetchListing, headline, isFeatured, kicker, optionLabel, type PublicListing } from "../../lib/publicListings";
 
-// /listings/:id: one partner listing (job, tour, course or product), with the partner's own
+// /listings/:id: one listing (job, tour, course or product), with their own
 // channel to apply, book or buy, and a way to report it.
 
 const BACK: Record<Product, { to: string; label: string; color: string }> = {
@@ -128,18 +128,18 @@ export function JOListing() {
             {act ? (
               <a href={act.href} target="_blank" rel="noopener noreferrer nofollow" className="rounded-full bg-jo-yellow px-6 py-3.5 text-center font-extrabold text-jo-navy no-underline">{act.label} ↗</a>
             ) : (
-              <p className="m-0 font-bold">Contact details are on the partner's own website.</p>
+              <p className="m-0 font-bold">Contact details are on their own website.</p>
             )}
           </div>
           <div className="flex flex-col gap-1 rounded-[28px] bg-white p-6">
             <strong className="t-title">{l.provider?.name}</strong>
-            <span className="font-bold text-[#17714c]">✓ Verified partner</span>
+            <span className="font-bold text-[#17714c]">✓ Checked by JapanOne</span>
             <span className="t-small text-jo-muted">Checked by JapanOne before this listing went live.</span>
           </div>
           <p className="t-small m-0 text-jo-muted">
             {isFeatured(l) ? "Paid placement (広告). " : ""}
             {l.published_at ? `Listed ${new Date(l.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ` : ""}
-            Check every detail with the partner before you decide.
+            Check every detail with them before you decide.
           </p>
           <Report id={l.id} sample={!!l.sample} />
         </aside>
