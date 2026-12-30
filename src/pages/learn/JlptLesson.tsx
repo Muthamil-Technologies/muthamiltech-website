@@ -3,12 +3,49 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { PrintBrand } from "../../components/jo/PrintBrand";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { useAuth } from "../../lib/auth";
-import { LANGS, isLang, lessonPath, loadIndex, loadLesson, situationIn, titleIn, videoIn, type IndexEntry, type Lesson } from "./jlptLessonData";
+import { LANGS, isLang, lessonPath, loadIndex, loadLesson, newestOpen, onYouTube, opensOn, situationIn, titleIn, videoIn, type IndexEntry, type Lesson } from "./jlptLessonData";
 import { t } from "./jlptUi";
 
 // japanone.app/learn/n5/1, /vi/learn/n5/1 … : one JLPT lesson, for signed-in learners (others see title + video + sign-in): its YouTube video (id from the
 // lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
 // all). After sign-in the PDF button opens the print dialog (Save as PDF) for this page.
+
+// 2026-12-30 (user): videos of lessons 1-5 (free) play without sign-in; from lesson 6 the video needs a free account.
+// The lesson's own video; before it is out: when it comes, and the newest open lesson of the same level to watch now.
+function LessonVideo({ entry, sameLevel, lang, signedIn }: { entry: IndexEntry; sameLevel: IndexEntry[]; lang: string; signedIn: boolean }) {
+  const may = (x: IndexEntry) => signedIn || x.free;
+  const out = videoIn(entry, lang);
+  const own = may(entry) ? out : undefined;
+  const newest = newestOpen(sameLevel, lang);
+  const e = own ? entry : newestOpen(sameLevel.filter(may), lang);
+  const v = own ?? (e && videoIn(e, lang));
+  const day = opensOn(entry, lang);
+  const first = sameLevel.find((x) => x.number === 1);
+  const firstDay = first && opensOn(first, lang);
+  return (
+    <section className="overflow-hidden rounded-[22px] bg-jo-navy text-white print:hidden">
+      {!own && (
+        <div className="p-6">
+          <p className="m-0 text-xl font-extrabold">{out ? t(lang, "signUpTitle") : day ? t(lang, "videoOn", { d: day }) : t(lang, "videoSoon")}</p>
+          {e ? (
+            <p className="mb-0 mt-1.5 leading-relaxed text-[#d9e1ec]">
+              {t(lang, e === newest ? "newestNow" : "watchFree", { level: e.level })}{" "}
+              <Link to={lessonPath(e.level, e.number, e.langs.includes(lang) ? lang : "en")} className="font-bold text-jo-yellow">{e.code} · {titleIn(e, lang)}</Link>
+            </p>
+          ) : firstDay && entry.number !== 1 ? (
+            <p className="mb-0 mt-1.5 leading-relaxed text-[#d9e1ec]">{t(lang, "firstOn", { level: entry.level, d: firstDay })}</p>
+          ) : null}
+        </div>
+      )}
+      {v && e && (
+        <div className="aspect-video">
+          <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${e.code} ${titleIn(e, lang)}`}
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Sheet({ lesson }: { lesson: Lesson }) {
   const { enabled, session } = useAuth();
@@ -118,22 +155,16 @@ export function JlptLesson() {
       </div>
     );
   if (locked && found) {
-    const v = videoIn(found, lang);
     return (
       <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-4 py-14 sm:px-6">
         <header>
           <p className="m-0 font-extrabold tracking-wide text-jo-muted">{found.code} · JLPT {found.level} · {t(lang, "lesson", { n: found.number })}</p>
-          <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(lang, "codeNote", { code: found.code, level: found.level, n: found.number })}</p>
+          {found.free && onYouTube(found) && <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(lang, "codeNote", { code: found.code, level: found.level, n: found.number })}</p>}
           <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{titleIn(found, lang)}</h1>
           <p className="m-0 font-jp text-2xl font-bold" lang="ja">{found.title.ja}</p>
           <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{situationIn(found, lang)}</p>
         </header>
-        {v && (
-          <div className="aspect-video overflow-hidden print:hidden rounded-[22px] bg-jo-navy">
-            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}`} title={`${found.code} ${titleIn(found, lang)}`}
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
-          </div>
-        )}
+        <LessonVideo entry={found} sameLevel={sameLevel} lang={lang} signedIn={false} />
         <section className="rounded-[22px] bg-jo-navy p-6 text-white sm:p-8">
           <strong className="text-2xl font-black">{t(lang, "signUpTitle")}</strong>
           <p className="mb-0 mt-2 leading-relaxed text-[#d9e1ec]">
@@ -170,7 +201,6 @@ export function JlptLesson() {
     ? sameLevel.filter((e) => e.number !== num).map((e) => ({ e, n: e.kanji.filter((k) => entry.kanji.includes(k)).length }))
         .sort((a, b) => b.n - a.n || Math.abs(a.e.number - num) - Math.abs(b.e.number - num)).slice(0, 3).map((x) => x.e)
     : [];
-  const video = entry && videoIn(entry, shown);
   const romaji = lesson.words.some((w) => w.romaji);
   const nav = (
     <nav className="flex flex-wrap justify-between gap-3 font-bold">
@@ -184,7 +214,7 @@ export function JlptLesson() {
       <PrintBrand />
       <header>
         <p className="m-0 font-extrabold tracking-wide text-jo-muted">{lesson.code} · JLPT {lesson.level} · {t(shown, "lesson", { n: lesson.number })}</p>
-          <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(shown, "codeNote", { code: lesson.code, level: lesson.level, n: lesson.number })}</p>
+          {entry && onYouTube(entry) && <p className="mb-0 mt-1 text-sm leading-relaxed text-jo-muted">{t(shown, "codeNote", { code: lesson.code, level: lesson.level, n: lesson.number })}</p>}
         <h1 className="mb-2 mt-1 text-[36px] font-black leading-tight sm:text-[44px]">{lesson.title.en}</h1>
         <p className="m-0 font-jp text-2xl font-bold" lang="ja">{lesson.title.ja}</p>
         <p className="mb-0 mt-3 text-lg leading-relaxed text-jo-muted">{lesson.situation.en} {lesson.hook}</p>
@@ -204,17 +234,7 @@ export function JlptLesson() {
         <p className="m-0 text-sm text-jo-muted">{t(shown, "aiNote")}</p>
       )}
 
-      {video ? (
-        <div className="aspect-video overflow-hidden print:hidden rounded-[22px] bg-jo-navy">
-          <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${video}`} title={`${lesson.code} ${lesson.title.en}`}
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
-        </div>
-      ) : (
-        <section className="flex flex-col items-center justify-center gap-2 rounded-[22px] bg-jo-navy p-6 text-center text-white">
-          <p className="m-0 text-xl font-bold">{t(shown, "watch")}</p>
-          <p className="m-0 text-[#d9e1ec]">{t(shown, "searchOn", { code: lesson.code })}</p>
-        </section>
-      )}
+      {entry && <LessonVideo entry={entry} sameLevel={sameLevel} lang={shown} signedIn />}
 
       <JoinGroupCard />
 

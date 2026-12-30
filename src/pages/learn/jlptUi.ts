@@ -4,6 +4,11 @@
 type Dict = Record<string, string>;
 
 const en: Dict = {
+  watchFree: "Watch this {level} lesson now, no account needed:",
+  videoOn: "This lesson's video comes on {d}.",
+  videoSoon: "This lesson's video is coming soon.",
+  newestNow: "Watch the newest {level} lesson now:",
+  firstOn: "The first {level} video opens on {d}.",
   lesson: "Lesson {n}",
   notFound: "Lesson not found",
   notOnline: "This lesson isn't online yet. Check the lesson list.",
@@ -38,7 +43,7 @@ const en: Dict = {
   language: "Language",
   // lesson list
   listTitle: "JLPT lessons, N5 to N1",
-  listIntro: "{n}+ lessons, each with its video, the words, kanji and grammar, a conversation and a quiz. A free account opens every lesson. Every video shows a lesson code: type it here.",
+  listIntro: "{n}+ lessons, each with words, kanji, grammar, a conversation and a quiz. New video lessons open step by step. A free account opens every lesson. Every video shows a lesson code: type it here.",
   searchLabel: "Search lessons or type a lesson code",
   placeholder: "J1N501, ばかりか, restaurant, 駅…",
   langNote: "N5 and N4 are ready in your language; N3 to N1 open in English for now.",
@@ -59,6 +64,11 @@ const en: Dict = {
 };
 
 const vi: Dict = {
+  watchFree: "Xem ngay bài học {level} này, không cần tài khoản:",
+  videoOn: "Video của bài học này sẽ ra mắt vào {d}.",
+  videoSoon: "Video của bài học này sắp ra mắt.",
+  newestNow: "Xem ngay bài học {level} mới nhất:",
+  firstOn: "Video {level} đầu tiên sẽ ra mắt vào {d}.",
   lesson: "Bài {n}",
   notFound: "Không tìm thấy bài học",
   notOnline: "Bài học này chưa được đăng. Hãy xem danh sách bài học.",
@@ -92,7 +102,7 @@ const vi: Dict = {
   sheetMissing: "Tài liệu này chưa sẵn sàng. Vui lòng thử lại vào ngày có bài học.",
   language: "Ngôn ngữ",
   listTitle: "Bài học JLPT, từ N5 đến N1",
-  listIntro: "Hơn {n} bài học, mỗi bài có video, từ vựng, chữ Hán, ngữ pháp, hội thoại và bài kiểm tra. Tài khoản miễn phí mở tất cả các bài. Mỗi video có một mã bài học: hãy nhập mã vào đây.",
+  listIntro: "Hơn {n} bài học, mỗi bài có từ vựng, chữ Hán, ngữ pháp, hội thoại và bài kiểm tra. Các bài học video mới lần lượt ra mắt. Tài khoản miễn phí mở tất cả các bài. Mỗi video có một mã bài học: hãy nhập mã vào đây.",
   searchLabel: "Tìm bài học hoặc nhập mã bài học",
   placeholder: "J1N501, ばかりか, nhà hàng, 駅…",
   langNote: "N5 và N4 đã có bằng tiếng Việt; N3 đến N1 hiện mở bằng tiếng Anh.",
@@ -113,6 +123,11 @@ const vi: Dict = {
 };
 
 const id: Dict = {
+  watchFree: "Tonton sekarang pelajaran {level} ini, tanpa akun:",
+  videoOn: "Video pelajaran ini terbit pada {d}.",
+  videoSoon: "Video pelajaran ini segera hadir.",
+  newestNow: "Tonton sekarang pelajaran {level} terbaru:",
+  firstOn: "Video {level} pertama terbit pada {d}.",
   lesson: "Pelajaran {n}",
   notFound: "Pelajaran tidak ditemukan",
   notOnline: "Pelajaran ini belum tersedia. Lihat daftar pelajaran.",
@@ -146,7 +161,7 @@ const id: Dict = {
   sheetMissing: "Lembar ini belum siap. Silakan coba lagi pada hari pelajaran.",
   language: "Bahasa",
   listTitle: "Pelajaran JLPT, N5 sampai N1",
-  listIntro: "Lebih dari {n} pelajaran, masing-masing dengan video, kosakata, kanji, tata bahasa, percakapan, dan kuis. Akun gratis membuka semua pelajaran. Setiap video menampilkan kode pelajaran: ketik di sini.",
+  listIntro: "Lebih dari {n} pelajaran, masing-masing dengan kosakata, kanji, tata bahasa, percakapan, dan kuis. Pelajaran video baru terbit secara bertahap. Akun gratis membuka semua pelajaran. Setiap video menampilkan kode pelajaran: ketik di sini.",
   searchLabel: "Cari pelajaran atau ketik kode pelajaran",
   placeholder: "J1N501, ばかりか, restoran, 駅…",
   langNote: "N5 dan N4 sudah tersedia dalam bahasa Indonesia; N3 sampai N1 untuk sementara dalam bahasa Inggris.",
@@ -167,6 +182,11 @@ const id: Dict = {
 };
 
 const fil: Dict = {
+  watchFree: "Panoorin ngayon ang araling {level} na ito, hindi kailangan ng account:",
+  videoOn: "Lalabas ang video ng araling ito sa {d}.",
+  videoSoon: "Malapit nang lumabas ang video ng araling ito.",
+  newestNow: "Panoorin ngayon ang pinakabagong aralin sa {level}:",
+  firstOn: "Lalabas ang unang video ng {level} sa {d}.",
   lesson: "Aralin {n}",
   notFound: "Hindi nahanap ang aralin",
   notOnline: "Wala pa online ang araling ito. Tingnan ang listahan ng mga aralin.",
@@ -200,7 +220,7 @@ const fil: Dict = {
   sheetMissing: "Hindi pa handa ang papel na ito. Subukan muli sa araw ng aralin.",
   language: "Wika",
   listTitle: "Mga aralin sa JLPT, N5 hanggang N1",
-  listIntro: "Mahigit {n} aralin, bawat isa may video, mga salita, kanji, gramatika, usapan at pagsusulit. Binubuksan ng libreng account ang lahat ng aralin. May code ng aralin ang bawat video: i-type ito rito.",
+  listIntro: "Mahigit {n} aralin, bawat isa may mga salita, kanji, gramatika, usapan at pagsusulit. Unti-unting lumalabas ang mga bagong video. Binubuksan ng libreng account ang lahat ng aralin. May code ng aralin ang bawat video: i-type ito rito.",
   searchLabel: "Maghanap ng aralin o i-type ang code ng aralin",
   placeholder: "J1N501, ばかりか, kainan, 駅…",
   langNote: "Handa na sa Filipino ang N5 at N4; nasa Ingles muna ang N3 hanggang N1.",
@@ -221,6 +241,11 @@ const fil: Dict = {
 };
 
 const hi: Dict = {
+  watchFree: "{level} का यह पाठ अभी देखिए, खाते की ज़रूरत नहीं:",
+  videoOn: "इस पाठ का वीडियो {d} को आएगा।",
+  videoSoon: "इस पाठ का वीडियो जल्द आएगा।",
+  newestNow: "{level} का सबसे नया पाठ अभी देखिए:",
+  firstOn: "{level} का पहला वीडियो {d} को आएगा।",
   lesson: "पाठ {n}",
   notFound: "पाठ नहीं मिला",
   notOnline: "यह पाठ अभी उपलब्ध नहीं है। पाठों की सूची देखिए।",
@@ -254,7 +279,7 @@ const hi: Dict = {
   sheetMissing: "यह पत्रक अभी तैयार नहीं है। कृपया पाठ वाले दिन फिर कोशिश कीजिए।",
   language: "भाषा",
   listTitle: "JLPT पाठ, N5 से N1 तक",
-  listIntro: "{n} से अधिक पाठ, हर पाठ में वीडियो, शब्द, कांजी, व्याकरण, बातचीत और प्रश्नोत्तरी। निःशुल्क खाता सभी पाठ खोलता है। हर वीडियो में एक पाठ कोड दिखता है: उसे यहाँ लिखिए।",
+  listIntro: "{n} से अधिक पाठ, हर पाठ में शब्द, कांजी, व्याकरण, बातचीत और प्रश्नोत्तरी। नए वीडियो पाठ एक-एक करके आते हैं। निःशुल्क खाता सभी पाठ खोलता है। हर वीडियो में एक पाठ कोड दिखता है: उसे यहाँ लिखिए।",
   searchLabel: "पाठ खोजिए या पाठ कोड लिखिए",
   placeholder: "J1N501, ばかりか, रेस्तराँ, 駅…",
   langNote: "N5 और N4 हिन्दी में तैयार हैं; N3 से N1 अभी अंग्रेज़ी में खुलते हैं।",
@@ -275,6 +300,11 @@ const hi: Dict = {
 };
 
 const ne: Dict = {
+  watchFree: "{level} को यो पाठ अहिले हेर्नुहोस्, खाता चाहिँदैन:",
+  videoOn: "यस पाठको भिडियो {d} मा आउनेछ।",
+  videoSoon: "यस पाठको भिडियो छिट्टै आउनेछ।",
+  newestNow: "{level} को सबैभन्दा नयाँ पाठ अहिले हेर्नुहोस्:",
+  firstOn: "{level} को पहिलो भिडियो {d} मा आउनेछ।",
   lesson: "पाठ {n}",
   notFound: "पाठ भेटिएन",
   notOnline: "यो पाठ अझै उपलब्ध छैन। पाठहरूको सूची हेर्नुहोस्।",
@@ -308,7 +338,7 @@ const ne: Dict = {
   sheetMissing: "यो पाना अझै तयार छैन। कृपया पाठको दिन फेरि प्रयास गर्नुहोस्।",
   language: "भाषा",
   listTitle: "JLPT पाठ, N5 देखि N1 सम्म",
-  listIntro: "{n} भन्दा बढी पाठ, हरेकमा भिडियो, शब्द, कान्जी, व्याकरण, कुराकानी र प्रश्नोत्तरी। निःशुल्क खाताले सबै पाठ खोल्छ। हरेक भिडियोमा पाठ कोड देखिन्छ: त्यो यहाँ लेख्नुहोस्।",
+  listIntro: "{n} भन्दा बढी पाठ, हरेकमा शब्द, कान्जी, व्याकरण, कुराकानी र प्रश्नोत्तरी। नयाँ भिडियो पाठ क्रमशः आउँछन्। निःशुल्क खाताले सबै पाठ खोल्छ। हरेक भिडियोमा पाठ कोड देखिन्छ: त्यो यहाँ लेख्नुहोस्।",
   searchLabel: "पाठ खोज्नुहोस् वा पाठ कोड लेख्नुहोस्",
   placeholder: "J1N501, ばかりか, रेस्टुरेन्ट, 駅…",
   langNote: "N5 र N4 नेपालीमा तयार छन्; N3 देखि N1 अहिलेलाई अङ्ग्रेजीमा खुल्छन्।",
@@ -329,6 +359,11 @@ const ne: Dict = {
 };
 
 const my: Dict = {
+  watchFree: "{level} ရဲ့ ဒီသင်ခန်းစာကို အကောင့်မလိုဘဲ အခု ကြည့်ပါ -",
+  videoOn: "ဒီသင်ခန်းစာရဲ့ ဗီဒီယိုကို {d} မှာ ကြည့်နိုင်ပါမယ်။",
+  videoSoon: "ဒီသင်ခန်းစာရဲ့ ဗီဒီယို မကြာမီ လာပါမယ်။",
+  newestNow: "{level} ရဲ့ နောက်ဆုံးထွက် သင်ခန်းစာကို အခု ကြည့်ပါ -",
+  firstOn: "{level} ရဲ့ ပထမဆုံး ဗီဒီယိုကို {d} မှာ ကြည့်နိုင်ပါမယ်။",
   lesson: "သင်ခန်းစာ {n}",
   notFound: "သင်ခန်းစာ ရှာမတွေ့ပါ",
   notOnline: "ဒီသင်ခန်းစာ မတင်ရသေးပါ။ သင်ခန်းစာစာရင်းကို ကြည့်ပါ။",
@@ -362,7 +397,7 @@ const my: Dict = {
   sheetMissing: "ဒီစာရွက် မအဆင်သင့်သေးပါ။ သင်ခန်းစာနေ့မှာ ထပ်ကြိုးစားကြည့်ပါ။",
   language: "ဘာသာစကား",
   listTitle: "JLPT သင်ခန်းစာများ၊ N5 မှ N1 အထိ",
-  listIntro: "သင်ခန်းစာ {n} ကျော်၊ တစ်ခုချင်းစီမှာ ဗီဒီယို၊ စကားလုံး၊ ခန်းဂျီး၊ သဒ္ဒါ၊ စကားပြောနဲ့ ဉာဏ်စမ်း ပါပါတယ်။ အခမဲ့ အကောင့်က သင်ခန်းစာအားလုံးကို ဖွင့်ပေးပါတယ်။ ဗီဒီယိုတိုင်းမှာ သင်ခန်းစာကုဒ် ပါတယ် - ဒီမှာ ရိုက်ထည့်ပါ။",
+  listIntro: "သင်ခန်းစာ {n} ကျော်၊ တစ်ခုချင်းစီမှာ စကားလုံး၊ ခန်းဂျီး၊ သဒ္ဒါ၊ စကားပြောနဲ့ ဉာဏ်စမ်း ပါပါတယ်။ ဗီဒီယို သင်ခန်းစာအသစ်တွေ တဖြည်းဖြည်း ထွက်လာပါမယ်။ အခမဲ့ အကောင့်က သင်ခန်းစာအားလုံးကို ဖွင့်ပေးပါတယ်။ ဗီဒီယိုတိုင်းမှာ သင်ခန်းစာကုဒ် ပါတယ် - ဒီမှာ ရိုက်ထည့်ပါ။",
   searchLabel: "သင်ခန်းစာ ရှာပါ ဒါမှမဟုတ် သင်ခန်းစာကုဒ် ရိုက်ပါ",
   placeholder: "J1N501, ばかりか, စားသောက်ဆိုင်, 駅…",
   langNote: "N5 နဲ့ N4 ကို မြန်မာလို အဆင်သင့် ဖြစ်ပါပြီ၊ N3 ကနေ N1 ကို လောလောဆယ် အင်္ဂလိပ်လို ဖွင့်ထားပါတယ်။",
@@ -383,6 +418,11 @@ const my: Dict = {
 };
 
 const ta: Dict = {
+  watchFree: "{level} நிலையின் இந்தப் பாடத்தை இப்போதே பாருங்கள், கணக்கு தேவையில்லை:",
+  videoOn: "இந்தப் பாடத்தின் காணொளி {d} அன்று வெளியாகும்.",
+  videoSoon: "இந்தப் பாடத்தின் காணொளி விரைவில் வெளியாகும்.",
+  newestNow: "{level} நிலையின் புதிய பாடத்தை இப்போது பாருங்கள்:",
+  firstOn: "{level} நிலையின் முதல் காணொளி {d} அன்று வெளியாகும்.",
   lesson: "பாடம் {n}",
   notFound: "பாடம் கிடைக்கவில்லை",
   notOnline: "இந்தப் பாடம் இன்னும் வெளியாகவில்லை. பாடப் பட்டியலைப் பாருங்கள்.",
@@ -416,7 +456,7 @@ const ta: Dict = {
   sheetMissing: "இந்தத் தாள் இன்னும் தயாராகவில்லை. பாட நாளில் மீண்டும் முயலுங்கள்.",
   language: "மொழி",
   listTitle: "JLPT பாடங்கள், N5 முதல் N1 வரை",
-  listIntro: "{n}க்கும் மேற்பட்ட பாடங்கள். ஒவ்வொன்றிலும் காணொளி, சொற்கள், கஞ்சி, இலக்கணம், உரையாடல், வினாடி வினா. இலவசக் கணக்கு எல்லாப் பாடங்களையும் திறக்கும். ஒவ்வொரு காணொளியிலும் பாடக் குறியீடு உள்ளது: அதை இங்கே தட்டச்சு செய்யுங்கள்.",
+  listIntro: "{n}க்கும் மேற்பட்ட பாடங்கள். ஒவ்வொன்றிலும் சொற்கள், கஞ்சி, இலக்கணம், உரையாடல், வினாடி வினா. புதிய காணொளிப் பாடங்கள் ஒவ்வொன்றாக வெளியாகும். இலவசக் கணக்கு எல்லாப் பாடங்களையும் திறக்கும். ஒவ்வொரு காணொளியிலும் பாடக் குறியீடு உள்ளது: அதை இங்கே தட்டச்சு செய்யுங்கள்.",
   searchLabel: "பாடங்களைத் தேடுங்கள் அல்லது பாடக் குறியீட்டை உள்ளிடுங்கள்",
   placeholder: "J1N501, ばかりか, உணவகம், 駅…",
   langNote: "N5, N4 தமிழில் தயார். N3 முதல் N1 வரை இப்போதைக்கு ஆங்கிலத்தில்.",
