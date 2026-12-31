@@ -10,26 +10,24 @@ import { t } from "./jlptUi";
 // lesson package index), words, kanji, grammar, conversation and quiz, in the chosen language (Japanese is the same in
 // all). After sign-in the PDF button opens the print dialog (Save as PDF) for this page.
 
-// 2026-12-30 (user): videos of lessons 1-5 (free) play without sign-in; from lesson 6 the video needs a free account.
+// 2026-12-31 (user): a public video plays for everyone; signed-in learners get the whole week every Sunday, before YouTube.
 // The lesson's own video; before it is out: when it comes, and the newest open lesson of the same level to watch now.
 function LessonVideo({ entry, sameLevel, lang, signedIn }: { entry: IndexEntry; sameLevel: IndexEntry[]; lang: string; signedIn: boolean }) {
-  const may = (x: IndexEntry) => signedIn || x.free;
-  const out = videoIn(entry, lang);
-  const own = may(entry) ? out : undefined;
-  const newest = newestOpen(sameLevel, lang);
-  const e = own ? entry : newestOpen(sameLevel.filter(may), lang);
-  const v = own ?? (e && videoIn(e, lang));
-  const day = opensOn(entry, lang);
+  const own = videoIn(entry, lang, signedIn);
+  const early = !signedIn && !own && !!videoIn(entry, lang, true);
+  const e = own ? entry : newestOpen(sameLevel, lang, signedIn);
+  const v = own ?? (e && videoIn(e, lang, signedIn));
+  const day = opensOn(entry, lang, signedIn);
   const first = sameLevel.find((x) => x.number === 1);
-  const firstDay = first && opensOn(first, lang);
+  const firstDay = first && opensOn(first, lang, signedIn);
   return (
     <section className="overflow-hidden rounded-[22px] bg-jo-navy text-white print:hidden">
       {!own && (
         <div className="p-6">
-          <p className="m-0 text-xl font-extrabold">{out ? t(lang, "signUpTitle") : day ? t(lang, "videoOn", { d: day }) : t(lang, "videoSoon")}</p>
+          <p className="m-0 text-xl font-extrabold">{day ? t(lang, early ? "earlyNow" : "videoOn", { d: day }) : t(lang, "videoSoon")}</p>
           {e ? (
             <p className="mb-0 mt-1.5 leading-relaxed text-[#d9e1ec]">
-              {t(lang, e === newest ? "newestNow" : "watchFree", { level: e.level })}{" "}
+              {t(lang, "newestNow", { level: e.level })}{" "}
               <Link to={lessonPath(e.level, e.number, e.langs.includes(lang) ? lang : "en")} className="font-bold text-jo-yellow">{e.code} · {titleIn(e, lang)}</Link>
             </p>
           ) : firstDay && entry.number !== 1 ? (
@@ -172,7 +170,7 @@ export function JlptLesson() {
             {found.kanji.length > 0 && <> · {t(lang, "kanji")}: <span className="font-jp font-bold text-white">{found.kanji.join(" ")}</span></>}
           </p>
           <p className="mb-5 mt-2 leading-relaxed text-[#d9e1ec]">
-            {t(lang, "signUpBody")}
+            {t(lang, "signUpBody")} <b className="text-white">{t(lang, "weekEarly")}</b>
           </p>
           {enabled ? (
             <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="inline-block rounded-full bg-jo-yellow px-6 py-3 font-bold text-jo-navy no-underline">{t(lang, "signUpBtn")}</Link>

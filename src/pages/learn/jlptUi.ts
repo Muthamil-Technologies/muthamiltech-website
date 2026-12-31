@@ -4,7 +4,8 @@
 type Dict = Record<string, string>;
 
 const en: Dict = {
-  watchFree: "Watch this {level} lesson now, no account needed:",
+  earlyNow: "This video comes to YouTube on {d}. Sign up free and watch it now.",
+  weekEarly: "Every Sunday you also get the whole week's videos, before they come to YouTube.",
   videoOn: "This lesson's video comes on {d}.",
   videoSoon: "This lesson's video is coming soon.",
   newestNow: "Watch the newest {level} lesson now:",
@@ -64,7 +65,8 @@ const en: Dict = {
 };
 
 const vi: Dict = {
-  watchFree: "Xem ngay bài học {level} này, không cần tài khoản:",
+  earlyNow: "Video này sẽ lên YouTube vào {d}. Đăng ký miễn phí để xem ngay bây giờ.",
+  weekEarly: "Mỗi Chủ nhật, bạn còn xem được video của cả tuần, trước khi lên YouTube.",
   videoOn: "Video của bài học này sẽ ra mắt vào {d}.",
   videoSoon: "Video của bài học này sắp ra mắt.",
   newestNow: "Xem ngay bài học {level} mới nhất:",
@@ -123,7 +125,8 @@ const vi: Dict = {
 };
 
 const id: Dict = {
-  watchFree: "Tonton sekarang pelajaran {level} ini, tanpa akun:",
+  earlyNow: "Video ini terbit di YouTube pada {d}. Daftar gratis dan tonton sekarang.",
+  weekEarly: "Setiap hari Minggu Anda juga mendapat video untuk satu minggu penuh, sebelum terbit di YouTube.",
   videoOn: "Video pelajaran ini terbit pada {d}.",
   videoSoon: "Video pelajaran ini segera hadir.",
   newestNow: "Tonton sekarang pelajaran {level} terbaru:",
@@ -182,7 +185,8 @@ const id: Dict = {
 };
 
 const fil: Dict = {
-  watchFree: "Panoorin ngayon ang araling {level} na ito, hindi kailangan ng account:",
+  earlyNow: "Lalabas ang video na ito sa YouTube sa {d}. Mag-sign up nang libre at panoorin ito ngayon.",
+  weekEarly: "Tuwing Linggo, makukuha mo rin ang mga video para sa buong linggo, bago lumabas ang mga ito sa YouTube.",
   videoOn: "Lalabas ang video ng araling ito sa {d}.",
   videoSoon: "Malapit nang lumabas ang video ng araling ito.",
   newestNow: "Panoorin ngayon ang pinakabagong aralin sa {level}:",
@@ -241,7 +245,8 @@ const fil: Dict = {
 };
 
 const hi: Dict = {
-  watchFree: "{level} का यह पाठ अभी देखिए, खाते की ज़रूरत नहीं:",
+  earlyNow: "यह वीडियो YouTube पर {d} को आएगा। निःशुल्क खाता बनाइए और इसे अभी देखिए।",
+  weekEarly: "हर रविवार आपको पूरे सप्ताह के वीडियो भी मिलते हैं, YouTube पर आने से पहले।",
   videoOn: "इस पाठ का वीडियो {d} को आएगा।",
   videoSoon: "इस पाठ का वीडियो जल्द आएगा।",
   newestNow: "{level} का सबसे नया पाठ अभी देखिए:",
@@ -300,7 +305,8 @@ const hi: Dict = {
 };
 
 const ne: Dict = {
-  watchFree: "{level} को यो पाठ अहिले हेर्नुहोस्, खाता चाहिँदैन:",
+  earlyNow: "यो भिडियो YouTube मा {d} मा आउनेछ। निःशुल्क खाता खोलेर अहिले नै हेर्नुहोस्।",
+  weekEarly: "हरेक आइतबार तपाईंले पूरा हप्ताका भिडियो पनि पाउनुहुन्छ, YouTube मा आउनुअघि नै।",
   videoOn: "यस पाठको भिडियो {d} मा आउनेछ।",
   videoSoon: "यस पाठको भिडियो छिट्टै आउनेछ।",
   newestNow: "{level} को सबैभन्दा नयाँ पाठ अहिले हेर्नुहोस्:",
@@ -359,7 +365,8 @@ const ne: Dict = {
 };
 
 const my: Dict = {
-  watchFree: "{level} ရဲ့ ဒီသင်ခန်းစာကို အကောင့်မလိုဘဲ အခု ကြည့်ပါ -",
+  earlyNow: "ဒီဗီဒီယိုက YouTube မှာ {d} ထွက်ပါမယ်။ အခမဲ့ စာရင်းသွင်းပြီး အခုပဲ ကြည့်ပါ။",
+  weekEarly: "တနင်္ဂနွေနေ့တိုင်း တစ်ပတ်စာ ဗီဒီယိုအားလုံးကိုလည်း YouTube မှာ မထွက်ခင် ကြည့်နိုင်ပါတယ်။",
   videoOn: "ဒီသင်ခန်းစာရဲ့ ဗီဒီယိုကို {d} မှာ ကြည့်နိုင်ပါမယ်။",
   videoSoon: "ဒီသင်ခန်းစာရဲ့ ဗီဒီယို မကြာမီ လာပါမယ်။",
   newestNow: "{level} ရဲ့ နောက်ဆုံးထွက် သင်ခန်းစာကို အခု ကြည့်ပါ -",
@@ -418,7 +425,8 @@ const my: Dict = {
 };
 
 const ta: Dict = {
-  watchFree: "{level} நிலையின் இந்தப் பாடத்தை இப்போதே பாருங்கள், கணக்கு தேவையில்லை:",
+  earlyNow: "இந்தக் காணொளி YouTube இல் {d} அன்று வெளியாகும். இலவசமாகப் பதிவு செய்து இப்போதே பாருங்கள்.",
+  weekEarly: "ஒவ்வொரு ஞாயிற்றுக்கிழமையும் அந்த வாரத்தின் எல்லாக் காணொளிகளும் YouTube இல் வெளியாகும் முன்பே உங்களுக்குக் கிடைக்கும்.",
   videoOn: "இந்தப் பாடத்தின் காணொளி {d} அன்று வெளியாகும்.",
   videoSoon: "இந்தப் பாடத்தின் காணொளி விரைவில் வெளியாகும்.",
   newestNow: "{level} நிலையின் புதிய பாடத்தை இப்போது பாருங்கள்:",

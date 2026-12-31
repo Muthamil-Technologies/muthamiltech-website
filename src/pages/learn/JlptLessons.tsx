@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { JoinGroupCard } from "../../components/jo/JoinGroupCard";
 import { LANGS, LEVELS, isLang, lessonPath, loadIndex, parseCode, situationIn, titleIn, videoIn, type IndexEntry, type Level } from "./jlptLessonData";
+import { useAuth } from "../../lib/auth";
 import { t } from "./jlptUi";
 
 // japanone.app/learn/lessons (and /vi/learn/lessons …): every JLPT lesson N5–N1, open to everyone, with its lesson code.
@@ -9,6 +10,7 @@ import { t } from "./jlptUi";
 export function JlptLessons() {
   const { lang: rawLang } = useParams();
   const lang = isLang(rawLang) ? rawLang : "en";
+  const { session } = useAuth();
   const [index, setIndex] = useState<IndexEntry[]>([]);
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState<Level>(() => (LEVELS.find((l) => `#${l.level}` === location.hash)?.level ?? "N5"));
@@ -27,7 +29,7 @@ export function JlptLessons() {
   const card = (e: IndexEntry) => (
     <li key={e.id}>
       <Link to={lessonPath(e.level, e.number, e.langs.includes(lang) ? lang : "en")} className="lift block h-full rounded-xl bg-white px-4 py-3 no-underline">
-        <span className="text-xs font-bold text-jo-muted">{e.code} · {e.level} {t(lang, "lesson", { n: e.number })}{videoIn(e, lang) ? ` · ${t(lang, "video")}` : ""}</span>
+        <span className="text-xs font-bold text-jo-muted">{e.code} · {e.level} {t(lang, "lesson", { n: e.number })}{videoIn(e, lang, !!session) ? ` · ${t(lang, "video")}` : ""}</span>
         <span className="block font-extrabold text-jo-navy">{e.langs.includes(lang) ? titleIn(e, lang) : e.title.en}</span>
         <span className="block font-jp text-sm text-jo-muted" lang="ja">{e.title.ja}</span>
       </Link>
