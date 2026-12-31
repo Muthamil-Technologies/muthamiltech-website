@@ -246,8 +246,10 @@ export function JlptLesson() {
               {lesson.words.map((w) => (
                 <tr key={w.ja + w.en} className="border-t border-gray-100">
                   <td className="py-2 pr-3 text-2xl">{w.pic}</td>
-                  <td className="py-2 pr-4"><span className="font-jp text-xl font-bold">{w.ja}</span>{w.kana !== w.ja && <span className="block font-jp text-sm text-jo-muted">{w.kana}</span>}</td>
-                  {romaji && <td className="py-2 pr-4 text-jo-muted">{w.romaji}</td>}
+                  <td className="w-1/2 py-2 pr-4 sm:w-auto print:w-auto"><span className="font-jp text-xl font-bold">{w.ja}</span>{w.kana !== w.ja && <span className="block font-jp text-sm text-jo-muted">{w.kana}</span>}
+                    {/* phone: romaji under the word, so the Japanese is not squeezed to one letter per line */}
+                    {w.romaji && <span className="block text-sm text-jo-muted sm:hidden print:hidden">{w.romaji}</span>}</td>
+                  {romaji && <td className="hidden py-2 pr-4 text-jo-muted sm:table-cell print:table-cell">{w.romaji}</td>}
                   <td className="py-2">{w.en}</td>
                 </tr>
               ))}
